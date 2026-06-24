@@ -1,0 +1,18 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+
+# generated từ tài liệu gốc khoá học (transcript .srt + slide) — không commit (bản quyền + dung lượng)
+build/
+slide.md
+
+# logs & OS
+*.log
+.DS_Store
+npm-debug.log*
+
+# editor
+.vscode/
+.idea/
