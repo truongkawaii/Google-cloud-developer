@@ -56,6 +56,25 @@ export default function Dashboard() {
         </p>
       </div>
 
+      {/* CTA: xem tổng thể trước khi học */}
+      <Link
+        to="/overview"
+        className="flex items-center gap-3 rounded-xl border border-indigo-200 bg-gradient-to-r from-blue-50 to-indigo-50 p-4 transition hover:shadow-md"
+      >
+        <span className="text-2xl">🗺️</span>
+        <div className="flex-1">
+          <p className="font-bold text-slate-800">
+            {lang === "vi" ? "Mới bắt đầu? Xem Bức tranh tổng thể trước" : "New here? See the Big Picture first"}
+          </p>
+          <p className="text-sm text-slate-500">
+            {lang === "vi"
+              ? "Toàn hệ thống GCP trong 1 trang: kiến trúc theo tầng + luồng làm việc + chọn nhanh dịch vụ."
+              : "All of GCP on one page: layered architecture + the developer flow + quick service picks."}
+          </p>
+        </div>
+        <span className="text-brand-blue">→</span>
+      </Link>
+
       {/* Stat cards */}
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="card flex items-center gap-4 p-5">

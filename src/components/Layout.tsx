@@ -24,6 +24,7 @@ export default function Layout() {
   const { ui } = useI18n();
   const links: { to: string; key: Parameters<typeof ui>[0] }[] = [
     { to: "/", key: "dashboard" },
+    { to: "/overview", key: "overview" },
     { to: "/sections", key: "sections" },
     { to: "/plan", key: "plan" },
     { to: "/map", key: "mindmapAll" },

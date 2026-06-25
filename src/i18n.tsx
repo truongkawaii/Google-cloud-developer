@@ -15,6 +15,7 @@ const STORAGE_KEY = "gcp-prep-lang";
 const UI = {
   appTitle: { en: "GCP Cloud Developer Prep", vi: "Ôn thi GCP Cloud Developer" },
   dashboard: { en: "Dashboard", vi: "Trang chủ" },
+  overview: { en: "Big Picture", vi: "Tổng thể" },
   sections: { en: "Sections", vi: "Các phần" },
   plan: { en: "60-Day Plan", vi: "Lộ trình 60 ngày" },
   mindmapAll: { en: "Course Map", vi: "Bản đồ khoá" },
