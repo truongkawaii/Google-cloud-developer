@@ -25,6 +25,22 @@ export const s01: Section = {
     en: "Google Cloud has 200+ services, but the Professional Cloud Developer exam expects deep knowledge of around 40 of them. The exam is decision-focused: which service do you choose in which situation, and can you design, build, test and deploy cloud-native applications on Google Cloud. Because the certification requires remembering many services, the course relies on active learning (think + take notes), regular review of slides/videos, and a three-pronged teaching approach: video presentations, hands-on demos (Console + gcloud CLI), and quizzes (text + video). The course covers Compute Engine, instance groups + load balancing, gcloud, managed compute (App Engine, GKE, Cloud Functions, Cloud Run), storage (Cloud KMS, Cloud Storage), IAM/auth (Cloud IAM, IAP), DevOps/SRE (Cloud Build CI/CD), VPC networking, databases (Cloud SQL, Spanner, Datastore, Firestore, Bigtable), async messaging (Pub/Sub, Cloud Tasks), operations, architecture, the exam case study and exam prep. Kubernetes is highlighted as the single most important topic.",
     vi: "Google Cloud có hơn 200 dịch vụ, nhưng kỳ thi Professional Cloud Developer chỉ yêu cầu hiểu sâu khoảng 40 dịch vụ. Đề thi tập trung vào ra quyết định: chọn dịch vụ nào trong tình huống nào, và khả năng thiết kế, xây dựng, kiểm thử, triển khai ứng dụng cloud-native trên Google Cloud. Vì chứng chỉ đòi hỏi nhớ nhiều dịch vụ, khóa học dùng học chủ động (suy nghĩ + ghi chú), ôn lại slide/video định kỳ, và cách dạy ba mũi nhọn: trình bày video, demo thực hành (Console + gcloud CLI), và quiz (dạng chữ + dạng video). Khóa học bao gồm Compute Engine, instance group + cân bằng tải, gcloud, compute có quản lý (App Engine, GKE, Cloud Functions, Cloud Run), lưu trữ (Cloud KMS, Cloud Storage), IAM/xác thực (Cloud IAM, IAP), DevOps/SRE (Cloud Build CI/CD), mạng VPC, database (Cloud SQL, Spanner, Datastore, Firestore, Bigtable), nhắn tin bất đồng bộ (Pub/Sub, Cloud Tasks), vận hành, kiến trúc, case study của đề thi và ôn thi. Kubernetes được nhấn mạnh là chủ đề quan trọng nhất.",
   },
+  simpleExplain: {
+    en: `Imagine Google Cloud is a giant supermarket with 200+ tools on the shelves. This exam does not ask you to memorize every label. Instead, it gives you a situation, like "I need a fridge for ice cream", and checks if you can grab the RIGHT tool off the shelf.
+
+So the real skill is matching: read the situation, spot the keywords, pick the matching service. You only need to know about 40 tools really well, not all 200.
+
+Because there is a lot to remember, the smart way to study is like learning a sport: do not just watch, actually practice. Take notes, try things yourself, and review every few days so it sticks.
+
+And if you only have time to master one thing, master Kubernetes (GKE) - the teacher says it is the single most important topic on this exam.`,
+    vi: `Hãy tưởng tượng Google Cloud như một siêu thị khổng lồ với hơn 200 món đồ trên kệ. Kỳ thi này không bắt bạn học thuộc từng cái nhãn mác. Thay vào đó, nó đưa ra một tình huống, ví dụ "mình cần một cái tủ lạnh để đựng kem", rồi kiểm tra xem bạn có lấy đúng món đồ trên kệ không.
+
+Nên kỹ năng thật sự là GHÉP ĐÔI: đọc tình huống, tìm từ khoá, chọn dịch vụ phù hợp. Bạn chỉ cần hiểu rõ khoảng 40 món, không phải cả 200.
+
+Vì có nhiều thứ phải nhớ, cách học thông minh giống như học thể thao: đừng chỉ ngồi xem, hãy thực sự làm. Ghi chú lại, tự tay thử, và ôn lại vài ngày một lần để nó in vào đầu.
+
+Và nếu chỉ có thời gian giỏi một thứ, hãy giỏi Kubernetes (GKE) — thầy giáo nói đây là chủ đề quan trọng nhất cả kỳ thi.`,
+  },
   objectives: [
     { en: "Understand the exam's focus: choosing the right service per situation + designing/building/testing/deploying cloud-native apps.", vi: "Hiểu trọng tâm đề thi: chọn đúng dịch vụ cho từng tình huống + thiết kế/xây dựng/kiểm thử/triển khai app cloud-native." },
     { en: "Know that ~40 of 200+ services matter for this exam.", vi: "Biết chỉ ~40 trong hơn 200 dịch vụ quan trọng cho kỳ thi này." },

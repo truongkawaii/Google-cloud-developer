@@ -33,6 +33,22 @@ export const s25: Section = {
     en: "Pod storage is ephemeral: data inside a pod disappears when the pod restarts, is rescheduled to another node, or is terminated. Stateful apps (databases like MySQL/MongoDB, message brokers like RabbitMQ/Kafka), logs, user files and shared read-only data all need persistence. Volumes provide storage that lives outside the pod and survives container/pod restarts, and let multiple containers in a pod share data. Common volume use cases: hostPath (mount a node directory), NFS (network file share across nodes), PersistentVolumeClaim (request managed disk) and ConfigMap (provide config as files). Storage can be provisioned two ways: STATIC (admin manually creates the disk + PersistentVolume; developer creates a PVC that binds to it) or DYNAMIC (admin defines only a StorageClass; when a developer creates a PVC referencing it, Kubernetes auto-creates the disk + PV and binds it). PVC and PV bind when their storageClassName matches.",
     vi: "Lưu trữ trong Pod là tạm thời (ephemeral): dữ liệu bên trong Pod biến mất khi Pod restart, bị dời sang node khác, hoặc bị chấm dứt. Ứng dụng stateful (database như MySQL/MongoDB, message broker như RabbitMQ/Kafka), log, file người dùng và dữ liệu chỉ-đọc dùng chung đều cần lưu bền vững. Volume cung cấp bộ nhớ nằm NGOÀI Pod nên sống sót qua restart container/pod, và cho nhiều container trong một Pod chia sẻ dữ liệu. Các use case volume phổ biến: hostPath (mount thư mục trên node), NFS (file share mạng dùng chung qua nhiều node), PersistentVolumeClaim (yêu cầu đĩa do K8s quản lý) và ConfigMap (đưa cấu hình vào dạng file). Có hai cách cấp phát: TĨNH (admin tự tạo đĩa + PersistentVolume; dev tạo PVC để bind vào) hoặc ĐỘNG (admin chỉ định nghĩa StorageClass; khi dev tạo PVC tham chiếu nó, Kubernetes tự tạo đĩa + PV và bind). PVC và PV bind với nhau khi storageClassName khớp.",
   },
+  simpleExplain: {
+    en: `Imagine a Pod is like a hotel room. Anything you leave in the room gets thrown away the moment you check out (the Pod restarts or moves). So if you keep something important there, like a database or your logs, it just vanishes.
+
+A Volume is like renting a storage locker outside the room. It stays even after you leave the room, and survives forever.
+
+There are two ways to get that locker. STATIC: an admin buys a locker for you in advance, then hands you the key (you fill out a small request slip called a PVC). DYNAMIC: the admin just puts a vending machine in the lobby (a StorageClass); whenever you slide in a request slip, a brand-new locker pops out automatically.
+
+The request slip (PVC) and the locker (PV) only match up when their labels (storageClassName) are the same.`,
+    vi: `Hãy tưởng tượng một Pod giống như phòng khách sạn. Mọi thứ bạn để trong phòng sẽ bị vứt đi ngay khi bạn trả phòng (Pod restart hoặc chuyển sang máy khác). Nên nếu bạn cất đồ quan trọng ở đó, như database hay file log, chúng sẽ biến mất.
+
+Volume giống như cái tủ khoá thuê ở bên ngoài phòng. Nó vẫn còn nguyên dù bạn đã rời phòng, và tồn tại mãi.
+
+Có hai cách lấy tủ. TĨNH: người quản lý mua sẵn tủ cho bạn trước, rồi đưa chìa khoá (bạn chỉ điền một phiếu yêu cầu nhỏ gọi là PVC). ĐỘNG: quản lý chỉ đặt một máy bán hàng tự động ở sảnh (StorageClass); mỗi khi bạn nhét phiếu yêu cầu vào, một cái tủ mới toanh tự bật ra.
+
+Phiếu yêu cầu (PVC) và cái tủ (PV) chỉ khớp với nhau khi nhãn (storageClassName) giống nhau.`,
+  },
   objectives: [
     { en: "Explain why pod storage is ephemeral and why volumes are needed for persistence.", vi: "Giải thích vì sao lưu trữ Pod là tạm thời và vì sao cần volume để lưu bền vững." },
     { en: "List the main volume use cases: hostPath, NFS, PVC, ConfigMap.", vi: "Liệt kê các use case volume chính: hostPath, NFS, PVC, ConfigMap." },

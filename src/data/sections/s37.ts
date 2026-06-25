@@ -27,6 +27,26 @@ export const s37: Section = {
     en: "GCP has a 4-level resource hierarchy: Organization → Folder → Project → Resources. Projects group resources; folders group projects (e.g. per department); the organization is the root. Recommendation: separate projects per environment, 'one project per application per environment' (e.g. A1-Dev, A1-Prod, A2-Dev, A2-Prod) for isolation and least-privilege access. IAM policies can be set at ANY level and resources INHERIT all ancestor policies; the effective policy is the UNION (inheritance is transitive) — you CANNOT deny at a lower level a permission granted higher up. Billing: every project needs exactly one billing account (a billing account can serve many projects); types are self-serve vs invoiced; set budgets + alerts (defaults 50/90/100%), optionally to Pub/Sub; export billing data to BigQuery (analysis) or Cloud Storage (archive). IAM best practices: least privilege (avoid basic roles, prefer predefined), least-privilege service accounts (different SA per app), separation of duties (e.g. App Engine Deployer vs Service Admin), constant monitoring of audit logs, and use groups. Member/identity types: Google account, service account, Google group, Google Workspace domain, and federated external identities via Cloud Identity (Active Directory / Azure AD via SAML, enabling SSO).",
     vi: "GCP có phân cấp tài nguyên 4 cấp: Organization → Folder → Project → Resources. Project nhóm tài nguyên; folder nhóm project (vd theo phòng ban); organization là gốc. Khuyến nghị: tách project theo môi trường, 'một project mỗi ứng dụng mỗi môi trường' (vd A1-Dev, A1-Prod, A2-Dev, A2-Prod) để cô lập và phân quyền tối thiểu. IAM policy có thể đặt ở BẤT KỲ cấp nào và tài nguyên KẾ THỪA mọi policy của cấp trên; policy hiệu lực là HỢP (union) (kế thừa có tính bắc cầu) — KHÔNG thể từ chối ở cấp dưới một permission đã cấp ở cấp trên. Billing: mỗi project cần đúng một billing account (một billing account phục vụ nhiều project); loại self-serve vs invoiced; đặt budget + alert (mặc định 50/90/100%), tuỳ chọn gửi Pub/Sub; xuất dữ liệu billing sang BigQuery (phân tích) hoặc Cloud Storage (lưu trữ). Thực hành tốt IAM: least privilege (tránh basic role, ưu tiên predefined), service account quyền tối thiểu (mỗi app một SA), separation of duties (vd App Engine Deployer vs Service Admin), giám sát liên tục audit log, và dùng group. Loại member/danh tính: Google account, service account, Google group, Google Workspace domain, và danh tính ngoài liên kết qua Cloud Identity (Active Directory / Azure AD qua SAML, bật SSO).",
   },
+  simpleExplain: {
+    en: `Think of Google Cloud like a big school. The whole school is the Organization. Inside it you have departments (Folders), and inside each department are classrooms (Projects), and inside each classroom are the desks and books (Resources).
+
+To keep things tidy, each app gets its own classroom for testing (Dev) and another for the real thing (Prod) — so a mess in one room never wrecks another.
+
+Permissions work like a rule written on a door: if the principal posts "students may enter" on the department door, it automatically applies to every classroom inside, and you cannot un-post it on just one room. Rules only add up, they never cancel out.
+
+Money side: every classroom is linked to one wallet (billing account), one wallet can pay for many classrooms, and you can set spending alarms.
+
+Smart habits: give people only the keys they truly need, split risky jobs between two people so nobody can do everything alone, and put people in teams (groups) instead of handing out keys one by one.`,
+    vi: `Hãy hình dung Google Cloud như một ngôi trường lớn. Cả trường là Organization. Bên trong có các khoa (Folder), trong mỗi khoa có các lớp học (Project), và trong mỗi lớp là bàn ghế, sách vở (Resource).
+
+Để gọn gàng, mỗi app có một lớp riêng để thử nghiệm (Dev) và một lớp cho bản thật (Prod) — lộn xộn ở phòng này không làm hỏng phòng kia.
+
+Quyền hạn giống tờ nội quy dán trên cửa: nếu thầy hiệu trưởng dán "học sinh được vào" lên cửa khoa, nó tự áp dụng cho mọi lớp bên trong, và bạn không thể gỡ riêng cho một lớp. Quyền chỉ cộng thêm, không bao giờ trừ bớt.
+
+Về tiền: mỗi lớp gắn với một cái ví (billing account), một ví trả được cho nhiều lớp, và bạn đặt được chuông báo khi tiêu nhiều.
+
+Thói quen khôn ngoan: chỉ đưa cho người ta đúng chìa khoá họ cần, chia việc nguy hiểm cho hai người để không ai làm được tất cả một mình, và xếp người vào nhóm (group) thay vì phát chìa từng người.`,
+  },
   objectives: [
     { en: "Describe the Organization → Folder → Project → Resource hierarchy and the 'one project per app per env' recommendation.", vi: "Mô tả phân cấp Organization → Folder → Project → Resource và khuyến nghị 'một project mỗi app mỗi môi trường'." },
     { en: "Explain IAM policy inheritance (union, transitive, can't deny lower what's granted higher).", vi: "Giải thích kế thừa IAM policy (hợp, bắc cầu, không thể từ chối ở dưới điều đã cấp ở trên)." },

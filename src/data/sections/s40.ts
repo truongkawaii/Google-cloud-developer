@@ -32,6 +32,22 @@ export const s40: Section = {
     en: "Cloud SQL is a fully managed relational database service supporting MySQL, PostgreSQL and SQL Server. You configure your needs and Google handles availability, standby, backups and archives for you. CRUCIAL: it is a REGIONAL service (not global), with up to 99.95% availability (vs Spanner's 99.999%), up to 416 GB RAM and 30 TB of data, SSD or HDD storage. Use it for simple relational use cases, lift-and-shift migrations and reducing maintenance. Switch to the (much more expensive) Cloud Spanner only when you need hundreds of TB, infinite scaling, a global multi-region database, or 99.999% availability. Key features: automatic encryption, automated maintenance windows, High Availability with a synchronous standby + automatic failover (needs automated backups + binary logging), read replicas (cross-zone / cross-region / external) to offload reads, automatic storage increase, point-in-time recovery (needs binary logging) and scheduled/on-demand backups.",
     vi: "Cloud SQL là dịch vụ cơ sở dữ liệu quan hệ được quản lý hoàn toàn, hỗ trợ MySQL, PostgreSQL và SQL Server. Bạn chỉ cấu hình nhu cầu, Google lo availability, standby, backup và lưu trữ. QUAN TRỌNG: đây là dịch vụ THEO REGION (không phải toàn cầu), availability tới 99.95% (so với 99.999% của Spanner), tối đa 416 GB RAM và 30 TB dữ liệu, lưu trên SSD hoặc HDD. Dùng cho các use case quan hệ đơn giản, di chuyển (lift-and-shift) và giảm chi phí bảo trì. Chỉ chuyển sang Cloud Spanner (đắt hơn nhiều) khi cần hàng trăm TB, mở rộng vô hạn, database toàn cầu đa region, hoặc availability 99.999%. Tính năng chính: mã hoá tự động, lịch bảo trì tự động, High Availability với standby đồng bộ + tự động failover (cần bật automated backups + binary logging), read replica (cross-zone / cross-region / external) để gánh tải đọc, tự tăng dung lượng lưu trữ, point-in-time recovery (cần binary logging) và backup theo lịch/theo yêu cầu.",
   },
+  simpleExplain: {
+    en: `Cloud SQL is like renting an apartment where the landlord handles everything — the cleaning, repairs, and keeping a spare set of keys (backups). You just live there and use it; Google takes care of the boring maintenance.
+
+But this apartment lives in ONE city (one region). It can hold up to about 30 TB and stay up 99.95% of the time. If you need a place that's everywhere in the world at once, or insanely huge, you move to the fancier (and pricier) Cloud Spanner instead.
+
+High Availability is like having an identical backup apartment next door (another zone in the same city): if your building loses power, you instantly switch to the twin without losing anything. It doesn't automatically move you back later, and you can't actually live in both at the same time.
+
+A read replica is a photocopy of your files that visitors can read from, so they don't crowd your real desk while you work — it helps with reading load, not with staying online.`,
+    vi: `Cloud SQL giống như thuê một căn hộ mà chủ nhà lo hết — dọn dẹp, sửa chữa, giữ giúp bộ chìa khoá dự phòng (backup). Bạn chỉ việc ở và dùng; Google lo phần bảo trì nhàm chán.
+
+Nhưng căn hộ này nằm ở MỘT thành phố (một region). Nó chứa được tới khoảng 30 TB và hoạt động 99.95% thời gian. Nếu bạn cần một chỗ có mặt khắp thế giới cùng lúc, hoặc cực kỳ to, thì hãy chuyển sang Cloud Spanner xịn hơn (và đắt hơn).
+
+High Availability giống như có một căn hộ y hệt ngay bên cạnh (một zone khác cùng thành phố): nếu toà nhà mất điện, bạn lập tức chuyển sang căn song sinh mà không mất gì. Nó không tự chuyển bạn về lại sau đó, và bạn không thể ở cả hai cùng lúc.
+
+Read replica là bản photocopy hồ sơ của bạn để khách đọc từ đó, khỏi chen vào bàn làm việc thật của bạn — nó giúp gánh việc đọc, chứ không giúp luôn online.`,
+  },
   objectives: [
     { en: "Describe Cloud SQL: fully managed relational DB for MySQL / PostgreSQL / SQL Server.", vi: "Mô tả Cloud SQL: DB quan hệ được quản lý cho MySQL / PostgreSQL / SQL Server." },
     { en: "Remember its limits: REGIONAL only, up to 99.95% availability, 416 GB RAM, 30 TB data.", vi: "Nhớ giới hạn: chỉ THEO REGION, availability tới 99.95%, 416 GB RAM, 30 TB dữ liệu." },

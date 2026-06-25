@@ -128,6 +128,16 @@ export default function SectionDetail() {
             <p className="leading-relaxed text-slate-700">{t(section.summary)}</p>
           </Block>
 
+          {section.simpleExplain && (
+            <section className="rounded-xl border-2 border-amber-200 bg-amber-50 p-5">
+              <h2 className="mb-2 flex items-center gap-2 text-lg font-bold text-amber-900">
+                <span>🧒</span>
+                {lang === "vi" ? "Giải thích siêu dễ hiểu" : "Explain like I'm 15"}
+              </h2>
+              <p className="whitespace-pre-line leading-relaxed text-slate-700">{t(section.simpleExplain)}</p>
+            </section>
+          )}
+
           <Block title={ui("objectives")} icon="✅">
             <ul className="space-y-2">
               {section.objectives.map((o, i) => (

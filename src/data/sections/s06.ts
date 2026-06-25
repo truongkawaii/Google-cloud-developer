@@ -36,6 +36,22 @@ export const s06: Section = {
     en: "This section reviews the key configuration when creating and managing a Managed Instance Group (MIG). Creating a MIG centers on two things: the instance template (mandatory blueprint for identical VMs) and autoscaling. Autoscaling lets you set min/max instances, the metric to scale on (CPU utilization, load balancing utilization, or any Cloud Monitoring metric), an initialization (cool-down) period so health checks don't fire before the app is ready, and scale-in controls to avoid sudden drops. Managing a MIG centers on three rolling operations: rolling update (move all VMs to a NEW instance template), rolling restart (restart VMs, same template) and rolling replace (replace VMs with new ones, same template). For updates you control maxSurge (extra temporary instances) and maxUnavailable (how many may be down). maxSurge does not apply to rolling restart.",
     vi: "Section này ôn lại các cấu hình quan trọng khi tạo và quản lý Managed Instance Group (MIG). Tạo MIG xoay quanh hai thứ: instance template (bản thiết kế bắt buộc cho các VM giống nhau) và autoscaling. Autoscaling cho phép đặt min/max instance, metric để scale (CPU utilization, load balancing utilization, hoặc metric bất kỳ từ Cloud Monitoring), thời gian khởi tạo (cool-down) để health check không chạy trước khi app sẵn sàng, và scale-in controls để tránh giảm đột ngột. Quản lý MIG xoay quanh ba thao tác rolling: rolling update (đưa mọi VM sang instance template MỚI), rolling restart (khởi động lại VM, cùng template) và rolling replace (thay VM bằng VM mới, cùng template). Khi update bạn điều khiển maxSurge (instance tạm thêm) và maxUnavailable (số VM được phép down). maxSurge không áp dụng cho rolling restart.",
   },
+  simpleExplain: {
+    en: `Imagine you run a milk-tea shop and you need a "team" of identical workers.
+
+First you write a job description so every new worker is set up exactly the same way (that is the instance template). Then you tell the system: keep at least 2 workers, but if customers flood in, hire up to 10 automatically, and when it's quiet, send some home. That auto hire-and-fire is autoscaling.
+
+A few smart rules: don't fire workers too fast just because the shop went quiet for one minute, give a new worker a little time to settle in before you judge if they're doing okay, and during busy spikes hire sooner.
+
+When you want to upgrade your team to a new recipe, you swap workers one batch at a time so the shop never closes. You can add a temporary extra worker first (so service never drops), or just rotate them one by one (so you never pay for extra). Restarting workers is different: you're just telling the same people to take a break and come back, so there's nobody new to add.`,
+    vi: `Hãy tưởng tượng bạn mở một quán trà sữa và cần một "đội" nhân viên giống hệt nhau.
+
+Đầu tiên bạn viết bản mô tả công việc để mọi nhân viên mới đều được set up y như nhau (đó là instance template). Rồi bạn dặn hệ thống: luôn giữ ít nhất 2 người, nhưng nếu khách đông thì tự thuê thêm tới 10 người, lúc vắng thì cho bớt về. Việc tự thuê và cho nghỉ đó gọi là autoscaling.
+
+Vài quy tắc thông minh: đừng cho nghỉ quá nhanh chỉ vì quán vắng đúng một phút, hãy cho nhân viên mới chút thời gian làm quen trước khi đánh giá họ ổn hay chưa, và khi khách ùa vào đột ngột thì thuê thêm sớm hơn.
+
+Khi muốn nâng cấp đội theo công thức mới, bạn thay người theo từng tốp nhỏ để quán không bao giờ phải đóng cửa. Bạn có thể thêm một người tạm trước (để chất lượng phục vụ không tụt), hoặc đổi từng người một (để khỏi tốn thêm). Còn restart thì khác: bạn chỉ bảo chính những người cũ nghỉ một chút rồi quay lại, nên chẳng có ai mới để thêm vào cả.`,
+  },
   objectives: [
     { en: "Identify the two pillars of MIG creation: instance template + autoscaling.", vi: "Nhận diện hai trụ cột khi tạo MIG: instance template + autoscaling." },
     { en: "Configure autoscaling: min/max instances, metric, initialization period, scale-in controls.", vi: "Cấu hình autoscaling: min/max instance, metric, thời gian khởi tạo, scale-in controls." },

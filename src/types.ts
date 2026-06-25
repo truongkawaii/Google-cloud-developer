@@ -82,6 +82,7 @@ export interface Section {
   group: GroupId;
   title: Bilingual;
   summary: Bilingual;
+  simpleExplain?: Bilingual; // giải thích siêu dễ hiểu (kiểu giảng cho học sinh lớp 10, có ví dụ đời thường)
   objectives: Bilingual[]; // yêu cầu cần nắm (exam objectives)
   keyConcepts: KeyConcept[];
   handsOn: HandsOnStep[];

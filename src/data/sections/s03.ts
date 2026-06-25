@@ -35,6 +35,22 @@ export const s03: Section = {
     en: "A region is a specific geographical location (e.g. London, Mumbai) where a cloud provider hosts infrastructure. A zone (availability zone) is an isolated location WITHIN a region with independent power, network and connectivity; zones are connected by ultra-low-latency, high-speed links. A single data center gives slow access for distant users (latency) and low availability. Multiple zones in one region give high availability and protect against LOCAL failures (power outage, fire). Multiple regions give low latency for global users, data residency/compliance, disaster recovery and protection against a whole-region outage. Cloud providers (AWS, Azure, Google Cloud) offer regions worldwide so even a startup can deploy globally with no data centers of its own. Choose a region by: Compliance (data residency laws), Latency (closest to users), Service Availability (not every service is in every region) and Pricing (same service costs differ per region). Google Cloud naming: region us-west1 contains zones us-west1-a/b/c (zone = region name + -a/-b/-c). Example regions: europe-north1 (Finland), asia-south1 (Mumbai).",
     vi: "Region là một vị trí địa lý cụ thể (vd London, Mumbai) nơi nhà cung cấp cloud đặt hạ tầng. Zone (availability zone) là vị trí cô lập BÊN TRONG một region, có nguồn điện, mạng và kết nối độc lập; các zone nối với nhau bằng liên kết tốc độ cao, độ trễ cực thấp. Một data center duy nhất gây truy cập chậm cho người dùng ở xa (latency) và độ sẵn sàng thấp. Nhiều zone trong một region cho tính sẵn sàng cao và bảo vệ trước sự cố CỤC BỘ (mất điện, hỏa hoạn). Nhiều region cho độ trễ thấp với người dùng toàn cầu, lưu trú dữ liệu/tuân thủ, khắc phục thảm họa và chống mất cả một region. Các nhà cung cấp cloud (AWS, Azure, Google Cloud) cung cấp region khắp thế giới nên cả startup cũng triển khai toàn cầu mà không cần data center riêng. Chọn region dựa trên: Tuân thủ (luật lưu trú dữ liệu), Độ trễ (gần người dùng nhất), Tính sẵn có của dịch vụ (không phải dịch vụ nào cũng có ở mọi region) và Giá (cùng dịch vụ giá khác nhau theo region). Quy ước tên Google Cloud: region us-west1 chứa các zone us-west1-a/b/c (zone = tên region + -a/-b/-c). Ví dụ region: europe-north1 (Phần Lan), asia-south1 (Mumbai).",
   },
+  simpleExplain: {
+    en: `Think of a pizza chain. A "region" is a whole city where you open shops - say London or Mumbai. A "zone" is one individual shop building inside that city.
+
+Why open more than one shop in the same city? Because if one shop catches fire or loses power, the other shops nearby keep serving customers. That is high availability - spreading across multiple zones so one local problem does not shut you down.
+
+Why open shops in different cities too? A few reasons: customers get served by a shop close to them so their pizza arrives fast (low latency); if an entire city floods, shops in other cities keep running (disaster recovery); and some countries have laws saying local customers' info must stay in that country.
+
+When you pick where to open, you weigh four things: the law, how close it is to your customers, whether that city even has the equipment you need, and the price - because rent is different in every city.`,
+    vi: `Hãy nghĩ về một chuỗi tiệm pizza. "Region" là cả một thành phố nơi bạn mở tiệm — ví dụ London hay Mumbai. "Zone" là một toà nhà của tiệm cụ thể bên trong thành phố đó.
+
+Vì sao mở nhiều hơn một tiệm trong cùng thành phố? Vì nếu một tiệm cháy hay mất điện, các tiệm khác gần đó vẫn phục vụ khách. Đó là tính sẵn sàng cao — trải ra nhiều zone để một sự cố cục bộ không làm bạn đóng cửa.
+
+Vì sao cũng nên mở tiệm ở nhiều thành phố khác nhau? Vài lý do: khách được phục vụ bởi tiệm gần họ nên pizza tới nhanh (độ trễ thấp); nếu cả một thành phố ngập lụt, các tiệm ở thành phố khác vẫn chạy (khắc phục thảm hoạ); và vài nước có luật bắt thông tin khách trong nước phải ở lại trong nước đó.
+
+Khi chọn mở ở đâu, bạn cân cả bốn thứ: luật pháp, độ gần với khách, thành phố đó có sẵn thiết bị bạn cần không, và giá cả — vì tiền thuê mỗi thành phố một khác.`,
+  },
   objectives: [
     { en: "Define a region (geographical area) and a zone (isolated location within a region).", vi: "Định nghĩa region (vùng địa lý) và zone (vị trí cô lập trong một region)." },
     { en: "Explain why multiple zones give high availability against LOCAL failures.", vi: "Giải thích vì sao nhiều zone cho tính sẵn sàng cao trước sự cố CỤC BỘ." },

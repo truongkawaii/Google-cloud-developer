@@ -27,6 +27,7 @@ for (const s of sections) {
   const tag = `[${s.number}]`;
   if (!okBil(s.title)) issues.push(`${tag} title thiếu en/vi`);
   if (!okBil(s.summary)) issues.push(`${tag} summary thiếu en/vi`);
+  if (s.simpleExplain && !okBil(s.simpleExplain)) issues.push(`${tag} simpleExplain thiếu en/vi`);
   if (!s.objectives?.length || s.objectives.length < 3) issues.push(`${tag} objectives < 3 (${s.objectives?.length || 0})`);
   s.objectives?.forEach((o, i) => !okBil(o) && issues.push(`${tag} objective[${i}] thiếu en/vi`));
   if (!s.keyConcepts?.length || s.keyConcepts.length < 4) issues.push(`${tag} keyConcepts < 4 (${s.keyConcepts?.length || 0})`);
@@ -68,6 +69,8 @@ const ids = new Set(sections.map((s) => s.id));
 for (const c of catalog) if (!ids.has(c.id)) issues.push(`[${c.number}] catalog có nhưng THIẾU nội dung`);
 
 const withComparison = sections.filter((s) => s.comparison).length;
+const withSimple = sections.filter((s) => s.simpleExplain).length;
+console.log(`Có simpleExplain: ${withSimple}/${sections.length}`);
 const withSlides = sections.filter((s) => s.slideNotes?.length).length;
 const totalSlideNotes = sections.reduce((a, s) => a + (s.slideNotes?.length || 0), 0);
 const withScenarios = sections.filter((s) => s.scenarios?.length).length;

@@ -36,6 +36,22 @@ export const s02: Section = {
     en: "Why enterprises moved from their own data centers to the cloud. A server is a powerful computer that provides services; running real apps needs thousands of servers, and managing your own data center means high upfront cost (CAPEX), a dedicated ops team, guessing capacity ahead of time, and slow geographic expansion. The cloud solves this by letting you RENT infrastructure on-demand, pay-as-you-go, and scale elastically. Google Cloud runs on the same infrastructure and private fiber network as Search, Gmail and YouTube, and is regarded as a leader in data and AI.",
     vi: "Vì sao doanh nghiệp chuyển từ data center riêng sang cloud. Server là máy tính mạnh cung cấp dịch vụ; chạy ứng dụng thật cần hàng nghìn server, và tự quản lý data center kéo theo: chi phí trả trước lớn (CAPEX), cần đội vận hành riêng, phải đoán công suất trước, và mở rộng địa lý rất chậm. Cloud giải quyết bằng cách cho THUÊ hạ tầng theo nhu cầu, trả theo mức dùng, co giãn linh hoạt. Google Cloud chạy trên cùng hạ tầng và mạng cáp quang riêng của Search, Gmail, YouTube — được xem là dẫn đầu về dữ liệu và AI.",
   },
+  simpleExplain: {
+    en: `Think about electricity at home. You do not build your own power plant in the backyard - you just plug in and pay only for what you use. The cloud is the same idea, but for computers.
+
+A "server" is just a powerful computer that does work for other people, like answering a website. Big apps need thousands of these. If a company buys and runs all those computers itself, it is like building your own power plant: huge cost upfront, a whole team to babysit it, and you have to guess how big to build before you know how many customers will show up.
+
+The cloud fixes this by letting you RENT computers by the hour instead of buying them. Busy night? Rent more. Quiet day? Give them back. You only pay for what you actually use.
+
+Google Cloud is special because it runs on the same machines and private cables that power Google Search, Gmail and YouTube, so it is fast, reliable, and strong at data and AI.`,
+    vi: `Hãy nghĩ về điện ở nhà. Bạn không tự xây nhà máy điện sau vườn — bạn chỉ cắm phích vào và trả tiền theo lượng dùng. Cloud cũng dùng ý tưởng đó, nhưng dành cho máy tính.
+
+"Server" chỉ là một máy tính mạnh làm việc phục vụ người khác, ví dụ trả về một trang web. Các app lớn cần hàng nghìn cái như vậy. Nếu công ty tự mua và tự vận hành tất cả, nó giống như tự xây nhà máy điện: tốn tiền khủng khiếp lúc đầu, cần cả một đội trông coi, và phải đoán trước xây to bao nhiêu khi chưa biết có bao nhiêu khách.
+
+Cloud giải quyết bằng cách cho THUÊ máy tính theo giờ thay vì mua đứt. Tối đông khách? Thuê thêm. Ngày vắng? Trả lại. Bạn chỉ trả cho phần thực sự dùng.
+
+Google Cloud đặc biệt vì nó chạy trên cùng những cỗ máy và đường cáp riêng nuôi Google Search, Gmail và YouTube, nên nó nhanh, ổn định, và mạnh về dữ liệu và AI.`,
+  },
   objectives: [
     { en: "Explain what a server and a data center are, and the 4 needs of a data center (power, cooling, networking, security).", vi: "Giải thích server và data center là gì, và 4 nhu cầu của data center (điện, làm mát, mạng, bảo mật)." },
     { en: "List the pain points of owning a data center: high upfront cost, dedicated team, guessing capacity, geographic limits.", vi: "Liệt kê khó khăn khi tự sở hữu data center: chi phí trả trước cao, cần đội ngũ riêng, phải đoán công suất, giới hạn địa lý." },

@@ -33,6 +33,22 @@ export const s05: Section = {
     en: "An instance group is a collection of VM instances managed as a single entity. There are two kinds. A Managed Instance Group (MIG) holds identical VMs created from one instance template, and gives you auto scaling, auto healing (self-healing via health checks), load balancing and release strategies. An Unmanaged Instance Group is just a grouping of pre-existing VMs that can have different configurations — no auto scaling or auto healing. Most groups you create are MIGs. Every instance group is either zonal (all VMs in one zone) or regional (VMs spread across multiple zones in one region); regional is preferred for higher availability. MIGs also support rolling updates and canary deployments to release new versions with zero downtime.",
     vi: "Instance group là tập hợp các VM được quản lý như một thực thể duy nhất. Có hai loại. Managed Instance Group (MIG) chứa các VM giống hệt nhau được tạo từ một instance template, và cho bạn auto scaling, auto healing (tự phục hồi qua health check), cân bằng tải và các chiến lược phát hành. Unmanaged Instance Group chỉ là gom các VM có sẵn lại (có thể khác cấu hình) — không có auto scaling hay auto healing. Phần lớn group bạn tạo là MIG. Mỗi instance group là zonal (mọi VM trong một zone) hoặc regional (VM trải trên nhiều zone trong một region); regional được ưu tiên vì sẵn sàng cao hơn. MIG còn hỗ trợ rolling update và canary deployment để phát hành phiên bản mới không downtime.",
   },
+  simpleExplain: {
+    en: `Imagine you run a delivery service with a fleet of motorbikes (each motorbike is one virtual machine - a rented computer). Managing them one by one is exhausting, so you manage the whole fleet as a single team. That team is an "instance group".
+
+There are two kinds. A Managed group is like buying identical motorbikes all built from the same blueprint. The system babysits them for you: if one breaks down it automatically swaps in a new one (auto healing), and on a busy day it adds more bikes, on a quiet day it removes some (auto scaling). This is what you use most of the time.
+
+An Unmanaged group is just gathering a few random old bikes you already own into one pile. No automatic help - just a grouping.
+
+You can also park your fleet in one garage (zonal) or split it across several garages in the city (regional). Splitting is safer: if one garage burns down, the rest still deliver. And when you upgrade the bikes, you can swap them a few at a time (rolling update) or test the new model on one bike first before changing all of them (canary).`,
+    vi: `Hãy tưởng tượng bạn điều hành dịch vụ giao hàng với một đội xe máy (mỗi chiếc xe là một máy ảo — một máy tính thuê). Quản lý từng chiếc một thì mệt, nên bạn quản lý cả đội như một nhóm. Nhóm đó chính là "instance group".
+
+Có hai loại. Nhóm Managed giống như mua những chiếc xe giống hệt nhau, đều làm từ cùng một bản thiết kế. Hệ thống tự trông coi giúp bạn: nếu một chiếc hỏng nó tự động thay chiếc mới (auto healing), ngày đông khách thì thêm xe, ngày vắng thì bớt xe (auto scaling). Đây là loại bạn dùng nhiều nhất.
+
+Nhóm Unmanaged chỉ là gom mấy chiếc xe cũ bạn đã có sẵn lại thành một đống. Không có trợ giúp tự động — chỉ là gom lại.
+
+Bạn cũng có thể để cả đội trong một nhà xe (zonal) hoặc chia ra nhiều nhà xe trong thành phố (regional). Chia ra an toàn hơn: nếu một nhà xe cháy, số còn lại vẫn giao hàng. Và khi nâng cấp xe, bạn có thể đổi vài chiếc một (rolling update) hoặc thử mẫu mới trên một chiếc trước rồi mới đổi tất cả (canary).`,
+  },
   objectives: [
     { en: "Define an instance group and explain why you'd use one (manage many VMs as one).", vi: "Định nghĩa instance group và vì sao dùng (quản lý nhiều VM như một)." },
     { en: "Distinguish Managed (MIG, identical via template) from Unmanaged (existing, mixed config) instance groups.", vi: "Phân biệt Managed (MIG, giống nhau từ template) với Unmanaged (VM có sẵn, cấu hình lẫn lộn)." },

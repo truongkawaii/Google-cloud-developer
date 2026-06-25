@@ -26,6 +26,26 @@ export const s10: Section = {
     en: "Cloud is much more than 'someone else's computer'. The three service models differ by how much YOU manage vs the cloud provider. IaaS (Infrastructure as a Service): the provider gives only hardware + virtualization; YOU manage the OS, runtime, scaling, load balancing, availability, durability, patching, monitoring, code and config. Example: run an app or database on a self-managed VM. PaaS (Platform as a Service): the provider also manages OS, runtime, scaling, availability, durability, load balancing and OS patching; you focus only on application code, config and (for databases) schema + data. Examples: App Engine / AWS Elastic Beanstalk / Azure App Service for apps; Cloud SQL / AWS RDS / Azure SQL Database for databases. PaaS is NOT limited to apps/databases — managed building blocks exist for storage (Cloud Storage, S3, Azure Blob), analytics (BigQuery, Redshift, Synapse), messaging, ML, etc. In PaaS you usually have NO access to the OS/VM but CAN configure CPU/memory/storage and availability options. SaaS (Software as a Service): the provider manages everything; you just use the application and own only your data + configuration. Examples: Gmail, Google Docs/Calendar, Microsoft 365. Moving IaaS → PaaS → SaaS: control decreases, ease of use increases.",
     vi: "Cloud không chỉ là 'máy tính của người khác'. Ba mô hình dịch vụ khác nhau ở việc BẠN quản lý bao nhiêu so với nhà cung cấp. IaaS (Hạ tầng như dịch vụ): nhà cung cấp chỉ cấp phần cứng + ảo hóa; BẠN quản lý OS, runtime, mở rộng, cân bằng tải, sẵn sàng, độ bền, vá lỗi, giám sát, code và config. Ví dụ: chạy app hoặc database trên VM tự quản. PaaS (Nền tảng như dịch vụ): nhà cung cấp còn quản lý OS, runtime, mở rộng, sẵn sàng, độ bền, cân bằng tải và vá OS; bạn chỉ lo code ứng dụng, config và (với database) schema + dữ liệu. Ví dụ: App Engine / AWS Elastic Beanstalk / Azure App Service cho app; Cloud SQL / AWS RDS / Azure SQL Database cho database. PaaS KHÔNG giới hạn ở app/database — có các khối dựng có quản lý cho lưu trữ (Cloud Storage, S3, Azure Blob), phân tích (BigQuery, Redshift, Synapse), nhắn tin, ML, v.v. Trong PaaS bạn thường KHÔNG truy cập OS/VM nhưng CÓ THỂ cấu hình CPU/bộ nhớ/lưu trữ và tùy chọn sẵn sàng. SaaS (Phần mềm như dịch vụ): nhà cung cấp quản lý mọi thứ; bạn chỉ dùng ứng dụng và sở hữu dữ liệu + cấu hình. Ví dụ: Gmail, Google Docs/Calendar, Microsoft 365. Đi từ IaaS → PaaS → SaaS: quyền kiểm soát giảm, mức dễ dùng tăng.",
   },
+  simpleExplain: {
+    en: `Imagine you want to eat pizza. You have three choices.
+
+First choice: buy flour, cheese and an oven, then make everything yourself. You control every topping, but you do all the work and cleaning. That is IaaS - the cloud gives you a bare kitchen (just the machine) and you build and look after everything else.
+
+Second choice: buy frozen pizza dough with sauce already on it, you just add your toppings and bake. Much less work, but you cannot change the dough recipe. That is PaaS - the cloud handles the boring parts (the machine, updates, keeping it running) and you only add your own part: your app code.
+
+Third choice: order a finished pizza and just eat it. Zero work, but you take it as it comes. That is SaaS - a ready-made app like Gmail that you simply use.
+
+The rule to remember: as you go from making it yourself to ordering it done, you lose control but gain convenience.`,
+    vi: `Hãy tưởng tượng bạn muốn ăn pizza. Bạn có ba lựa chọn.
+
+Cách một: mua bột, phô mai và cả lò nướng, rồi tự tay làm hết. Bạn kiểm soát từng loại nhân, nhưng phải tự làm và tự dọn dẹp. Đó là IaaS - cloud chỉ đưa bạn một cái bếp trống (chỉ là cái máy), còn lại bạn tự dựng và tự lo hết.
+
+Cách hai: mua sẵn đế bánh đã có sốt, bạn chỉ việc thêm nhân rồi nướng. Đỡ việc hơn nhiều, nhưng bạn không đổi được công thức đế. Đó là PaaS - cloud lo những phần chán (cái máy, cập nhật, giữ cho nó luôn chạy), bạn chỉ thêm phần của riêng mình: code ứng dụng.
+
+Cách ba: đặt một cái pizza làm sẵn rồi chỉ việc ăn. Không tốn công gì, nhưng có sao ăn vậy. Đó là SaaS - một app dùng liền như Gmail, bạn chỉ việc xài.
+
+Quy tắc cần nhớ: càng đi từ tự làm sang đặt sẵn, bạn càng mất quyền kiểm soát nhưng càng tiện lợi.`,
+  },
   objectives: [
     { en: "Define IaaS, PaaS and SaaS by who is responsible for what.", vi: "Định nghĩa IaaS, PaaS, SaaS theo việc ai chịu trách nhiệm gì." },
     { en: "Compare IaaS vs PaaS using an application and a database example.", vi: "So sánh IaaS vs PaaS qua ví dụ ứng dụng và database." },

@@ -27,6 +27,26 @@ export const s39: Section = {
     en: "Choosing the right database is one of the most important decisions on the exam. Decide by: schema (fixed vs flexible), transaction needs (atomicity/consistency), latency (seconds/ms/µs), throughput (transactions/sec) and data size (TB/PB/EB). Relational/OLTP → Cloud SQL (MySQL/PostgreSQL/SQL Server, regional, up to a few TB) or Cloud Spanner (global, unlimited horizontal scale, 99.999% availability). Relational/OLAP (analytics, columnar) → BigQuery (petabyte-scale data warehouse). NoSQL document → Firestore/Datastore (serverless, transactions, small-to-medium, mobile/web). NoSQL wide-column → Cloud Bigtable (NOT serverless, 10TB→PB, streaming/analytical/operational, single-row transactions only). In-memory cache → Memorystore (Redis/Memcached, microsecond latency).",
     vi: "Chọn đúng database là một trong những quyết định quan trọng nhất trong đề thi. Quyết định dựa trên: schema (cố định vs linh hoạt), nhu cầu giao dịch (atomicity/consistency), độ trễ (giây/ms/µs), thông lượng (giao dịch/giây) và kích thước dữ liệu (TB/PB/EB). Quan hệ/OLTP → Cloud SQL (MySQL/PostgreSQL/SQL Server, theo region, tới vài TB) hoặc Cloud Spanner (toàn cầu, mở rộng ngang vô hạn, 99.999% sẵn sàng). Quan hệ/OLAP (phân tích, lưu theo cột) → BigQuery (data warehouse quy mô petabyte). NoSQL document → Firestore/Datastore (serverless, có giao dịch, nhỏ-trung bình, mobile/web). NoSQL wide-column → Cloud Bigtable (KHÔNG serverless, 10TB→PB, streaming/phân tích/vận hành, chỉ giao dịch một hàng). Cache trong bộ nhớ → Memorystore (Redis/Memcached, độ trễ micro giây).",
   },
+  simpleExplain: {
+    en: `Choosing a database is like choosing the right container to store your stuff — it depends on what you have and how you'll use it.
+
+Cloud SQL is a normal filing cabinet with neat labeled folders (rows and columns) — great for one office (one region), up to a few terabytes. Cloud Spanner is the same neat style but stretched worldwide and basically endless — use it when your app is global and handles millions of actions per second.
+
+BigQuery is a giant warehouse for asking big questions over mountains of data — perfect for reports and analysis, not for everyday saving.
+
+Firestore/Datastore is a flexible box where each item can have a different shape — handy for apps whose data keeps changing, like a startup or a mobile app. Bigtable is a colossal warehouse built for endless streams (think sensors, logs with timestamps), but it can only handle one item at a time, not group deals.
+
+Memorystore is like sticky notes on your monitor — super fast to grab, used to remember things for a moment so you don't keep digging in the cabinet.`,
+    vi: `Chọn database giống như chọn đúng hộp để cất đồ — tuỳ vào bạn có gì và dùng thế nào.
+
+Cloud SQL là tủ hồ sơ bình thường với các ngăn dán nhãn gọn gàng (hàng và cột) — hợp cho một văn phòng (một region), tối đa vài terabyte. Cloud Spanner cũng gọn như vậy nhưng trải khắp thế giới và gần như vô tận — dùng khi app của bạn toàn cầu và xử lý hàng triệu thao tác mỗi giây.
+
+BigQuery là một nhà kho khổng lồ để đặt câu hỏi lớn trên núi dữ liệu — tuyệt cho báo cáo và phân tích, không phải để lưu hằng ngày.
+
+Firestore/Datastore là cái hộp linh hoạt mà mỗi món có thể có hình dạng khác nhau — tiện cho app mà dữ liệu thay đổi liên tục, như startup hay app điện thoại. Bigtable là nhà kho cực lớn xây cho các dòng dữ liệu bất tận (như cảm biến, log có dấu thời gian), nhưng chỉ xử lý từng món một, không làm gói nhiều món.
+
+Memorystore giống tờ giấy nhớ dán trên màn hình — lấy ra cực nhanh, dùng để nhớ tạm vài thứ cho khỏi phải lục tủ liên tục.`,
+  },
   objectives: [
     { en: "List the factors for choosing a database (schema, transactions, latency, throughput, data size).", vi: "Liệt kê các yếu tố chọn database (schema, giao dịch, độ trễ, thông lượng, kích thước dữ liệu)." },
     { en: "Distinguish OLTP (row storage, small transactions) from OLAP (columnar storage, complex queries).", vi: "Phân biệt OLTP (lưu theo hàng, giao dịch nhỏ) với OLAP (lưu theo cột, truy vấn phức tạp)." },
