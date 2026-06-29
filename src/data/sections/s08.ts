@@ -44,6 +44,31 @@ Anh này làm việc rất giỏi: gần như không bao giờ nghỉ, mở thê
 
 Hai từ cần nhớ: "front-end" là cái cửa khách bước vào (địa chỉ, lối vào). "back-end" là các quầy thật sự đang nấu ăn. Và nếu bạn có anh đón khách xịn (loại HTTP/HTTPS), anh ấy còn đọc được khách muốn gì để đưa "ai gọi pizza qua đây, ai gọi sushi qua kia." Còn anh đón khách bình thường thì chỉ chia đều đám đông mà không đọc nội dung gọi món.`,
   },
+  deepDive: {
+    what: {
+      en: "Cloud Load Balancing is Google Cloud's fully managed service that distributes incoming traffic across many back-end endpoints. It has two core parts: the front-end (the IP address, port and protocol where clients connect, plus an SSL certificate for HTTPS) and the back-end (the group of endpoints that actually serve traffic, such as a MIG, GKE, Cloud Run or a storage bucket). It comes in flavours: Application (HTTP/HTTPS, L7) vs Network (TCP/UDP/SSL, L4), external vs internal, global vs regional.",
+      vi: "Cloud Load Balancing là dịch vụ có quản lý đầy đủ của Google Cloud, phân phối lưu lượng đến qua nhiều back-end endpoint. Nó có hai phần cốt lõi: front-end (địa chỉ IP, port và protocol nơi client kết nối, kèm SSL certificate cho HTTPS) và back-end (nhóm endpoint thực sự phục vụ lưu lượng, như MIG, GKE, Cloud Run hay storage bucket). Nó có nhiều loại: Application (HTTP/HTTPS, L7) vs Network (TCP/UDP/SSL, L4), external vs internal, global vs regional.",
+    },
+    why: {
+      en: "When an app gets millions of requests at once, a single VM collapses. A load balancer spreads that load across many back-ends so no one server is overwhelmed, and with a 99.99% SLA it keeps the app available. It also autoscales capacity with demand and, via health checks, sends traffic only to instances that are actually working, so users never land on a broken server.",
+      vi: "Khi một app nhận hàng triệu request cùng lúc, một VM đơn lẻ sẽ sập. Load balancer trải tải đó qua nhiều back-end nên không server nào bị quá tải, và với SLA 99.99% nó giữ app luôn sẵn sàng. Nó còn tự co giãn capacity theo nhu cầu và, nhờ health check, chỉ gửi lưu lượng tới các instance đang hoạt động thật, nên người dùng không bao giờ rơi vào một server hỏng.",
+    },
+    when: {
+      en: "Use Cloud Load Balancing whenever you have more than one back-end serving the same traffic, or expect spikes that one VM can't handle. Use an Application LB for HTTP/HTTPS web apps that need path/host routing, a Network LB for high-performance TCP/UDP/SSL, a global LB with one Anycast IP for worldwide back-ends, and an internal LB for private traffic inside your VPC. You don't need it for a single low-traffic instance with no HA requirement.",
+      vi: "Dùng Cloud Load Balancing khi bạn có nhiều hơn một back-end phục vụ cùng lưu lượng, hoặc dự kiến spike mà một VM không chịu nổi. Dùng Application LB cho web app HTTP/HTTPS cần định tuyến theo path/host, Network LB cho TCP/UDP/SSL hiệu năng cao, global LB với một Anycast IP cho back-end toàn cầu, và internal LB cho lưu lượng riêng trong VPC. Bạn không cần nó cho một instance ít lưu lượng đơn lẻ không yêu cầu HA.",
+    },
+    how: {
+      en: "Prepare a back-end (often a MIG from an instance template) and create a health check. Then decide the type: Application vs Network, external vs internal, global vs regional. Configure the front-end (IP, port, protocol, and an SSL cert for HTTPS) and the back-end (the instance group, the health check and a balancing mode like CPU 80%). For HTTP(S) add routing rules by path/host/header/method, and optionally enable Cloud CDN to cache static content at edge locations. Creating the LB takes about 10 to 15 minutes.",
+      vi: "Chuẩn bị một back-end (thường là MIG từ instance template) và tạo một health check. Rồi quyết định loại: Application vs Network, external vs internal, global vs regional. Cấu hình front-end (IP, port, protocol, và SSL cert cho HTTPS) và back-end (instance group, health check và một balancing mode như CPU 80%). Với HTTP(S) thêm routing rule theo path/host/header/method, và tuỳ chọn bật Cloud CDN để cache nội dung tĩnh tại edge location. Tạo LB mất khoảng 10 đến 15 phút.",
+    },
+    examples: [
+      { en: "A web app behind an external global Application LB serves users worldwide from one Anycast IP.", vi: "Một web app sau một Application LB global external phục vụ người dùng toàn cầu từ một Anycast IP." },
+      { en: "Routing rules send in28minutes.com/a to one back-end and in28minutes.com/b to another on the same LB.", vi: "Routing rule gửi in28minutes.com/a tới một back-end và in28minutes.com/b tới back-end khác trên cùng một LB." },
+      { en: "A health check on port 80 stops the LB from routing to a VM whose app has crashed.", vi: "Một health check trên port 80 ngăn LB định tuyến tới một VM có app đã sập." },
+      { en: "Enabling Cloud CDN on the back-end caches images at edge locations so far-away users load them faster.", vi: "Bật Cloud CDN trên back-end cache hình ảnh tại edge location nên người dùng ở xa tải nhanh hơn." },
+      { en: "A high-throughput TCP service uses a Network (L4) LB instead of an Application LB for lower overhead.", vi: "Một dịch vụ TCP thông lượng cao dùng Network LB (L4) thay vì Application LB để ít overhead hơn." },
+    ],
+  },
   objectives: [
     { en: "Explain what Cloud Load Balancing is and its key features (HA 99.99%, autoscaling, global, internal, health checks).", vi: "Giải thích Cloud Load Balancing là gì và các tính năng chính (HA 99.99%, autoscaling, global, internal, health check)." },
     { en: "Define front-end vs back-end in load balancing terminology.", vi: "Định nghĩa front-end vs back-end trong thuật ngữ cân bằng tải." },

@@ -40,6 +40,31 @@ Blue-green là dựng hẳn một nhà hàng thứ hai với thực đơn mới 
 A/B testing thử món mới trên một nhóm khách để so sánh, còn shadow testing thì lén nấu món mới luôn nhưng không phục vụ, chỉ để thử bếp.
 Quy tắc quan trọng: hễ thực đơn cũ và mới cùng chạy một lúc thì cái bếp dùng chung (database của bạn) phải làm việc được với cả hai.`,
   },
+  deepDive: {
+    what: {
+      en: "Release management is how you safely move an app from version 1 to version 2 in production. The main strategies are Recreate (stop V1, deploy V2), Rolling (update instances batch by batch), Rolling with additional batch, Canary (V2 to a small subset first), and Blue-green (a full parallel V2 you switch to at once). Alongside them sit A/B testing (route a percentage of users to a feature) and Shadow testing (mirror real traffic to V2 without serving it).",
+      vi: "Quản lý phát hành là cách bạn chuyển an toàn một app từ version 1 sang version 2 trên production. Các chiến lược chính là Recreate (dừng V1, deploy V2), Rolling (cập nhật instance theo từng lô), Rolling with additional batch, Canary (V2 lên một nhóm nhỏ trước), và Blue-green (một bản V2 song song đầy đủ rồi chuyển sang cùng lúc). Bên cạnh đó là A/B testing (định tuyến một phần người dùng tới một tính năng) và Shadow testing (nhân bản lưu lượng thật tới V2 mà không phục vụ).",
+    },
+    why: {
+      en: "Deploying a new version is risky: a bad release can cause downtime, lose data or hit every user at once. These strategies trade off downtime, cost, speed and risk so you can pick the right balance for each app. Choosing well lets you ship often with confidence and roll back quickly when something breaks.",
+      vi: "Triển khai phiên bản mới rất rủi ro: một bản lỗi có thể gây downtime, mất dữ liệu hoặc ảnh hưởng mọi người dùng cùng lúc. Các chiến lược này đánh đổi giữa downtime, chi phí, tốc độ và rủi ro để bạn chọn cân bằng phù hợp cho từng app. Chọn đúng giúp bạn phát hành thường xuyên một cách tự tin và rollback nhanh khi có sự cố.",
+    },
+    when: {
+      en: "Pick by your constraints: downtime acceptable and cheapest = Recreate; zero downtime with no extra infra but slower = Rolling; never drop capacity = Rolling with additional batch; test on live traffic before full rollout = Canary; instant switch and easy rollback (if you can pay double infra) = Blue-green. A key rule: whenever two versions are live at once (rolling, canary, blue-green, shadow) your shared database/services MUST be backward-compatible; only Recreate avoids this.",
+      vi: "Chọn theo ràng buộc: chấp nhận downtime và rẻ nhất = Recreate; zero downtime không thêm hạ tầng nhưng chậm hơn = Rolling; không sụt công suất = Rolling with additional batch; test trên lưu lượng thật trước khi triển khai toàn bộ = Canary; chuyển tức thì và rollback dễ (nếu trả nổi gấp đôi hạ tầng) = Blue-green. Quy tắc then chốt: khi hai version cùng live (rolling, canary, blue-green, shadow) thì database/dịch vụ dùng chung PHẢI tương thích ngược; chỉ Recreate tránh được điều này.",
+    },
+    how: {
+      en: "On Managed Instance Groups use gcloud compute instance-groups managed rolling-action start-update with maxSurge and maxUnavailable, and canary via --canary-version. On App Engine use gcloud app deploy --no-promote then traffic splitting (--splits) or --migrate. On GKE set the Deployment strategy to RollingUpdate or Recreate (maxSurge/maxUnavailable), and do canary/blue-green with Istio/Anthos Service Mesh or Spinnaker. Always favor small incremental changes and automation.",
+      vi: "Trên Managed Instance Group dùng gcloud compute instance-groups managed rolling-action start-update với maxSurge và maxUnavailable, và canary qua --canary-version. Trên App Engine dùng gcloud app deploy --no-promote rồi chia traffic (--splits) hoặc --migrate. Trên GKE đặt strategy Deployment là RollingUpdate hoặc Recreate (maxSurge/maxUnavailable), và làm canary/blue-green bằng Istio/Anthos Service Mesh hoặc Spinnaker. Luôn ưu tiên thay đổi nhỏ tăng dần và tự động hoá.",
+    },
+    examples: [
+      { en: "A small internal tool used only at night uses Recreate because a few minutes of downtime is fine and it is the cheapest option.", vi: "Một công cụ nội bộ chỉ dùng ban đêm dùng Recreate vì vài phút downtime không sao và đó là cách rẻ nhất." },
+      { en: "A web API uses a rolling update with maxUnavailable=0 and maxSurge=2 so capacity never dips while V2 rolls out.", vi: "Một web API dùng rolling update với maxUnavailable=0 và maxSurge=2 để công suất không sụt khi V2 triển khai." },
+      { en: "A team sends 5% of traffic to V2 as a canary; error rates look fine, so they finish the rollout to 100%.", vi: "Một đội đưa 5% traffic sang V2 làm canary; tỷ lệ lỗi ổn nên họ hoàn tất triển khai lên 100%." },
+      { en: "A bank uses blue-green so it can flip all traffic to V2 instantly and flip straight back if the release misbehaves.", vi: "Một ngân hàng dùng blue-green để chuyển toàn bộ traffic sang V2 tức thì và chuyển ngược ngay nếu bản phát hành trục trặc." },
+      { en: "Before launch, a team shadow-tests V2 by mirroring real traffic to it, stubbing the payment call so customers are not charged twice.", vi: "Trước khi ra mắt, một đội shadow-test V2 bằng cách nhân bản lưu lượng thật tới nó, stub lời gọi thanh toán để khách không bị tính tiền hai lần." },
+    ],
+  },
   objectives: [
     { en: "List release-management goals (zero downtime, one version, low cost, test with prod traffic).", vi: "Liệt kê mục tiêu quản lý phát hành (zero downtime, một version, chi phí thấp, test bằng lưu lượng prod)." },
     { en: "Compare recreate, rolling, rolling-with-batch, canary and blue-green strategies.", vi: "So sánh các chiến lược recreate, rolling, rolling-with-batch, canary và blue-green." },

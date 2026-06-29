@@ -41,6 +41,31 @@ Trước khi dùng máy, bạn phải bật nó lên (enable API). Để chứng
 
 Nếu máy trả về lỗi: các mã 400/401/403/404 nghĩa là BẠN sai (sai yêu cầu, sai mật khẩu, thiếu quyền, sai món) — hãy sửa, đừng bấm lại. Các mã 429/500/503 nghĩa là máy đang bận hoặc hỏng — chờ lâu hơn một chút mỗi lần rồi thử lại (exponential backoff).`,
   },
+  deepDive: {
+    what: {
+      en: "Almost every GCP service exposes a Cloud API that you call to manage and use it, supporting both JSON/REST and gRPC. You can call these APIs directly (low-level, you handle TLS) or via client libraries that wrap the details for you. There are two library families: the older Google API Client Libraries (REST only) and the newer, recommended Google Cloud Client Libraries (REST + gRPC, best performance and usability). Cloud Storage is one such service, with a flat namespace where 'folders' are just zero-byte placeholder objects ending in '/'.",
+      vi: "Hầu hết mọi dịch vụ GCP đều có Cloud API để bạn gọi nhằm quản lý và sử dụng nó, hỗ trợ cả JSON/REST và gRPC. Bạn có thể gọi API trực tiếp (mức thấp, tự lo TLS) hoặc qua client library bọc sẵn chi tiết giúp bạn. Có hai họ thư viện: Google API Client Libraries cũ (chỉ REST) và Google Cloud Client Libraries mới hơn, được khuyến nghị (REST + gRPC, hiệu năng và khả dụng tốt nhất). Cloud Storage là một dịch vụ như vậy, với flat namespace nơi 'folder' chỉ là object placeholder 0 byte kết thúc bằng '/'.",
+    },
+    why: {
+      en: "Client libraries save you from writing low-level HTTP/TLS code, handling auth, and parsing responses, so you write less and safer code. Choosing gRPC vs REST matters because gRPC can be up to 10x faster for high-throughput services while REST is easier to consume. Understanding ADC (Application Default Credentials) and the right error-handling strategy prevents authentication bugs and avoids hammering a busy server with blind retries.",
+      vi: "Client library giúp bạn khỏi viết code HTTP/TLS mức thấp, khỏi tự xử lý auth và parse response, nên bạn viết ít code hơn và an toàn hơn. Chọn gRPC vs REST quan trọng vì gRPC nhanh tới 10x cho dịch vụ thông lượng cao trong khi REST dễ tiêu thụ hơn. Hiểu ADC (Application Default Credentials) và chiến lược xử lý lỗi đúng giúp tránh lỗi xác thực và tránh dội liên tục một server đang bận bằng retry mù.",
+    },
+    when: {
+      en: "Choose gRPC when you need best performance, binary payloads, or HTTP/2; choose REST when you want easy consumption (cURL, no special libraries). Always enable an API before using it. Retry with exponential backoff ONLY for 429 (resource exhausted) and 500/503; for 400/401/403/404 do NOT retry — fix the request, token, permission, or resource instead. Do not scale request rate faster than roughly doubling every 20 minutes for Cloud Storage.",
+      vi: "Chọn gRPC khi cần hiệu năng tốt nhất, payload nhị phân, hoặc HTTP/2; chọn REST khi muốn dễ tiêu thụ (cURL, không cần thư viện đặc biệt). Luôn bật API trước khi dùng. Chỉ retry với exponential backoff cho 429 (cạn tài nguyên) và 500/503; với 400/401/403/404 thì KHÔNG retry — hãy sửa request, token, quyền, hoặc tài nguyên. Đừng tăng tốc độ request nhanh hơn khoảng gấp đôi mỗi 20 phút với Cloud Storage.",
+    },
+    how: {
+      en: "Integration is three steps: add the client library dependency (Maven/Gradle, npm, pip), set up authentication, then write the code. Authentication uses ADC, which checks the GOOGLE_APPLICATION_CREDENTIALS env var (a service account key file) first, then the service account attached to the compute resource, else errors. Best practice is to attach a service account to the resource (Compute Engine/Cloud Run/Functions/GKE) so you avoid key files. Enable APIs with gcloud services enable, and watch usage in the API dashboard.",
+      vi: "Tích hợp gồm ba bước: thêm dependency client library (Maven/Gradle, npm, pip), thiết lập xác thực, rồi viết code. Xác thực dùng ADC, nó kiểm tra biến môi trường GOOGLE_APPLICATION_CREDENTIALS (file key service account) trước, rồi service account gắn với tài nguyên compute, nếu không thì lỗi. Thực hành tốt là gắn service account vào tài nguyên (Compute Engine/Cloud Run/Functions/GKE) để khỏi dùng file key. Bật API bằng gcloud services enable, và theo dõi mức dùng trong API dashboard.",
+    },
+    examples: [
+      { en: "A client library on a Compute Engine VM with no GOOGLE_APPLICATION_CREDENTIALS set: ADC uses the service account attached to the VM.", vi: "Client library trên VM Compute Engine không đặt GOOGLE_APPLICATION_CREDENTIALS: ADC dùng service account gắn với VM." },
+      { en: "An API call returns HTTP 429 (resource exhausted): retry with exponential backoff (e.g. 30s, 1m, 2m).", vi: "Lệnh gọi API trả về HTTP 429 (cạn tài nguyên): retry với exponential backoff (vd 30s, 1m, 2m)." },
+      { en: "An API call returns HTTP 403: do not retry — the caller lacks permission, so grant the right IAM role.", vi: "Lệnh gọi API trả về HTTP 403: đừng retry — người gọi thiếu quyền, hãy cấp đúng IAM role." },
+      { en: "You want the recommended library with best performance: pick Google Cloud Client Libraries (REST + gRPC), not the older Google API Client Libraries.", vi: "Bạn muốn thư viện khuyến nghị có hiệu năng tốt nhất: chọn Google Cloud Client Libraries (REST + gRPC), không phải Google API Client Libraries cũ." },
+      { en: "An empty folder in Cloud Storage is stored as a zero-byte placeholder object whose key ends in '/', e.g. my-folder/.", vi: "Một folder rỗng trong Cloud Storage được lưu là object placeholder 0 byte có key kết thúc bằng '/', vd my-folder/." },
+    ],
+  },
   objectives: [
     { en: "Compare gRPC and REST for API design (performance vs ease of consumption).", vi: "So sánh gRPC và REST khi thiết kế API (hiệu năng vs dễ tiêu thụ)." },
     { en: "Distinguish direct API calls vs client libraries, and the two library types.", vi: "Phân biệt gọi API trực tiếp vs client library, và hai loại thư viện." },

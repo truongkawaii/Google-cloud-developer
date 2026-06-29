@@ -50,6 +50,31 @@ Có ba loại biển: loại chỉ thấy bên trong chợ (ClusterIP), loại m
 
 Thuê mỗi quầy một bác bảo vệ thì tốn kém. Ingress giống một quầy lễ tân thông minh, đọc yêu cầu: "muốn quầy pizza? rẽ trái; quầy nước? rẽ phải." Gateway API là phiên bản lễ tân mới và xịn hơn, xử lý nhiều tình huống hơn và cho ban quản lý toà nhà với chủ quầy mỗi bên tự lo phần của mình.`,
   },
+  deepDive: {
+    what: {
+      en: "Kubernetes networking is how pods are reached and how they reach each other. Because pods are ephemeral and their IPs change, a Service gives a stable IP plus a DNS name and load balances across the matching pods. There are three Service types — ClusterIP (internal only, the default), NodePort (a static port on every node) and LoadBalancer (a cloud load balancer with a public IP). For routing many services behind one entry point you use an Ingress, or the newer Gateway API.",
+      vi: "Mạng Kubernetes là cách pod được truy cập và cách chúng gọi nhau. Vì pod phù du và IP đổi liên tục, một Service cho IP ổn định cùng tên DNS và cân bằng tải qua các pod khớp. Có ba loại Service — ClusterIP (chỉ nội bộ, mặc định), NodePort (cổng tĩnh trên mọi node) và LoadBalancer (cloud load balancer kèm IP public). Để định tuyến nhiều service sau một điểm vào, bạn dùng Ingress, hoặc Gateway API mới hơn.",
+    },
+    why: {
+      en: "Without a Service, clients would have to track pod IPs that constantly change, which is impossible at scale. A Service decouples callers from pods and spreads load automatically. DNS service discovery lets microservices call each other by name instead of hardcoded IPs. An Ingress avoids the waste of one cloud load balancer (and one external IP) per microservice by letting a single load balancer route to many services.",
+      vi: "Không có Service, client phải theo dõi IP pod liên tục đổi, điều bất khả ở quy mô lớn. Service tách caller khỏi pod và phân tải tự động. Service discovery qua DNS cho microservice gọi nhau bằng tên thay vì hardcode IP. Một Ingress tránh lãng phí kiểu mỗi microservice một cloud load balancer (và một IP ngoài) bằng cách cho một load balancer định tuyến tới nhiều service.",
+    },
+    when: {
+      en: "Use ClusterIP for backend/database services no external user should reach; NodePort for quick external dev/test access via nodeIP:nodePort; LoadBalancer for a public, highly available standalone app. Use an Ingress when many web apps share one entry point (HTTP/HTTPS only). Choose the Gateway API when you need TCP/UDP/gRPC/TLS, multi-namespace routing, better status, or platform/app team role separation. Do not give each microservice its own LoadBalancer.",
+      vi: "Dùng ClusterIP cho service backend/database không cho người ngoài truy cập; NodePort để truy cập ngoài nhanh trong dev/test qua nodeIP:nodePort; LoadBalancer cho một app đơn lẻ public, sẵn sàng cao. Dùng Ingress khi nhiều web app dùng chung một điểm vào (chỉ HTTP/HTTPS). Chọn Gateway API khi cần TCP/UDP/gRPC/TLS, định tuyến đa namespace, trạng thái tốt hơn, hay tách vai trò đội platform/ứng dụng. Đừng cấp cho mỗi microservice một LoadBalancer riêng.",
+    },
+    how: {
+      en: "Create a Service imperatively with kubectl expose deployment <name> --type=TYPE, or declaratively via a Service manifest with a selector and ports (port = front-end, targetPort = container). Call another service by its DNS name service.namespace.svc.cluster.local (same namespace can use just the short name). For an Ingress, apply an Ingress manifest with path/host rules pointing to ClusterIP backends — but it only routes once an Ingress Controller (NGINX, GKE built-in) is installed. Gateway API uses GatewayClass + Gateway + HTTPRoute objects.",
+      vi: "Tạo Service kiểu mệnh lệnh bằng kubectl expose deployment <name> --type=TYPE, hoặc khai báo qua manifest Service với selector và ports (port = front-end, targetPort = container). Gọi service khác bằng tên DNS service.namespace.svc.cluster.local (cùng namespace chỉ cần tên ngắn). Với Ingress, apply manifest Ingress có luật path/host trỏ tới backend ClusterIP — nhưng nó chỉ định tuyến khi đã cài Ingress Controller (NGINX, của GKE). Gateway API dùng các đối tượng GatewayClass + Gateway + HTTPRoute.",
+    },
+    examples: [
+      { en: "A payments backend uses ClusterIP so only other in-cluster services can reach it, never the public internet.", vi: "Backend thanh toán dùng ClusterIP để chỉ service trong cluster gọi được, không ra internet công khai." },
+      { en: "Currency-conversion calls currency-exchange by DNS name currency-exchange.default.svc.cluster.local, no hardcoded IP.", vi: "Currency-conversion gọi currency-exchange bằng tên DNS currency-exchange.default.svc.cluster.local, không hardcode IP." },
+      { en: "Five microservices share one Ingress that path-routes /orders, /users, /payments instead of five separate cloud LBs.", vi: "Năm microservice dùng chung một Ingress định tuyến theo path /orders, /users, /payments thay vì năm cloud LB riêng." },
+      { en: "An applied Ingress YAML does nothing until an NGINX Ingress Controller is installed to apply its rules.", vi: "Một YAML Ingress đã apply không làm gì cho tới khi cài NGINX Ingress Controller để áp luật của nó." },
+      { en: "Team-a and team-b in separate namespaces attach their HTTPRoutes to one shared Gateway via the Gateway API.", vi: "Team-a và team-b ở các namespace riêng gắn HTTPRoute của họ vào một Gateway dùng chung qua Gateway API." },
+    ],
+  },
   objectives: [
     { en: "Explain why pods need a Service (ephemeral pods, changing IPs) and what a Service provides (stable IP + DNS + load balancing).", vi: "Giải thích vì sao pod cần Service (pod phù du, IP đổi liên tục) và Service cung cấp gì (IP + DNS ổn định + cân bằng tải)." },
     { en: "Distinguish the three Service types: ClusterIP vs NodePort vs LoadBalancer and pick the right one per scenario.", vi: "Phân biệt ba loại Service: ClusterIP vs NodePort vs LoadBalancer và chọn đúng cho từng tình huống." },

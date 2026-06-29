@@ -50,6 +50,31 @@ Nhãn (label) giống mấy miếng dán màu bạn dán lên đồ vật, để
 
 Mật khẩu thì cất trong hộp khoá (Secret); cài đặt thường thì để trong cặp giấy mở (ConfigMap). Namespace giống như chia một phòng học to thành nhiều khu, để mỗi nhóm có chỗ riêng và không nhóm nào giành hết đồ dùng.`,
   },
+  deepDive: {
+    what: {
+      en: "Declarative Kubernetes means you write a YAML manifest describing the DESIRED state of your resources, then run kubectl apply -f file.yaml. Every manifest has four parts: apiVersion, kind, metadata (name, namespace, labels) and spec. Kubernetes continuously reconciles actual state to match what you declared. This same model covers Deployments, Services, ConfigMaps, Secrets, namespaces and specialized controllers like StatefulSet and DaemonSet.",
+      vi: "Kubernetes khai báo nghĩa là bạn viết manifest YAML mô tả trạng thái MONG MUỐN của tài nguyên, rồi chạy kubectl apply -f file.yaml. Mọi manifest có bốn phần: apiVersion, kind, metadata (name, namespace, labels) và spec. Kubernetes liên tục điều hoà trạng thái thực tế cho khớp điều bạn khai báo. Cùng mô hình này bao trùm Deployment, Service, ConfigMap, Secret, namespace và các controller chuyên biệt như StatefulSet và DaemonSet.",
+    },
+    why: {
+      en: "Imperative kubectl commands are hard to repeat, review, or roll back; a declarative manifest is a single source of truth you can store in Git, review in a pull request, and re-apply across dev/qa/prod. On re-apply Kubernetes changes only what differs, so updates are safe and predictable. Labels, probes, ConfigMaps/Secrets and namespaces all become explicit, versioned configuration instead of ad-hoc commands.",
+      vi: "Lệnh kubectl mệnh lệnh khó lặp lại, khó review hay rollback; manifest khai báo là một nguồn sự thật duy nhất bạn lưu trong Git, review trong pull request, và áp lại qua dev/qa/prod. Khi apply lại, Kubernetes chỉ đổi phần khác biệt, nên cập nhật an toàn và dự đoán được. Label, probe, ConfigMap/Secret và namespace đều trở thành cấu hình tường minh, có phiên bản thay vì lệnh tuỳ hứng.",
+    },
+    when: {
+      en: "Use declarative YAML for any real workload you intend to maintain, version, or run in more than one environment. Use ConfigMap for non-sensitive config and Secret for passwords/keys/tokens. Pick StatefulSet when pods need stable identity and per-pod storage (Kafka, databases), DaemonSet when you need one pod per node (logging/monitoring agents), and PodDisruptionBudget during node maintenance. Avoid quick imperative kubectl run/expose except for throwaway experiments, and do not put credentials in a ConfigMap.",
+      vi: "Dùng YAML khai báo cho mọi workload thực mà bạn định bảo trì, đánh phiên bản, hay chạy ở nhiều môi trường. Dùng ConfigMap cho config không nhạy cảm và Secret cho mật khẩu/key/token. Chọn StatefulSet khi pod cần định danh ổn định và lưu trữ theo pod (Kafka, database), DaemonSet khi cần một pod mỗi node (agent logging/monitoring), và PodDisruptionBudget khi bảo trì node. Tránh kubectl run/expose mệnh lệnh trừ thử nghiệm vứt đi, và đừng để credential trong ConfigMap.",
+    },
+    how: {
+      en: "Write the manifest with apiVersion/kind/metadata/spec, set labels on the pod template and matching selector, then kubectl apply -f file.yaml. Tune the deployment strategy (rolling update with maxSurge/maxUnavailable) and add liveness/readiness/startup probes for self-healing. Inject config with configMapKeyRef and secrets with secretKeyRef as env vars. Create namespaces with kubectl create namespace and scope commands with -n; clean up with kubectl delete -f file.yaml.",
+      vi: "Viết manifest với apiVersion/kind/metadata/spec, đặt label trên pod template và selector khớp, rồi kubectl apply -f file.yaml. Tinh chỉnh chiến lược deployment (rolling update với maxSurge/maxUnavailable) và thêm probe liveness/readiness/startup cho self-healing. Inject config bằng configMapKeyRef và secret bằng secretKeyRef thành env var. Tạo namespace bằng kubectl create namespace và giới hạn lệnh bằng -n; dọn dẹp bằng kubectl delete -f file.yaml.",
+    },
+    examples: [
+      { en: "kubectl apply -f deployment.yaml creates 3 replicas; editing replicas to 5 and re-applying changes only the replica count.", vi: "kubectl apply -f deployment.yaml tạo 3 replica; sửa replicas thành 5 rồi apply lại chỉ đổi số replica." },
+      { en: "A Service with selector app=hello, version=v2 routes traffic only to v2 pods even though v1 pods also carry app=hello.", vi: "Một Service với selector app=hello, version=v2 chỉ định tuyến traffic tới pod v2 dù pod v1 cũng mang app=hello." },
+      { en: "Store DB_HOST and DB_PORT in a ConfigMap but the DB password in a Secret, then inject both as env vars into the pod.", vi: "Lưu DB_HOST và DB_PORT trong ConfigMap nhưng mật khẩu DB trong Secret, rồi inject cả hai thành env var vào pod." },
+      { en: "Run Kafka as a StatefulSet so brokers get stable names kafka-0, kafka-1 and keep their own persistent volumes.", vi: "Chạy Kafka bằng StatefulSet để broker có tên ổn định kafka-0, kafka-1 và giữ volume bền riêng." },
+      { en: "Set a PodDisruptionBudget with minAvailable: 3 so node maintenance never drops below three running pods.", vi: "Đặt PodDisruptionBudget với minAvailable: 3 để bảo trì node không bao giờ xuống dưới ba pod đang chạy." },
+    ],
+  },
   objectives: [
     { en: "Write a declarative manifest (apiVersion, kind, metadata, spec) and apply it with kubectl apply -f.", vi: "Viết manifest khai báo (apiVersion, kind, metadata, spec) và áp bằng kubectl apply -f." },
     { en: "Use labels and selectors to group resources and route Service traffic to the right pods.", vi: "Dùng label và selector để nhóm tài nguyên và định tuyến traffic Service tới đúng pod." },

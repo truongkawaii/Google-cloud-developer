@@ -57,6 +57,31 @@ Một mẹo hay là để những thứ hay đọc cùng nhau nằm cạnh nhau.
 Một lưu ý: đừng thiết kế primary key kiểu mỗi hàng mới luôn lớn hơn hàng trước (như lấy giờ đồng hồ làm phần đầu). Như thế mọi người dồn hết vào cùng một người phụ giúp một lúc và làm chậm lại (gọi là hotspot).
 Cũng có ba cách để thay đổi dữ liệu: một cách khoá các hàng lại để đọc và ghi an toàn, một cách chỉ đọc nhiều thứ một cách nhất quán, và một cách để cập nhật cực nhiều hàng cùng lúc mà không làm đông cứng cả bảng.`,
   },
+  deepDive: {
+    what: {
+      en: "Cloud Spanner is a fully managed relational database that is also globally distributed. It combines the SQL and ACID transactions of a traditional database with the horizontal scaling and high availability of a NoSQL system. Unlike Cloud SQL, it can scale out both reads and writes across many nodes and even across regions worldwide, while staying strongly consistent.",
+      vi: "Cloud Spanner là database quan hệ được quản lý hoàn toàn và đồng thời phân tán toàn cầu. Nó kết hợp SQL và transaction ACID của database truyền thống với khả năng mở rộng ngang và availability cao của hệ NoSQL. Khác Cloud SQL, nó mở rộng được cả đọc lẫn ghi qua nhiều node và thậm chí qua nhiều region trên thế giới, mà vẫn nhất quán mạnh.",
+    },
+    why: {
+      en: "Some mission-critical applications, like global banking or inventory systems, need a relational database that never goes down (99.999%) and can grow without sharding it yourself. Regular databases force you to choose between consistency and global scale; Spanner gives you both. The trade-off is cost, so you only reach for it when you genuinely need that combination.",
+      vi: "Một số ứng dụng trọng yếu, như hệ thống ngân hàng hay tồn kho toàn cầu, cần một database quan hệ gần như không bao giờ sập (99.999%) và lớn lên được mà bạn không phải tự sharding. Database thường buộc bạn chọn giữa nhất quán và quy mô toàn cầu; Spanner cho cả hai. Đánh đổi là chi phí, nên chỉ dùng khi bạn thực sự cần sự kết hợp đó.",
+    },
+    when: {
+      en: "Choose Spanner when you need a relational database that spans multiple regions, with strong consistency, very high availability and write scaling. Do NOT choose it for small regional apps where Cloud SQL is enough, or for non-relational workloads (use Firestore/Bigtable), because Spanner is significantly more expensive and overkill at small scale.",
+      vi: "Chọn Spanner khi bạn cần database quan hệ trải nhiều region, nhất quán mạnh, availability rất cao và mở rộng ghi. KHÔNG chọn nó cho app regional nhỏ mà Cloud SQL đã đủ, hoặc cho workload phi quan hệ (dùng Firestore/Bigtable), vì Spanner đắt hơn nhiều và là thừa thãi ở quy mô nhỏ.",
+    },
+    how: {
+      en: "Create an instance with a config (regional or multi-region) and a size in nodes or processing units (1 node = 1000 PU, minimum 100 PU). Design the schema carefully: use INTERLEAVED tables to co-locate parent and child rows, and avoid monotonically increasing primary keys to prevent hotspots. Build apps with Cloud Client Libraries, and pick a transaction mode: locking read-write for writes, read-only for consistent reads, or partitioned DML for bulk updates. Export only via Console or Dataflow.",
+      vi: "Tạo instance với một config (regional hoặc multi-region) và kích thước theo node hoặc processing unit (1 node = 1000 PU, tối thiểu 100 PU). Thiết kế schema cẩn thận: dùng bảng INTERLEAVED để đặt hàng cha và con cùng nhau, và tránh primary key tăng đơn điệu để khỏi hotspot. Xây app bằng Cloud Client Libraries, và chọn chế độ giao dịch: locking read-write cho ghi, read-only cho đọc nhất quán, hoặc partitioned DML cho cập nhật hàng loạt. Export chỉ qua Console hoặc Dataflow.",
+    },
+    examples: [
+      { en: "A global payment platform stores accounts in a multi-region Spanner config to get 99.999% availability and strong consistency everywhere.", vi: "Một nền tảng thanh toán toàn cầu lưu tài khoản trong config Spanner multi-region để có 99.999% availability và nhất quán mạnh ở mọi nơi." },
+      { en: "A to-do app interleaves the Todos table in the Users table so each user and their todos sit on the same node for fast reads.", vi: "Một app to-do interleave bảng Todos trong bảng Users để mỗi user và todos của họ nằm cùng node, đọc nhanh." },
+      { en: "An engineer avoids using a timestamp as the first key segment, instead leading with a UserId, to spread writes evenly.", vi: "Một kỹ sư tránh dùng timestamp làm phần đầu của key, thay vào đó dẫn đầu bằng UserId, để rải ghi đều." },
+      { en: "A nightly job backfills a default value into millions of rows using Partitioned DML so the table is not fully locked.", vi: "Một job ban đêm backfill giá trị mặc định vào hàng triệu hàng bằng Partitioned DML để bảng không bị khoá hoàn toàn." },
+      { en: "A reporting feature runs several SELECTs inside a read-only transaction to see a consistent snapshot of the data.", vi: "Một tính năng báo cáo chạy nhiều câu SELECT trong một read-only transaction để thấy một ảnh chụp dữ liệu nhất quán." },
+    ],
+  },
   objectives: [
     { en: "Describe Cloud Spanner: managed relational, globally distributed, 99.999%, strong consistency.", vi: "Mô tả Cloud Spanner: quan hệ có quản lý, phân tán toàn cầu, 99.999%, nhất quán mạnh." },
     { en: "Explain horizontal scaling for reads AND writes via nodes / processing units.", vi: "Giải thích mở rộng ngang cho cả đọc VÀ ghi qua node / processing unit." },

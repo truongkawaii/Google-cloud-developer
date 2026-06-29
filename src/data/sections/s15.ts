@@ -44,6 +44,31 @@ Cloud Run also comes in four flavors depending on the job: one for normal websit
 Điểm hay nhất là nó chỉ thức dậy khi thật sự có người cần. Không ai ghé? Nó ngủ hẳn và bạn trả 0 đồng. Đột nhiên đông khách? Nó lập tức nhân ra nhiều bản để phục vụ, xong rồi lại ngủ. Bạn chỉ trả tiền cho đúng những lúc nó làm việc.
 Cloud Run còn có bốn kiểu tuỳ việc: một kiểu cho website và app người ta vào xem, một kiểu cho việc nhỏ tự chạy khi có chuyện xảy ra (như tạo ảnh thu nhỏ ngay sau khi ai đó tải ảnh lên), một kiểu cho việc chạy một lần rồi xong (như dọn dẹp lúc nửa đêm), và một kiểu cho mấy "công nhân" thầm lặng chạy nền cứ liên tục lấy việc từ một danh sách.`,
   },
+  deepDive: {
+    what: {
+      en: "Cloud Run is a fully-managed serverless platform that runs any CONTAINER in seconds, built on the open Knative standard. You give it source code or a container image, and it builds, deploys, autoscales (including scale-to-zero), and bills you only for what you use (CPU, memory, requests). It offers four resource types: Services, Functions, Jobs, and Worker Pools.",
+      vi: "Cloud Run la nen tang serverless duoc quan ly hoan toan, chay moi CONTAINER trong vai giay, dung tren chuan mo Knative. Ban dua source code hoac container image, no build, deploy, tu co gian (ke ca scale-to-zero), va chi tinh tien theo muc dung (CPU, bo nho, request). No co bon loai tai nguyen: Services, Functions, Jobs va Worker Pools.",
+    },
+    why: {
+      en: "Cloud Run removes all server management while still letting you run any language packaged as a container, so there is no vendor lock-in (Knative is portable). Scale-to-zero means you pay nothing when idle, which is ideal for spiky or unpredictable traffic. Compared to App Engine it adds multi-region support and Committed Use Discounts; compared to Compute Engine it removes almost all operational responsibility.",
+      vi: "Cloud Run xoa bo moi viec quan ly server ma van cho ban chay moi ngon ngu duoc dong goi thanh container, nen khong bi khoa nha cung cap (Knative co tinh di dong). Scale-to-zero nghia la khong ton phi luc ranh, ly tuong cho traffic giat cuc hoac kho doan. So voi App Engine no them ho tro da region va Committed Use Discounts; so voi Compute Engine no bo gan het trach nhiem van hanh.",
+    },
+    when: {
+      en: "Use a Service for web apps, REST APIs, or streaming (HTTP/gRPC/WebSockets); a Function for lightweight event-driven logic; a Job for run-to-completion or scheduled batch tasks; a Worker Pool for continuous pull-based background processing from Pub/Sub or Kafka. Pick Cloud Run when you want minimal ops and pay-per-use for containers. Avoid it when you need persistent stateful servers or low-level OS control — Compute Engine or GKE fits better.",
+      vi: "Dung Service cho web app, REST API, hoac streaming (HTTP/gRPC/WebSockets); Function cho logic nhe huong su kien; Job cho tac vu chay-toi-hoan-thanh hoac batch theo lich; Worker Pool cho xu ly nen lien tuc kieu pull tu Pub/Sub hoac Kafka. Chon Cloud Run khi muon van hanh toi thieu va tra-theo-dung cho container. Tranh khi can server co trang thai ben vung hoac kiem soat OS muc thap — Compute Engine hoac GKE hop hon.",
+    },
+    how: {
+      en: "The typical flow is: containerize your app (Dockerfile or buildpack) → push to Artifact Registry → deploy → split traffic across revisions. Deploy with gcloud run deploy NAME --image=IMAGE --region=REGION, or let Cloud Run build from source. The hierarchy is Project → Service → Revision → Instance: each deploy creates an immutable revision, and you split traffic between revisions for safe rollout and instant rollback.",
+      vi: "Quy trinh dien hinh la: dong container app (Dockerfile hoac buildpack) → day len Artifact Registry → deploy → chia traffic giua cac revision. Deploy bang gcloud run deploy NAME --image=IMAGE --region=REGION, hoac de Cloud Run build tu source. Phan cap la Project → Service → Revision → Instance: moi lan deploy tao mot revision bat bien, va ban chia traffic giua cac revision de rollout an toan va rollback tuc thi.",
+    },
+    examples: [
+      { en: "A startup deploys a containerized REST API as a Cloud Run Service that scales to zero overnight, so they pay nothing while no one is using it.", vi: "Mot startup deploy REST API dang container thanh Cloud Run Service tu scale ve 0 ban dem, nen khong ton phi khi khong ai dung." },
+      { en: "A Cloud Run Function generates a thumbnail automatically every time a user uploads a photo to Cloud Storage.", vi: "Mot Cloud Run Function tu tao thumbnail moi khi user upload anh len Cloud Storage." },
+      { en: "A nightly database backup runs as a Cloud Run Job triggered by Cloud Scheduler, executing to completion then shutting down.", vi: "Mot ban sao luu database hang dem chay duoi dang Cloud Run Job duoc Cloud Scheduler kich hoat, chay den hoan thanh roi tat." },
+      { en: "A Worker Pool continuously pulls order messages from a Pub/Sub queue with no public endpoint or load balancer, optimizing cost.", vi: "Mot Worker Pool lien tuc keo message don hang tu hang doi Pub/Sub ma khong co endpoint cong khai hay load balancer, toi uu chi phi." },
+      { en: "Deploying v2 with --no-traffic then update-traffic --to-revisions=LATEST=50 sends half the users to the new revision for a canary rollout.", vi: "Deploy v2 voi --no-traffic roi update-traffic --to-revisions=LATEST=50 gui mot nua user toi revision moi de canary." },
+    ],
+  },
   objectives: [
     { en: "Define Cloud Run (serverless containers on Knative) and its cost factors (CPU, memory, requests).", vi: "Định nghĩa Cloud Run (container serverless trên Knative) và yếu tố chi phí (CPU, bộ nhớ, request)." },
     { en: "Explain scale-to-zero and why Cloud Run suits spiky traffic at minimal cost.", vi: "Giải thích scale-to-zero và vì sao Cloud Run hợp lưu lượng giật cục với chi phí tối thiểu." },

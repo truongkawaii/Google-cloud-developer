@@ -39,6 +39,31 @@ OAuth trả lời câu "bạn được phép làm gì?" (quyền). Nhưng đôi 
 
 Giờ hình dung một bác bảo vệ đứng ngay cửa trước tòa nhà. Trước khi ai vào, bác kiểm tra căn cước và thẻ của họ. Bác bảo vệ đó chính là Identity-Aware Proxy (IAP). Nó đứng trước app và VM của bạn, đẩy người lạ đi đăng nhập bằng Google, kiểm tra xem họ có trong danh sách được phép không, rồi mới cho vào - không cần đường hầm riêng (VPN) hay máy tính cổng đặc biệt.`,
   },
+  deepDive: {
+    what: {
+      en: "OAuth 2.0 is an authorization framework that lets a user grant a client app limited, scoped access to their resources without ever sharing a password. OpenID Connect (OIDC) is a thin layer on top of OAuth that adds authentication (login) and returns an ID token (a JWT carrying the user's identity). Identity-Aware Proxy (IAP) is a Google Cloud service that sits in front of your apps and VMs, handling sign-in and access checks for you.",
+      vi: "OAuth 2.0 là framework phân quyền cho phép user cấp cho app client quyền truy cập có giới hạn, theo scope vào tài nguyên của họ mà không bao giờ chia sẻ mật khẩu. OpenID Connect (OIDC) là lớp mỏng nằm trên OAuth, thêm xác thực (đăng nhập) và trả về ID token (một JWT mang danh tính người dùng). Identity-Aware Proxy (IAP) là dịch vụ Google Cloud đứng trước app và VM của bạn, lo việc đăng nhập và kiểm tra quyền truy cập giúp bạn.",
+    },
+    why: {
+      en: "Sharing your password with a third-party app is dangerous: it gets full access forever and you cannot revoke just that app. OAuth solves this with scoped, revocable access tokens, and OIDC adds a standard way to know who the user is. IAP saves you from writing your own auth code and from running a VPN or bastion host just to protect internal apps.",
+      vi: "Chia sẻ mật khẩu cho app bên thứ ba rất nguy hiểm: nó có toàn quyền mãi mãi và bạn không thể thu hồi riêng app đó. OAuth giải quyết bằng access token theo scope, có thể thu hồi, còn OIDC thêm cách chuẩn để biết user là ai. IAP giúp bạn khỏi phải tự viết code xác thực và khỏi chạy VPN hay bastion host chỉ để bảo vệ app nội bộ.",
+    },
+    when: {
+      en: "Use OAuth when an app needs scoped access to another service's resources; use OIDC when you additionally need to know who the user is (sign in with Google). Use IAP to protect apps on App Engine, Cloud Run, GKE or GCE VMs with minimal code and no VPN. Do not use IAP when you need protection for non-HTTP services it does not front, or when you simply need a service-to-service identity (use service accounts instead).",
+      vi: "Dùng OAuth khi app cần truy cập theo scope vào tài nguyên dịch vụ khác; dùng OIDC khi còn cần biết user là ai (đăng nhập bằng Google). Dùng IAP để bảo vệ app trên App Engine, Cloud Run, GKE hay GCE VM với ít code và không VPN. Không dùng IAP khi cần bảo vệ dịch vụ không phải HTTP mà nó không đứng trước, hoặc khi chỉ cần danh tính giữa các dịch vụ (dùng service account thay thế).",
+    },
+    how: {
+      en: "OAuth flow: the client gets an authorization code, exchanges it (with client ID + secret) for an access token plus a refresh token, then calls the API with the access token. For IAP: enable IAP, configure the OAuth consent screen, turn IAP on, then grant the IAP-secured Web App User role to members. IAP intercepts each request, redirects unauthenticated users to Google sign-in, checks IAM roles, and passes identity to the backend via X-Goog-Authenticated-User-Email / -Id headers.",
+      vi: "Luồng OAuth: client nhận authorization code, đổi nó (cùng client ID + secret) lấy access token cộng refresh token, rồi gọi API bằng access token. Với IAP: bật IAP, cấu hình OAuth consent screen, bật IAP, rồi cấp role IAP-secured Web App User cho thành viên. IAP chặn mỗi request, chuyển user chưa xác thực tới đăng nhập Google, kiểm tra IAM role, và chuyển danh tính tới backend qua header X-Goog-Authenticated-User-Email / -Id.",
+    },
+    examples: [
+      { en: "A photo-editing app reads files from your Google Drive using an OAuth access token, never your password.", vi: "Một app sửa ảnh đọc file trong Google Drive của bạn bằng OAuth access token, không bao giờ dùng mật khẩu." },
+      { en: "A website adds a 'Sign in with Google' button using OIDC and receives an ID token with the user's email and name.", vi: "Một website thêm nút 'Sign in with Google' dùng OIDC và nhận ID token chứa email và tên người dùng." },
+      { en: "An internal admin app on App Engine is protected by IAP so only employees with the IAP-secured Web App User role can open it.", vi: "Một app quản trị nội bộ trên App Engine được IAP bảo vệ nên chỉ nhân viên có role IAP-secured Web App User mới mở được." },
+      { en: "A GCE VM with no public IP is reached through IAP TCP forwarding, removing the need for a bastion host or VPN.", vi: "Một GCE VM không có public IP được truy cập qua IAP TCP forwarding, bỏ nhu cầu bastion host hay VPN." },
+      { en: "On GKE, you store the OAuth client ID/secret in a Kubernetes secret, reference it in a BackendConfig, and annotate the Service to enable IAP.", vi: "Trên GKE, bạn lưu client ID/secret OAuth trong Kubernetes secret, tham chiếu trong BackendConfig, và annotate Service để bật IAP." },
+    ],
+  },
   objectives: [
     { en: "Explain OAuth 2.0 as an authorization framework (no password sharing) and its key terms.", vi: "Giải thích OAuth 2.0 là framework phân quyền (không chia sẻ mật khẩu) và các thuật ngữ chính." },
     { en: "Walk through the OAuth flow: authorization code → access token (+ refresh token) → API call.", vi: "Đi qua luồng OAuth: authorization code → access token (+ refresh token) → gọi API." },

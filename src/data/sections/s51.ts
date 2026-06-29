@@ -46,6 +46,31 @@ Có hai kiểu kiểm tra "bạn là ai?" hoàn toàn khác nhau. Một kiểu d
 Observability giống như gắn camera, nhiệt kế và sổ ghi chép khắp công viên để phát hiện sự cố sớm; OpenTelemetry là cái phích cắm chuẩn để mọi thiết bị nói cùng một ngôn ngữ.
 Còn Service Directory là tấm bản đồ kèm quầy thông tin: thay vì phải nhớ mọi gian hàng ở đâu, bạn chỉ cần hỏi quầy và nó cho biết vị trí hiện tại.`,
   },
+  deepDive: {
+    what: {
+      en: "This section covers the services added by the October 2022 exam-guide update: Identity Platform (Customer IAM for your app's end users), event-driven architecture with CloudEvents and Eventarc, observability with OpenTelemetry, and Service Directory for managed service discovery. It is a synthesis of newer GCP building blocks that the refreshed exam expects you to recognize by keyword.",
+      vi: "Phần này nói về các dịch vụ được thêm trong bản cập nhật exam guide tháng 10/2022: Identity Platform (Customer IAM cho người dùng cuối của app), kiến trúc hướng sự kiện với CloudEvents và Eventarc, observability với OpenTelemetry, và Service Directory cho service discovery có quản lý. Đây là tổng hợp các thành phần GCP mới hơn mà đề thi cập nhật mong bạn nhận diện được qua từ khoá.",
+    },
+    why: {
+      en: "Each service solves a distinct modern problem: Identity Platform handles customer sign-in (social, MFA) so you don't build auth yourself; Eventarc lets microservices react to events with loose coupling and no servers to manage; OpenTelemetry gives one observability standard across any cloud or language; Service Directory removes hard-coded URLs. The exam tests whether you pick the right tool, and especially whether you can tell Cloud IAM apart from Identity Platform.",
+      vi: "Mỗi dịch vụ giải một bài toán hiện đại riêng: Identity Platform lo đăng nhập khách hàng (social, MFA) để bạn không phải tự xây auth; Eventarc cho microservice phản ứng theo event với loose coupling và không phải quản lý server; OpenTelemetry cho một chuẩn observability xuyên mọi cloud hay ngôn ngữ; Service Directory loại bỏ URL hard-code. Đề thi kiểm tra bạn chọn đúng công cụ, đặc biệt là phân biệt được Cloud IAM với Identity Platform.",
+    },
+    when: {
+      en: "Use Identity Platform when your APP's end users log in (not for workload-to-resource access — that is Cloud IAM with a service account). Use Eventarc when something happening in one service must trigger Cloud Run/Functions/GKE/Workflows. Use OpenTelemetry when you need logs/metrics/traces across hybrid or multi-cloud, and Service Directory when services must find each other dynamically. Do NOT reach for Identity Platform to grant a VM access to a bucket.",
+      vi: "Dùng Identity Platform khi NGƯỜI DÙNG CUỐI của app đăng nhập (không phải cho workload truy cập tài nguyên — đó là Cloud IAM với service account). Dùng Eventarc khi một sự việc ở dịch vụ này phải trigger Cloud Run/Functions/GKE/Workflows. Dùng OpenTelemetry khi cần logs/metrics/traces xuyên hybrid hoặc multi-cloud, và Service Directory khi các dịch vụ phải tìm nhau động. KHÔNG dùng Identity Platform để cấp cho VM quyền truy cập bucket.",
+    },
+    how: {
+      en: "Enable Identity Platform and add providers (email, Google, Facebook, SAML/OIDC) with MFA, integrating with Identity-Aware Proxy. Create Eventarc triggers with gcloud eventarc triggers create, choosing a direct event filter (e.g. storage object finalized) or an indirect one via Cloud Audit Logs (serviceName + methodName). For observability, add OpenTelemetry libraries and instrument your code so any compatible backend shows the telemetry. For discovery, register namespaces/services in Service Directory and resolve them via DNS/HTTP/gRPC.",
+      vi: "Bật Identity Platform và thêm provider (email, Google, Facebook, SAML/OIDC) kèm MFA, tích hợp với Identity-Aware Proxy. Tạo Eventarc trigger bằng gcloud eventarc triggers create, chọn event filter trực tiếp (vd storage object finalized) hoặc gián tiếp qua Cloud Audit Logs (serviceName + methodName). Cho observability, thêm thư viện OpenTelemetry và instrument code để backend tương thích nào cũng hiển thị telemetry. Cho discovery, đăng ký namespace/service trong Service Directory và resolve qua DNS/HTTP/gRPC.",
+    },
+    examples: [
+      { en: "An e-commerce app needs customers to sign up with email/password or Facebook plus MFA → Identity Platform (CIAM).", vi: "Một app thương mại điện tử cần khách hàng đăng ký bằng email/mật khẩu hoặc Facebook kèm MFA → Identity Platform (CIAM)." },
+      { en: "A VM-based app needs read/write on a Cloud Storage bucket → Cloud IAM with a service account attached to the VM, not Identity Platform.", vi: "Một app trên VM cần đọc/ghi một bucket Cloud Storage → Cloud IAM với service account gắn vào VM, không phải Identity Platform." },
+      { en: "Run image processing on Cloud Run every time a file lands in a bucket → Eventarc direct trigger (storage object finalized).", vi: "Chạy xử lý ảnh trên Cloud Run mỗi khi một file đáp vào bucket → Eventarc trigger trực tiếp (storage object finalized)." },
+      { en: "Trigger a workflow when a Compute Engine instance is deleted (no direct event) → Eventarc indirect trigger via Cloud Audit Logs (v1.compute.instances.delete).", vi: "Trigger workflow khi một instance Compute Engine bị xoá (không có event trực tiếp) → Eventarc trigger gián tiếp qua Cloud Audit Logs (v1.compute.instances.delete)." },
+      { en: "Collect logs, metrics and traces from services running both on GCP and on-prem with one standard → OpenTelemetry; one place to find a service without hard-coding its URL → Service Directory.", vi: "Thu logs, metrics và traces từ dịch vụ chạy cả trên GCP và on-prem bằng một chuẩn → OpenTelemetry; một nơi để tìm dịch vụ mà không hard-code URL → Service Directory." },
+    ],
+  },
   objectives: [
     { en: "Distinguish Cloud IAM (employees/partners → GCP resources) from Identity Platform (end users → your apps).", vi: "Phân biệt Cloud IAM (nhân viên/đối tác → tài nguyên GCP) với Identity Platform (người dùng cuối → app của bạn)." },
     { en: "Explain event-driven architecture benefits and the role of CloudEvents.", vi: "Giải thích lợi ích kiến trúc hướng sự kiện và vai trò của CloudEvents." },

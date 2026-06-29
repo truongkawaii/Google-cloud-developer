@@ -44,6 +44,31 @@ On paying: if visitors come in random bursts, pay only when someone visits; if t
 Còn có một mẹo hay về việc một nhân viên phục vụ được bao nhiêu khách cùng lúc. Nếu một người lo được 80 khách một lần và có 800 khách tới, bạn chỉ cần khoảng 10 nhân viên thay vì 800, nên rẻ hơn nhiều. Nếu app của bạn bị rối khi phục vụ nhiều người một lúc, bạn bảo nó "mỗi nhân viên một khách thôi".
 Về tiền: nếu khách tới thành từng đợt thất thường, chỉ trả khi có khách ghé; nếu khách đều đặn cả ngày, thuê nhân viên trọn ngày sẽ rẻ hơn. Và nếu muốn phục vụ nhanh cho người khắp thế giới mà vẫn chạy được dù một thành phố gặp sự cố, bạn mở cùng một tiệm ở nhiều thành phố và đặt một quầy lễ tân thông minh, đưa mỗi người tới chỗ gần họ nhất.`,
   },
+  deepDive: {
+    what: {
+      en: "This section covers the advanced controls of Cloud Run: how you hand it your app (three deploy options), how it scales, how many requests one instance handles at once (concurrency), how you are billed, and how you serve users across multiple regions. The three deploy options are --image (pre-built), --source (Cloud Build builds it), and --source --no-build (source overlaid on a base image).",
+      vi: "Phan nay noi ve cac dieu khien nang cao cua Cloud Run: cach ban dua app cho no (ba lua chon deploy), cach no scale, mot instance xu ly bao nhieu request cung luc (concurrency), cach tinh tien, va cach phuc vu user qua nhieu region. Ba lua chon deploy la --image (build san), --source (Cloud Build build), va --source --no-build (source overlay len base image).",
+    },
+    why: {
+      en: "The right deploy option saves time and gives the right level of control: --image suits an existing CI/CD pipeline, --source removes the need to build yourself, and --no-build skips container builds entirely for faster deploys. Tuning concurrency and scaling directly controls how many instances run, which directly controls cost. Choosing the correct billing model and a multi-region setup balances cost against latency and high availability.",
+      vi: "Lua chon deploy dung giup tiet kiem thoi gian va cho dung muc kiem soat: --image hop voi pipeline CI/CD san co, --source bo viec tu build, va --no-build bo han buoc build container cho deploy nhanh hon. Tinh chinh concurrency va scaling truc tiep kiem soat so instance chay, tu do truc tiep kiem soat chi phi. Chon dung mo hinh billing va thiet lap da region can bang chi phi voi do tre va tinh san sang cao.",
+    },
+    when: {
+      en: "Use --image when your image is already built and you want full control; --source when you have a Dockerfile or a supported language; --source --no-build for a jar/script when you do not want a new image per revision. Use request-based billing for spiky/event-driven traffic and instance-based for steady traffic (instance-based is mandatory for GPUs, minimum instances, or background threads). Set --concurrency=1 when the app cannot handle parallel requests.",
+      vi: "Dung --image khi image da build san va ban muon toan quyen; --source khi co Dockerfile hoac ngon ngu duoc ho tro; --source --no-build cho jar/script khi khong muon image moi moi revision. Dung request-based billing cho traffic spiky/event-driven va instance-based cho traffic on dinh (instance-based bat buoc khi dung GPU, min instances, hoac thread nen). Dat --concurrency=1 khi app khong xu ly duoc request song song.",
+    },
+    how: {
+      en: "Deploy with gcloud run deploy SERVICE plus --image, --source, or --source --no-build --base-image=python:3.11. Scaling is automatic by default (scales to zero); set --min to avoid cold starts, --max to cap it, or --scaling=N for a fixed manual count (--scaling=0 disables the service). Concurrency defaults to 80 (set with --concurrency). For multi-region, deploy with --regions=r1,r2 and front it with a global HTTPS load balancer using a single Anycast IP and Serverless NEGs.",
+      vi: "Deploy bang gcloud run deploy SERVICE cong --image, --source, hoac --source --no-build --base-image=python:3.11. Scaling mac dinh la automatic (scale ve 0); dat --min de tranh cold start, --max de gioi han, hoac --scaling=N cho so co dinh manual (--scaling=0 tat service). Concurrency mac dinh 80 (dat bang --concurrency). De da region, deploy bang --regions=r1,r2 va dat truoc mot global HTTPS load balancer dung mot Anycast IP va Serverless NEG.",
+    },
+    examples: [
+      { en: "A team whose CI/CD pipeline already builds images deploys with gcloud run deploy myapp --image=...:1.0 for full control.", vi: "Mot team co pipeline CI/CD da build san image deploy bang gcloud run deploy myapp --image=...:1.0 de toan quyen." },
+      { en: "A Python developer with no Dockerfile runs gcloud run deploy myapp --source . and lets a buildpack build the image automatically.", vi: "Mot lap trinh vien Python khong co Dockerfile chay gcloud run deploy myapp --source . va de buildpack tu build image." },
+      { en: "If 800 requests arrive at once with concurrency=80, Cloud Run needs only about 10 instances instead of 800.", vi: "Neu 800 request toi cung luc voi concurrency=80, Cloud Run chi can khoang 10 instance thay vi 800." },
+      { en: "A service with steady all-day traffic switches to instance-based billing to pay a flat instance rate instead of per request.", vi: "Mot service co traffic on dinh ca ngay chuyen sang instance-based billing de tra phi instance co dinh thay vi theo tung request." },
+      { en: "A global app deploys to us-east1 and europe-west1, fronted by a global HTTPS load balancer so a regional outage shifts traffic automatically.", vi: "Mot app toan cau deploy toi us-east1 va europe-west1, dat truoc global HTTPS load balancer de su co mot region tu chuyen traffic." },
+    ],
+  },
   objectives: [
     { en: "Distinguish the three Cloud Run deploy options: --image, --source (build), --source --no-build.", vi: "Phân biệt ba lựa chọn deploy Cloud Run: --image, --source (build), --source --no-build." },
     { en: "Explain how --source uses buildpacks or a Dockerfile via Cloud Build → Artifact Registry.", vi: "Giải thích --source dùng buildpack hoặc Dockerfile qua Cloud Build → Artifact Registry." },

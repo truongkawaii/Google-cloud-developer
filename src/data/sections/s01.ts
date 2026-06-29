@@ -41,6 +41,31 @@ Vì có nhiều thứ phải nhớ, cách học thông minh giống như học t
 
 Và nếu chỉ có thời gian giỏi một thứ, hãy giỏi Kubernetes (GKE) — thầy giáo nói đây là chủ đề quan trọng nhất cả kỳ thi.`,
   },
+  deepDive: {
+    what: {
+      en: `The Professional Cloud Developer certification is a decision-making exam from Google: it gives you a real-world situation and checks whether you can choose the right Google Cloud service and design, build, test and deploy cloud-native applications. Google Cloud has 200+ services, but this exam only expects deep knowledge of around 40 core ones. The course teaches them through video presentations, hands-on demos (Console + gcloud CLI), and quizzes.`,
+      vi: `Chứng chỉ Professional Cloud Developer là một kỳ thi ra quyết định của Google: nó đưa ra một tình huống thực tế và kiểm tra xem bạn có chọn đúng dịch vụ Google Cloud và biết thiết kế, xây dựng, kiểm thử, triển khai ứng dụng cloud-native hay không. Google Cloud có hơn 200 dịch vụ, nhưng kỳ thi này chỉ yêu cầu hiểu sâu khoảng 40 dịch vụ cốt lõi. Khóa học dạy chúng qua trình bày video, demo thực hành (Console + gcloud CLI), và quiz.`,
+    },
+    why: {
+      en: `Memorizing 200+ services is impossible and pointless; the real job skill is reading a requirement and picking the right tool. Focusing on the ~40 core services lets you go deep instead of shallow, and active learning (think + take notes + review) makes that knowledge stick until exam day. This mirrors what a real cloud developer does daily: map a business need to the correct managed service.`,
+      vi: `Học thuộc hơn 200 dịch vụ là bất khả thi và vô nghĩa; kỹ năng thật sự là đọc một yêu cầu rồi chọn đúng công cụ. Tập trung vào ~40 dịch vụ cốt lõi giúp bạn hiểu sâu thay vì hiểu sơ, và học chủ động (suy nghĩ + ghi chú + ôn lại) giúp kiến thức bám trụ tới ngày thi. Điều này phản ánh đúng việc một cloud developer làm hằng ngày: ánh xạ nhu cầu nghiệp vụ sang đúng dịch vụ có quản lý.`,
+    },
+    when: {
+      en: `Use this decision-making mindset whenever an exam question gives you a scenario with keywords (for example "global relational database, strongly consistent" points to Cloud Spanner). Prioritize study time on Kubernetes/GKE, the single most important topic. Do NOT try to memorize every service or treat the exam as definition recall; that wastes effort and misreads what is being tested.`,
+      vi: `Dùng tư duy ra quyết định này mỗi khi câu hỏi thi đưa kịch bản có từ khóa (ví dụ "database quan hệ toàn cầu, nhất quán mạnh" trỏ tới Cloud Spanner). Ưu tiên thời gian ôn cho Kubernetes/GKE, chủ đề quan trọng nhất. ĐỪNG cố học thuộc mọi dịch vụ hay xem đề thi là kiểm tra định nghĩa; làm vậy phí công và hiểu sai điều đang được kiểm tra.`,
+    },
+    how: {
+      en: `Build keyword-to-service mapping tables as you study, and practice on scenario questions instead of flashcards of definitions. Engage actively: watch each video, try the demo yourself in the Console and with gcloud, write notes on anything new, and review slides/videos every few days. Set up your environment early (gcloud auth login, gcloud config set project) so you can follow every hands-on demo.`,
+      vi: `Xây bảng ánh xạ từ khóa sang dịch vụ trong lúc học, và luyện trên câu hỏi kịch bản thay vì thẻ định nghĩa. Học chủ động: xem từng video, tự làm demo trong Console và bằng gcloud, ghi chú mọi điều mới, và ôn lại slide/video vài ngày một lần. Thiết lập môi trường sớm (gcloud auth login, gcloud config set project) để theo được mọi demo thực hành.`,
+    },
+    examples: [
+      { en: `A question says "relational database that scales horizontally and stays strongly consistent globally" — map the keywords to Cloud Spanner.`, vi: `Câu hỏi nói "database quan hệ mở rộng theo chiều ngang và nhất quán mạnh toàn cầu" — ánh xạ từ khóa sang Cloud Spanner.` },
+      { en: `You have only two weeks to study, so you go deep on the ~40 core services instead of skimming all 200+.`, vi: `Bạn chỉ có hai tuần ôn, nên hiểu sâu ~40 dịch vụ cốt lõi thay vì lướt qua hơn 200 cái.` },
+      { en: `You keep forgetting services after a week, so you write notes and review slides every few days to retain them until exam day.`, vi: `Bạn cứ quên dịch vụ sau một tuần, nên ghi chú và ôn slide vài ngày một lần để nhớ tới ngày thi.` },
+      { en: `Deciding what to master first, you invest most time in Kubernetes/GKE because the instructor calls it the single most important topic.`, vi: `Khi quyết định giỏi cái gì trước, bạn dồn nhiều thời gian cho Kubernetes/GKE vì giảng viên gọi đó là chủ đề quan trọng nhất.` },
+      { en: `A scenario asks how a web app stays up when part of the infrastructure fails — the answer is distribute it across multiple regions and zones.`, vi: `Một kịch bản hỏi làm sao app web vẫn chạy khi một phần hạ tầng hỏng — đáp án là phân tán qua nhiều region và zone.` },
+    ],
+  },
   objectives: [
     { en: "Understand the exam's focus: choosing the right service per situation + designing/building/testing/deploying cloud-native apps.", vi: "Hiểu trọng tâm đề thi: chọn đúng dịch vụ cho từng tình huống + thiết kế/xây dựng/kiểm thử/triển khai app cloud-native." },
     { en: "Know that ~40 of 200+ services matter for this exam.", vi: "Biết chỉ ~40 trong hơn 200 dịch vụ quan trọng cho kỳ thi này." },

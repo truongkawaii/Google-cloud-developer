@@ -62,6 +62,31 @@ Firestore là người em ngầu hơn của Datastore. Nó làm được mọi t
 Bigtable là cái nhà kho khổng lồ. Nó dành cho lượng dữ liệu cực lớn, như số đo từ hàng triệu thiết bị mỗi giây. Nó cực nhanh nhưng bạn phải tự thuê máy (không tự động), và mỗi lần chỉ thay đổi được đơn giản trên một hàng.
 Bài học quan trọng nhất của Bigtable là row key (cách duy nhất để tìm dữ liệu). Đừng bắt đầu key bằng thứ luôn tăng dần (như thời gian), nếu không mọi thứ sẽ kẹt vào một chỗ. Thay vào đó hãy đi từ rộng tới hẹp, như châu lục, rồi quốc gia, rồi thành phố.`,
   },
+  deepDive: {
+    what: {
+      en: "This topic covers Google Cloud's main NoSQL databases. Datastore and Firestore are DOCUMENT databases that store flexible, schema-less records; Firestore is essentially Datastore plus real-time sync, offline support and mobile/web SDKs. Bigtable is a WIDE-COLUMN database built for enormous volumes of data, like sensor or time-series streams, accessed by a single row key.",
+      vi: "Chủ đề này nói về các database NoSQL chính của Google Cloud. Datastore và Firestore là database DOCUMENT lưu các bản ghi linh hoạt, không cứng schema; Firestore về cơ bản là Datastore cộng thêm đồng bộ realtime, hỗ trợ offline và SDK mobile/web. Bigtable là database WIDE-COLUMN dành cho lượng dữ liệu cực lớn, như stream cảm biến hay time-series, truy cập bằng một row key duy nhất.",
+    },
+    why: {
+      en: "Not every app fits a relational database. NoSQL gives flexible schemas, massive scale and (for Firestore) real-time features that relational systems struggle with. Choosing the right one matters: documents are great for profiles and app data, while a wide-column store like Bigtable is the only option that handles millions of low-latency reads and writes per second at petabyte scale.",
+      vi: "Không phải app nào cũng hợp database quan hệ. NoSQL cho schema linh hoạt, quy mô khổng lồ và (với Firestore) tính năng realtime mà hệ quan hệ khó làm. Chọn đúng loại rất quan trọng: document hợp cho profile và dữ liệu app, còn kho wide-column như Bigtable là lựa chọn duy nhất xử lý hàng triệu read/write thấp trễ mỗi giây ở quy mô petabyte.",
+    },
+    when: {
+      en: "Use Firestore Native mode for new mobile/web apps needing real-time and offline; Firestore Datastore mode for new server backends needing strong consistency without real-time. Use Datastore-style document DBs up to a few TB; beyond that, or for streaming/IoT/time-series, use Bigtable. Avoid Bigtable for apps needing multi-row transactions or joins, and avoid Datastore when you need aggregates like sum/count.",
+      vi: "Dùng Firestore Native mode cho app mobile/web mới cần realtime và offline; Firestore Datastore mode cho backend server mới cần nhất quán mạnh nhưng không cần realtime. Dùng DB document kiểu Datastore tới vài TB; lớn hơn, hoặc cho streaming/IoT/time-series, dùng Bigtable. Tránh Bigtable cho app cần transaction nhiều hàng hay join, và tránh Datastore khi cần aggregate như sum/count.",
+    },
+    how: {
+      en: "Create Firestore via gcloud and pick a mode at project creation (one project = one mode); manage indexes (single-field auto, exemptions for large fields, composite for multi-field queries) and keep transactions under 50 written entities. Bigtable is NOT serverless: provision an instance and a cluster of nodes, manage it with the cbt CLI (not gcloud), and design the row key from generic to granular while avoiding monotonic first segments.",
+      vi: "Tạo Firestore bằng gcloud và chọn mode khi tạo project (một project = một mode); quản lý index (single-field tự tạo, exemption cho trường lớn, composite cho truy vấn nhiều trường) và giữ transaction dưới 50 entity ghi. Bigtable KHÔNG serverless: phải cấp một instance và một cluster node, quản lý bằng CLI cbt (không gcloud), và thiết kế row key từ chung tới chi tiết đồng thời tránh phần đầu đơn điệu.",
+    },
+    examples: [
+      { en: "A chat app uses Firestore Native mode so messages sync to phones in real time and still work offline.", vi: "Một app chat dùng Firestore Native mode để tin nhắn đồng bộ tới điện thoại theo realtime và vẫn chạy được khi offline." },
+      { en: "A server-side REST API stores entities in Firestore Datastore mode for strong consistency without needing real-time updates.", vi: "Một REST API phía server lưu entity trong Firestore Datastore mode để nhất quán mạnh mà không cần cập nhật realtime." },
+      { en: "An IoT platform ingests millions of sensor readings per second into Bigtable at petabyte scale.", vi: "Một nền tảng IoT nạp hàng triệu số đo cảm biến mỗi giây vào Bigtable ở quy mô petabyte." },
+      { en: "A team designs a Bigtable row key as continent#country#city so one index serves queries at every level.", vi: "Một team thiết kế row key Bigtable là continent#country#city để một index phục vụ truy vấn ở mọi cấp." },
+      { en: "A Firestore document has a huge text field that is never queried, so the team adds a single-field index exemption to save storage.", vi: "Một document Firestore có trường text rất lớn không bao giờ được truy vấn, nên team thêm single-field index exemption để tiết kiệm lưu trữ." },
+    ],
+  },
   objectives: [
     { en: "Distinguish document DBs (Datastore/Firestore) from the wide-column DB (Bigtable).", vi: "Phân biệt DB document (Datastore/Firestore) với DB wide-column (Bigtable)." },
     { en: "Describe Datastore (kind/entity/namespace, GQL, no joins/aggregates, few TB).", vi: "Mô tả Datastore (kind/entity/namespace, GQL, không join/aggregate, vài TB)." },

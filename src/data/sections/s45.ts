@@ -69,6 +69,31 @@ Cloud Trace giống như đi theo một đơn hàng từ bếp ra tới bàn đ�
 Cloud Profiler thì soi vào khâu chậm đó để tìm xem VÌ SAO nó chậm, kiểu như anh đầu bếp nào làm lâu quá.
 Cloud Debugger cho bạn nhìn vào những gì đang diễn ra ngay lúc đó mà không phải đóng cửa quán, còn Error Reporting gom hết các lời than phiền lại để bạn thấy cái nào hay gặp nhất.`,
   },
+  deepDive: {
+    what: {
+      en: "The Cloud Operations suite (formerly Stackdriver) is a bundle of managed observability services for apps running in production. It includes Cloud Monitoring (metrics, dashboards, alerts, uptime checks), Cloud Logging (store and search logs), Cloud Trace (distributed request latency), Cloud Profiler (CPU/memory profiling) and Error Reporting (aggregated exceptions). Together they tell you whether your app is healthy and, when it is not, where and why.",
+      vi: "Bộ Cloud Operations (trước là Stackdriver) là tập hợp các dịch vụ observability có quản lý cho ứng dụng chạy production. Nó gồm Cloud Monitoring (metric, dashboard, cảnh báo, uptime check), Cloud Logging (lưu và tìm log), Cloud Trace (độ trễ request phân tán), Cloud Profiler (profiling CPU/bộ nhớ) và Error Reporting (gom exception). Cùng nhau chúng cho biết app có khoẻ không và khi không khoẻ thì lỗi ở đâu, vì sao.",
+    },
+    why: {
+      en: "Once code is in production you cannot see what is happening inside it without instrumentation; users notice outages before you do. Observability lets you detect problems fast (alerts), debug them (logs, trace) and optimize cost/performance (profiler). It also gives you the audit trail and metrics needed for SLAs and compliance.",
+      vi: "Khi code đã lên production, bạn không thể thấy bên trong nó nếu không có instrumentation; người dùng phát hiện sự cố trước cả bạn. Observability giúp phát hiện vấn đề nhanh (cảnh báo), debug (log, trace) và tối ưu chi phí/hiệu năng (profiler). Nó cũng cung cấp audit trail và metric cần cho SLA và tuân thủ.",
+    },
+    when: {
+      en: "Use the matching tool for each need: alert on availability = Monitoring uptime check; read logs for a request = Cloud Logging; find which microservice is slow = Trace; find why one service is slow = Profiler; see top exceptions = Error Reporting. You generally do not need to pick just one — they work together. On VMs you must install an agent for memory/log data; on managed services (GKE, Cloud Run, App Engine) stdout/stderr is collected automatically.",
+      vi: "Dùng đúng công cụ cho mỗi nhu cầu: cảnh báo khả dụng = Monitoring uptime check; đọc log cho một request = Cloud Logging; tìm microservice nào chậm = Trace; tìm vì sao một dịch vụ chậm = Profiler; xem exception top = Error Reporting. Thường không phải chọn một cái duy nhất — chúng phối hợp. Trên VM phải cài agent để lấy metric bộ nhớ/log; trên dịch vụ có quản lý (GKE, Cloud Run, App Engine) stdout/stderr được thu tự động.",
+    },
+    how: {
+      en: "Create alerting policies and uptime checks in Cloud Monitoring; build logs-based metrics from a log filter (gcloud logging metrics create); route/export logs with sinks to Cloud Storage, BigQuery or Pub/Sub. Install the Ops Agent on VMs for logs+metrics. Instrument app code with OpenTelemetry/OpenCensus rather than the low-level APIs so you avoid lock-in.",
+      vi: "Tạo alerting policy và uptime check trong Cloud Monitoring; xây logs-based metric từ một log filter (gcloud logging metrics create); định tuyến/export log bằng sink tới Cloud Storage, BigQuery hoặc Pub/Sub. Cài Ops Agent trên VM để lấy log+metric. Instrument code bằng OpenTelemetry/OpenCensus thay vì API cấp thấp để tránh lock-in.",
+    },
+    examples: [
+      { en: "An online store creates an uptime check on its checkout URL plus an alerting policy that pages on-call via SMS when it fails.", vi: "Một cửa hàng online tạo uptime check trên URL checkout cùng alerting policy nhắn SMS cho người trực khi nó lỗi." },
+      { en: "A team builds a logs-based counter metric on the substring 'payment declined' to chart how often payments fail.", vi: "Một đội xây logs-based counter metric trên chuỗi con 'payment declined' để vẽ biểu đồ tần suất thanh toán thất bại." },
+      { en: "Cloud Trace shows a checkout request spends 800 ms in the inventory service; Cloud Profiler then reveals a slow JSON-parsing function inside it.", vi: "Cloud Trace cho thấy request checkout tốn 800 ms ở dịch vụ inventory; Cloud Profiler sau đó chỉ ra một hàm parse JSON chậm bên trong nó." },
+      { en: "Error Reporting groups thousands of NullPointerExceptions into one entry so the team fixes the most frequent bug first.", vi: "Error Reporting gom hàng nghìn NullPointerException thành một entry để đội sửa lỗi hay gặp nhất trước." },
+      { en: "Auditors require seven-year log retention, so a sink exports audit logs to a cheap Cloud Storage bucket.", vi: "Kiểm toán yêu cầu giữ log bảy năm, nên một sink export audit log tới một Cloud Storage bucket rẻ." },
+    ],
+  },
   objectives: [
     { en: "Map each operations need to its service (metrics→Monitoring, logs→Logging, latency→Trace, bottlenecks→Profiler, exceptions→Error Reporting, prod debug→Debugger).", vi: "Gán mỗi nhu cầu vận hành với dịch vụ tương ứng (metric→Monitoring, log→Logging, độ trễ→Trace, điểm nghẽn→Profiler, exception→Error Reporting, debug prod→Debugger)." },
     { en: "Use Cloud Monitoring: workspace, dashboards, alerting policies, uptime checks, custom & logs-based metrics.", vi: "Dùng Cloud Monitoring: workspace, dashboard, alerting policy, uptime check, custom & logs-based metric." },

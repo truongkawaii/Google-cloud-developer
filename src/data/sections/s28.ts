@@ -48,6 +48,31 @@ Vài luật: mỗi công ty một trụ sở chính (một fleet mỗi project),
 
 Khi đã gom lại, bạn mở khoá nhiều sức mạnh: Config Sync sao chép cài đặt từ một quyển sổ gốc (Git) sang mọi cửa hàng tự động; Binary Authorization đảm bảo chỉ hàng đã duyệt mới được bán; và các công cụ traffic điều hướng khách thông minh qua các cửa hàng.`,
   },
+  deepDive: {
+    what: {
+      en: "A fleet is a logical group of related Kubernetes clusters — GKE plus external clusters on other clouds (AKS, EKS) or on-prem — managed together as one unit. The project a fleet is associated with is the fleet host project. To join a cluster outside Google Cloud you install a Connect Agent. Fleets unlock advanced multi-cluster features like Config Sync, Binary Authorization, Cloud Service Mesh and multi-cluster Gateway/Ingress.",
+      vi: "Fleet là một nhóm logic các cluster Kubernetes liên quan — GKE cộng cluster bên ngoài trên cloud khác (AKS, EKS) hoặc on-prem — quản lý chung như một khối. Project mà fleet gắn vào là fleet host project. Để gắn cluster ngoài Google Cloud bạn cài Connect Agent. Fleet mở khoá các tính năng đa cluster nâng cao như Config Sync, Binary Authorization, Cloud Service Mesh và multi-cluster Gateway/Ingress.",
+    },
+    why: {
+      en: "Enterprises run clusters across many environments, and making a production-wide change one cluster at a time is slow, error-prone and inconsistent, with poor governance and visibility. A fleet lets you update many clusters at once, keep configuration consistent everywhere, and get unified visibility and policy enforcement across the whole estate.",
+      vi: "Doanh nghiệp chạy cluster trên nhiều môi trường, và thực hiện thay đổi toàn production từng cluster một thì chậm, dễ sai và thiếu nhất quán, quản trị và visibility kém. Fleet cho phép cập nhật nhiều cluster cùng lúc, giữ cấu hình nhất quán khắp nơi, và có visibility cùng thực thi chính sách thống nhất trên toàn bộ.",
+    },
+    when: {
+      en: "Use a fleet when you have multiple related clusters to manage consistently. Remember the constraints: ONE fleet per project (host project); a fleet can span multiple projects/clouds/on-prem; but a cluster belongs to only ONE fleet at a time. Install the Connect Agent specifically for non-GKE/off-cloud clusters. For a single GKE cluster a fleet adds little value.",
+      vi: "Dùng fleet khi bạn có nhiều cluster liên quan cần quản lý nhất quán. Nhớ ràng buộc: MỘT fleet mỗi project (host project); một fleet trải nhiều project/cloud/on-prem; nhưng một cluster chỉ thuộc MỘT fleet tại một thời điểm. Cài Connect Agent riêng cho cluster non-GKE/ngoài cloud. Với một cluster GKE đơn lẻ thì fleet ít giá trị.",
+    },
+    how: {
+      en: "Register a GKE cluster with gcloud container fleet memberships register --gke-cluster=...; for an off-cloud cluster pass --context/--kubeconfig so the Connect Agent is installed during registration. Enable Config Sync with gcloud container fleet config-management enable and point it at a Git repo (single source of truth). Enable cross-cluster traffic with gcloud container fleet ingress enable or gcloud container fleet mesh enable.",
+      vi: "Đăng ký cluster GKE bằng gcloud container fleet memberships register --gke-cluster=...; với cluster ngoài cloud thì truyền --context/--kubeconfig để Connect Agent được cài khi đăng ký. Bật Config Sync bằng gcloud container fleet config-management enable và trỏ tới một Git repo (nguồn sự thật duy nhất). Bật traffic xuyên cluster bằng gcloud container fleet ingress enable hoặc gcloud container fleet mesh enable.",
+    },
+    examples: [
+      { en: "You group production GKE, an AKS cluster and an on-prem cluster into one fleet so a single policy change reaches all three.", vi: "Bạn gom GKE production, một cluster AKS và một cluster on-prem vào một fleet để một thay đổi chính sách tới được cả ba." },
+      { en: "An on-prem cluster joins the fleet after installing the Connect Agent, which establishes control-plane connectivity to Google Cloud.", vi: "Một cluster on-prem gia nhập fleet sau khi cài Connect Agent, thiết lập kết nối control-plane tới Google Cloud." },
+      { en: "Config Sync syncs declarative YAML from a Git repo to every cluster in the fleet, so they never drift out of config.", vi: "Config Sync đồng bộ YAML khai báo từ Git repo tới mọi cluster trong fleet, nên chúng không bao giờ lệch cấu hình." },
+      { en: "Binary Authorization plus Policy Controller blocks any unverified image from deploying anywhere in the fleet.", vi: "Binary Authorization cùng Policy Controller chặn mọi image chưa xác minh deploy ở bất kỳ đâu trong fleet." },
+      { en: "Multi-cluster Ingress routes user traffic to the nearest healthy cluster across regions with one configuration.", vi: "Multi-cluster Ingress định tuyến traffic người dùng tới cluster khoẻ gần nhất qua các region với một cấu hình duy nhất." },
+    ],
+  },
   objectives: [
     { en: "Explain the challenges of managing multiple clusters across clouds and on-prem (consistency, visibility, governance).", vi: "Giải thích thách thức quản lý nhiều cluster qua nhiều cloud và on-prem (nhất quán, visibility, quản trị)." },
     { en: "Define a fleet and why it's needed (manage related clusters as one logical group).", vi: "Định nghĩa fleet và vì sao cần (quản lý các cluster liên quan như một nhóm logic)." },

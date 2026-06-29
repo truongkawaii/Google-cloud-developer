@@ -51,6 +51,31 @@ Câu lệnh theo một khuôn dễ nhớ, giống như gọi món: đầu tiên 
 
 Cuối cùng, có một cái máy tính làm sẵn miễn phí ngay trong trình duyệt tên là Cloud Shell, nơi trợ lý này đã được cài sẵn. Chỉ cần nhớ: nó sẽ "ngủ" nếu bạn để yên 20 phút, và chỉ thư mục nhà riêng của bạn (khoảng 5 GB) được giữ lại cho lần sau.`,
   },
+  deepDive: {
+    what: {
+      en: "gcloud is the primary command line interface for Google Cloud, letting you create, delete, update and view resources across 90%+ of services. It ships inside the Cloud SDK (which needs Python) and is pre-installed in Cloud Shell. A few services have their own specialized CLIs: bq for BigQuery, cbt for Bigtable and kubectl for Kubernetes. Every command follows the pattern gcloud GROUP SUBGROUP ACTION with optional flags.",
+      vi: "gcloud là giao diện dòng lệnh chính cho Google Cloud, cho bạn tạo, xoá, cập nhật và xem tài nguyên trên 90%+ dịch vụ. Nó nằm trong Cloud SDK (cần Python) và được cài sẵn trong Cloud Shell. Vài dịch vụ có CLI chuyên biệt riêng: bq cho BigQuery, cbt cho Bigtable và kubectl cho Kubernetes. Mọi lệnh theo khuôn gcloud GROUP SUBGROUP ACTION kèm flag tuỳ chọn.",
+    },
+    why: {
+      en: "Clicking through the web console is slow, hard to repeat and impossible to script. gcloud lets you automate, version-control and reproduce infrastructure work exactly, which is essential for real projects and for the certification exam. Setting default properties (project, region, zone) once means you stop retyping them in every command, and named configurations let you switch between work, personal and client environments instantly.",
+      vi: "Bấm chuột qua web console thì chậm, khó lặp lại và không thể script. gcloud cho bạn tự động hoá, đưa vào version control và tái tạo công việc hạ tầng chính xác, điều rất quan trọng cho dự án thật và cho kỳ thi chứng chỉ. Đặt các property mặc định (project, region, zone) một lần nghĩa là bạn khỏi gõ lại trong mỗi lệnh, và các named configuration cho bạn chuyển giữa môi trường công việc, cá nhân và khách hàng tức thì.",
+    },
+    when: {
+      en: "Use gcloud for almost any Google Cloud task from the terminal, especially scripting and automation. Use the specialized CLI when the service has one: bq for BigQuery queries, cbt for Bigtable, kubectl for Kubernetes objects. Use named configurations when you juggle multiple projects or environments. Reach for the web console instead when you're exploring a brand-new service visually or doing a one-off click-through.",
+      vi: "Dùng gcloud cho gần như mọi tác vụ Google Cloud từ terminal, đặc biệt là scripting và tự động hoá. Dùng CLI chuyên biệt khi dịch vụ có sẵn: bq cho truy vấn BigQuery, cbt cho Bigtable, kubectl cho object Kubernetes. Dùng named configuration khi bạn xoay nhiều project hoặc môi trường. Hãy dùng web console khi bạn đang khám phá một dịch vụ mới một cách trực quan hoặc làm một thao tác bấm một lần.",
+    },
+    how: {
+      en: "Start with gcloud init to authorize an account and set a default project, then gcloud config list to inspect the active configuration. Set defaults with gcloud config set, using section/property syntax: project is in the default core section (so 'set project' is enough), while region and zone live under compute (compute/region, compute/zone). Manage environments with gcloud config configurations create/activate/list. Run real commands as gcloud GROUP SUBGROUP ACTION and refine output with flags like --filter or --machine-type.",
+      vi: "Bắt đầu với gcloud init để uỷ quyền tài khoản và đặt project mặc định, rồi gcloud config list để kiểm tra configuration đang active. Đặt mặc định bằng gcloud config set, dùng cú pháp section/property: project thuộc section core mặc định (nên 'set project' là đủ), còn region và zone nằm dưới compute (compute/region, compute/zone). Quản lý môi trường bằng gcloud config configurations create/activate/list. Chạy lệnh thật theo gcloud GROUP SUBGROUP ACTION và tinh chỉnh output bằng flag như --filter hay --machine-type.",
+    },
+    examples: [
+      { en: "gcloud config set compute/region us-central1 sets a default region so you never type --region again.", vi: "gcloud config set compute/region us-central1 đặt region mặc định nên bạn không bao giờ phải gõ --region nữa." },
+      { en: "gcloud compute instances create my-vm --machine-type=n2-standard-2 shows the GROUP SUBGROUP ACTION pattern.", vi: "gcloud compute instances create my-vm --machine-type=n2-standard-2 thể hiện khuôn GROUP SUBGROUP ACTION." },
+      { en: "Creating dev and prod configurations and running configurations activate prod switches every default at once.", vi: "Tạo configuration dev và prod rồi chạy configurations activate prod chuyển mọi mặc định cùng lúc." },
+      { en: "config list shows only the active config, while configurations list shows all of them with their values.", vi: "config list chỉ hiện config active, còn configurations list hiện tất cả cùng giá trị của chúng." },
+      { en: "In Cloud Shell, leaving the tab idle for 20 minutes ends the session but your 5 GB $HOME survives for next time.", vi: "Trong Cloud Shell, để tab rảnh 20 phút sẽ kết thúc phiên nhưng $HOME 5 GB của bạn còn lại cho lần sau." },
+    ],
+  },
   objectives: [
     { en: "Explain what gcloud is and how it relates to the Cloud SDK and specialized CLIs (bq, cbt, kubectl).", vi: "Giải thích gcloud là gì và quan hệ với Cloud SDK cùng các CLI chuyên biệt (bq, cbt, kubectl)." },
     { en: "Use gcloud init and gcloud config list to set up and inspect the active configuration.", vi: "Dùng gcloud init và gcloud config list để thiết lập và kiểm tra configuration đang active." },

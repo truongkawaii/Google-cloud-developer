@@ -46,6 +46,31 @@ Thứ ba, phục vụ cần bàn để làm việc. Nếu thiếu bàn thì kê 
 
 Combo quen thuộc cho lúc khách ùa vào là "thêm phục vụ kèm thêm bàn" (HPA cộng Cluster Autoscaler). Và ở chế độ dễ của Google (Autopilot), bạn còn chẳng phải tự lo chuyện bàn ghế, nó tự làm cho bạn.`,
   },
+  deepDive: {
+    what: {
+      en: "Kubernetes scaling works at two levels — pods and nodes — through three auto-scalers. The Horizontal Pod Autoscaler (HPA) changes the NUMBER of pod replicas based on current metrics like CPU. The Vertical Pod Autoscaler (VPA) changes the RESOURCES (CPU/memory requests and limits) of a pod based on historical usage. The Cluster Autoscaler (CA) changes the NUMBER of nodes, adding them for pending pods and draining underutilized ones.",
+      vi: "Scaling Kubernetes làm việc ở hai cấp — pod và node — qua ba auto-scaler. Horizontal Pod Autoscaler (HPA) đổi SỐ LƯỢNG bản sao pod theo metric hiện tại như CPU. Vertical Pod Autoscaler (VPA) đổi TÀI NGUYÊN (CPU/bộ nhớ request và limit) của pod theo mức dùng lịch sử. Cluster Autoscaler (CA) đổi SỐ LƯỢNG node, thêm node cho pod pending và rút node ít dùng.",
+    },
+    why: {
+      en: "Fixed capacity either wastes money when idle or fails under load. Auto-scaling matches resources to demand automatically: HPA absorbs traffic spikes by adding pods, VPA right-sizes a pod when you do not know the correct CPU/memory upfront, and CA ensures there are enough nodes for the pods (and removes idle nodes to save cost). Together they keep apps responsive and clusters cost-efficient without manual intervention.",
+      vi: "Năng lực cố định thì hoặc lãng phí tiền lúc rảnh hoặc sập khi tải cao. Auto-scaling tự khớp tài nguyên với nhu cầu: HPA hấp thụ đợt tăng lưu lượng bằng cách thêm pod, VPA chỉnh đúng kích cỡ pod khi bạn chưa biết CPU/bộ nhớ chuẩn, và CA đảm bảo đủ node cho pod (và xoá node rảnh để tiết kiệm). Kết hợp lại giúp app luôn đáp ứng và cluster tiết kiệm mà không cần can thiệp tay.",
+    },
+    when: {
+      en: "Use HPA for stateless apps with variable traffic. Use VPA for workloads needing more CPU/memory rather than more replicas (e.g. a batch job) or when you are unsure how much to allocate. Use Cluster Autoscaler when pods stay Pending for lack of capacity or nodes sit idle. Combine HPA + CA for traffic spikes. Avoid running HPA and VPA on the same CPU/memory metric (they conflict). In GKE Autopilot you do not configure CA — GKE manages node scaling.",
+      vi: "Dùng HPA cho app stateless lưu lượng biến động. Dùng VPA cho workload cần thêm CPU/bộ nhớ thay vì thêm bản sao (vd job batch) hoặc khi chưa chắc cấp bao nhiêu. Dùng Cluster Autoscaler khi pod kẹt Pending vì thiếu năng lực hoặc node rảnh. Kết hợp HPA + CA cho đợt tăng lưu lượng. Tránh chạy HPA và VPA trên cùng metric CPU/bộ nhớ (xung đột). Ở GKE Autopilot bạn không cấu hình CA — GKE tự quản scale node.",
+    },
+    how: {
+      en: "Create an HPA imperatively with kubectl autoscale deployment <name> --max=10 --cpu-percent=70, or declaratively with an autoscaling/v2 HorizontalPodAutoscaler (minReplicas/maxReplicas + averageUtilization target); it needs metrics-server. VPA is not built in — install the VPA controller (plus metrics-server) and define containerPolicies with minAllowed/maxAllowed; new limits apply when pods are recreated. Enable Cluster Autoscaler on a GKE Standard node pool with gcloud container clusters update --enable-autoscaling --min-nodes --max-nodes.",
+      vi: "Tạo HPA kiểu mệnh lệnh bằng kubectl autoscale deployment <name> --max=10 --cpu-percent=70, hoặc khai báo bằng HorizontalPodAutoscaler autoscaling/v2 (minReplicas/maxReplicas + mục tiêu averageUtilization); cần metrics-server. VPA không có sẵn — cài VPA controller (kèm metrics-server) và định nghĩa containerPolicies với minAllowed/maxAllowed; limit mới áp khi pod được tạo lại. Bật Cluster Autoscaler trên node pool GKE Standard bằng gcloud container clusters update --enable-autoscaling --min-nodes --max-nodes.",
+    },
+    examples: [
+      { en: "An HPA scales a web deployment from 2 to 10 replicas when average CPU utilization crosses the 70% target.", vi: "Một HPA scale web deployment từ 2 lên 10 replica khi mức dùng CPU trung bình vượt mục tiêu 70%." },
+      { en: "A memory-hungry batch job uses VPA to grow its memory request from 128Mi to 1Gi without adding replicas.", vi: "Một job batch ngốn bộ nhớ dùng VPA để tăng request bộ nhớ từ 128Mi lên 1Gi mà không thêm replica." },
+      { en: "Pods stuck in Pending because no node has spare CPU trigger Cluster Autoscaler to add a new node.", vi: "Pod kẹt Pending vì không node nào còn CPU khiến Cluster Autoscaler thêm một node mới." },
+      { en: "During a sale spike, HPA adds pods and Cluster Autoscaler adds nodes when capacity runs out — the classic pairing.", vi: "Trong đợt tăng dịp sale, HPA thêm pod và Cluster Autoscaler thêm node khi hết năng lực — cặp kinh điển." },
+      { en: "On GKE Autopilot you configure HPA but never touch Cluster Autoscaler — GKE scales nodes for you automatically.", vi: "Trên GKE Autopilot bạn cấu hình HPA nhưng không bao giờ động tới Cluster Autoscaler — GKE tự scale node cho bạn." },
+    ],
+  },
   objectives: [
     { en: "Identify the two scaling levels (pods vs nodes) and the three main auto-scalers (HPA, VPA, Cluster Autoscaler).", vi: "Nhận diện hai cấp scaling (pod vs node) và ba auto-scaler chính (HPA, VPA, Cluster Autoscaler)." },
     { en: "Explain HPA: scales replica count on current metrics; built in; needs metrics-server.", vi: "Giải thích HPA: scale số bản sao theo metric hiện tại; có sẵn; cần metrics-server." },

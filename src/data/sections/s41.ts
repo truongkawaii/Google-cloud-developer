@@ -37,6 +37,31 @@ Có hai con đường tới két. Đường công cộng (public IP) đi qua int
 Nếu app của bạn ở trong một máy tính thường (một VM) và muốn dùng đường riêng, bạn xây một cây cầu riêng đặc biệt (Private Service Connection). Nếu app của bạn là app serverless (như Cloud Run hay Cloud Functions) muốn đi đường riêng, bạn cấp cho nó một tấm vé qua cổng (Serverless VPC Access connector).
 Quy tắc vàng: ưu tiên đường riêng, và luôn cho anh bảo vệ (proxy) đi cùng tin nhắn bất cứ khi nào có thể.`,
   },
+  deepDive: {
+    what: {
+      en: "Connecting to Cloud SQL is about how your application opens a secure network connection to a managed MySQL, PostgreSQL or SQL Server instance. The Cloud SQL Auth Proxy is a small client you run next to your app that encrypts traffic with TLS 1.2 and handles certificates for you. On the networking side, Private Service Connection and Serverless VPC Access are the two ways to reach a Cloud SQL private IP from different kinds of compute.",
+      vi: "Kết nối tới Cloud SQL là chuyện ứng dụng của bạn mở một kết nối mạng an toàn tới một instance MySQL, PostgreSQL hay SQL Server có quản lý. Cloud SQL Auth Proxy là một client nhỏ bạn chạy cạnh app, mã hoá lưu lượng bằng TLS 1.2 và tự lo chứng chỉ. Về mạng, Private Service Connection và Serverless VPC Access là hai cách để tới private IP của Cloud SQL từ các loại compute khác nhau.",
+    },
+    why: {
+      en: "A database holds your most sensitive data, so the connection must be encrypted and authenticated. The Auth Proxy saves you from manually managing SSL certificates and rotating them. Choosing the right networking option matters because using public IP exposes the database to the internet, while private IP keeps traffic inside Google's network, which is safer and usually faster.",
+      vi: "Database chứa dữ liệu nhạy cảm nhất, nên kết nối phải được mã hoá và xác thực. Auth Proxy giúp bạn khỏi phải tự quản lý và xoay vòng chứng chỉ SSL. Chọn đúng tuỳ chọn mạng rất quan trọng vì dùng public IP làm lộ database ra internet, còn private IP giữ lưu lượng trong mạng của Google, an toàn hơn và thường nhanh hơn.",
+    },
+    when: {
+      en: "Use the Auth Proxy whenever you can, from VMs, GKE (as a sidecar), App Engine, Cloud Run or Cloud Functions. Use Private Service Connection when a VM inside a VPC must reach Cloud SQL by private IP, and Serverless VPC Access when a serverless environment must reach a private IP. Do not bother with Serverless VPC Access if a serverless app connects over public IP, because the Auth Proxy is then used automatically.",
+      vi: "Dùng Auth Proxy bất cứ khi nào có thể, từ VM, GKE (dạng sidecar), App Engine, Cloud Run hay Cloud Functions. Dùng Private Service Connection khi một VM trong VPC phải tới Cloud SQL bằng private IP, và Serverless VPC Access khi môi trường serverless phải tới private IP. Đừng bận tâm Serverless VPC Access nếu app serverless kết nối qua public IP, vì khi đó Auth Proxy được dùng tự động.",
+    },
+    how: {
+      en: "Enable the Cloud SQL Admin API, then run the proxy with the instance connection name (PROJECT:REGION:INSTANCE) and connect through localhost 127.0.0.1. Grant the Cloud SQL Client role (cloudsql.instances.connect and cloudsql.instances.get) to the compute environment's service account. For private IP, create a Private Service Connection (allocate an IP range, then create the connection) or a Serverless VPC Access connector in the same region as the function.",
+      vi: "Bật Cloud SQL Admin API, rồi chạy proxy với instance connection name (PROJECT:REGION:INSTANCE) và kết nối qua localhost 127.0.0.1. Cấp role Cloud SQL Client (cloudsql.instances.connect và cloudsql.instances.get) cho service account của môi trường compute. Với private IP, tạo Private Service Connection (cấp dải IP rồi tạo kết nối) hoặc Serverless VPC Access connector cùng region với function.",
+    },
+    examples: [
+      { en: "A Compute Engine VM in a VPC reaches Cloud SQL over private IP after you set up a Private Service Connection.", vi: "Một VM Compute Engine trong VPC tới Cloud SQL qua private IP sau khi bạn thiết lập Private Service Connection." },
+      { en: "A Cloud Function uses a Serverless VPC Access connector to query a Cloud SQL instance on its private IP.", vi: "Một Cloud Function dùng Serverless VPC Access connector để truy vấn Cloud SQL trên private IP của nó." },
+      { en: "In GKE, the Auth Proxy runs as a sidecar container so the app connects to the database via localhost.", vi: "Trong GKE, Auth Proxy chạy như sidecar container để app kết nối database qua localhost." },
+      { en: "A Cloud Run service connecting to Cloud SQL over public IP automatically uses the Auth Proxy with no extra setup.", vi: "Một Cloud Run service kết nối Cloud SQL qua public IP tự động dùng Auth Proxy mà không cần thiết lập thêm." },
+      { en: "When the proxy cannot be used, you configure self-managed SSL/TLS certificates on the instance to keep traffic secure.", vi: "Khi không dùng được proxy, bạn cấu hình chứng chỉ SSL/TLS tự quản lý trên instance để giữ lưu lượng an toàn." },
+    ],
+  },
   objectives: [
     { en: "Explain the Cloud SQL Auth Proxy: TLS 1.2 encryption, managed certs, simple connection mgmt.", vi: "Giải thích Cloud SQL Auth Proxy: mã hoá TLS 1.2, quản lý chứng chỉ, kết nối đơn giản." },
     { en: "Authorize the proxy with the Cloud SQL Client role (or its two IAM permissions).", vi: "Cấp quyền cho proxy bằng role Cloud SQL Client (hoặc hai quyền IAM của nó)." },

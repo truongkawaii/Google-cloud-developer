@@ -46,6 +46,31 @@ Cách ba: đặt một cái pizza làm sẵn rồi chỉ việc ăn. Không tố
 
 Quy tắc cần nhớ: càng đi từ tự làm sang đặt sẵn, bạn càng mất quyền kiểm soát nhưng càng tiện lợi.`,
   },
+  deepDive: {
+    what: {
+      en: "IaaS, PaaS and SaaS are the three cloud service models. They differ only by ONE thing: how much of the technology stack the provider manages versus how much you manage. IaaS gives you raw infrastructure (hardware + virtualization) and you manage the OS, runtime, scaling and app. PaaS gives you a ready platform where you only bring code and configuration. SaaS gives you a finished application you simply use.",
+      vi: "IaaS, PaaS và SaaS là ba mô hình dịch vụ cloud. Chúng chỉ khác nhau ở MỘT điều: nhà cung cấp quản lý bao nhiêu phần của stack công nghệ so với phần bạn quản lý. IaaS đưa cho bạn hạ tầng thô (phần cứng + ảo hóa) và bạn quản lý OS, runtime, scaling và app. PaaS đưa cho bạn một nền tảng sẵn sàng, bạn chỉ mang code và cấu hình. SaaS đưa cho bạn một ứng dụng hoàn chỉnh, bạn chỉ việc dùng.",
+    },
+    why: {
+      en: "These models exist so you only pay for and operate the layers you actually care about. Not every team wants to patch operating systems or manage servers; many just want to ship features fast. Choosing the right model lets you trade control for convenience deliberately, saving operational effort, cost and time-to-market.",
+      vi: "Các mô hình này tồn tại để bạn chỉ trả tiền và vận hành những tầng bạn thực sự quan tâm. Không phải đội nào cũng muốn vá hệ điều hành hay quản lý server; nhiều đội chỉ muốn ra tính năng thật nhanh. Chọn đúng mô hình giúp bạn đánh đổi kiểm soát lấy tiện lợi một cách có chủ đích, tiết kiệm công vận hành, chi phí và thời gian ra thị trường.",
+    },
+    when: {
+      en: "Use IaaS when you need full OS control, a custom or older OS, or are migrating a legacy app. Use PaaS when you just want to deploy code without managing servers, OS patches or scaling. Use SaaS when a ready-made app already solves your need (email, CRM, docs). Avoid IaaS if you do not want operational burden; avoid SaaS if you need deep customization or control over the OS/runtime.",
+      vi: "Dùng IaaS khi bạn cần kiểm soát OS đầy đủ, một OS tùy biến hoặc cũ, hoặc đang di dời app legacy. Dùng PaaS khi bạn chỉ muốn deploy code mà không quản server, vá OS hay scaling. Dùng SaaS khi đã có app dựng sẵn giải quyết nhu cầu (email, CRM, tài liệu). Tránh IaaS nếu không muốn gánh nặng vận hành; tránh SaaS nếu cần tùy biến sâu hoặc kiểm soát OS/runtime.",
+    },
+    how: {
+      en: "Decide by asking who must manage each layer (OS, runtime, scaling, availability). For IaaS you provision a VM (e.g. gcloud compute instances create) and install everything yourself. For PaaS you push a code artifact or pick a managed engine (e.g. gcloud app deploy, or create a Cloud SQL instance). For SaaS you simply sign up and configure users and data. Remember the axis: IaaS to PaaS to SaaS means less control but more ease of use.",
+      vi: "Quyết định bằng cách hỏi ai phải quản lý từng tầng (OS, runtime, scaling, sẵn sàng). Với IaaS bạn tạo VM (vd gcloud compute instances create) và tự cài mọi thứ. Với PaaS bạn đẩy code artifact hoặc chọn engine có quản lý (vd gcloud app deploy, hoặc tạo instance Cloud SQL). Với SaaS bạn chỉ đăng ký rồi cấu hình người dùng và dữ liệu. Nhớ trục: IaaS đến PaaS đến SaaS là ít kiểm soát hơn nhưng dễ dùng hơn.",
+    },
+    examples: [
+      { en: "Running your own database on a self-managed Compute Engine VM is IaaS because you patch the OS and DB yourself.", vi: "Tự chạy database trên VM Compute Engine tự quản là IaaS vì bạn tự vá OS và DB." },
+      { en: "Deploying a Node.js app with gcloud app deploy to App Engine is PaaS — the platform provisions, scales and load-balances it.", vi: "Deploy app Node.js bằng gcloud app deploy lên App Engine là PaaS — nền tảng tự cấp, scale và cân bằng tải." },
+      { en: "Creating a managed Cloud SQL (or AWS RDS) instance is database PaaS: you pick the engine and sizing, the provider handles servers and backups.", vi: "Tạo instance Cloud SQL (hoặc AWS RDS) có quản lý là PaaS cho database: bạn chọn engine và cấu hình, nhà cung cấp lo server và backup." },
+      { en: "Using Gmail or Microsoft 365 for a 500-person team is SaaS — zero maintenance, you own only your data.", vi: "Dùng Gmail hay Microsoft 365 cho đội 500 người là SaaS — không bảo trì, bạn chỉ sở hữu dữ liệu." },
+      { en: "BigQuery and Cloud Storage are PaaS building blocks too, showing PaaS is not limited to apps and databases.", vi: "BigQuery và Cloud Storage cũng là khối PaaS, cho thấy PaaS không chỉ giới hạn ở app và database." },
+    ],
+  },
   objectives: [
     { en: "Define IaaS, PaaS and SaaS by who is responsible for what.", vi: "Định nghĩa IaaS, PaaS, SaaS theo việc ai chịu trách nhiệm gì." },
     { en: "Compare IaaS vs PaaS using an application and a database example.", vi: "So sánh IaaS vs PaaS qua ví dụ ứng dụng và database." },

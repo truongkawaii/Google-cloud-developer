@@ -39,6 +39,30 @@ Kubernetes giống như một người quản lý nhà hàng siêu thông minh, 
 Người quản lý này liên tục kiểm tra: bây giờ có đúng 3 đầu bếp pizza đang làm không? Nếu một người nghỉ, nó lập tức thuê người mới để luôn đủ 3. Việc tự sửa này gọi là self-healing (tự phục hồi).
 Người quản lý này không quan tâm bạn dùng bếp ở đâu (của bạn, của Google, của Amazon) — chỗ nào cũng chạy như nhau. Nên bạn không bao giờ bị "khóa chân" với một chủ nhà duy nhất.`,
   },
+  deepDive: {
+    what: {
+      en: "Kubernetes (K8s) is an open-source container orchestration platform, born at Google and now run by the CNCF. It automates the deployment, scaling and management of containerized applications across a cluster of machines. You declare the desired state (what you want running) and Kubernetes continuously works to make the actual state match it.",
+      vi: "Kubernetes (K8s) là nền tảng điều phối container mã nguồn mở, sinh ra tại Google và nay do CNCF quản lý. Nó tự động hoá việc triển khai, mở rộng và quản lý ứng dụng container trên một cluster gồm nhiều máy. Bạn khai báo trạng thái mong muốn (desired state) và Kubernetes liên tục làm cho trạng thái thực tế khớp với nó.",
+    },
+    why: {
+      en: "Microservices architectures have many small services, so doing scaling, load balancing, releases and recovery by hand does not scale. Kubernetes automates all of this: auto scaling, self-healing, zero-downtime release management, service discovery and centralized config. It is also cloud- and platform-agnostic, so you avoid vendor lock-in and run the same way everywhere.",
+      vi: "Kiến trúc microservices có rất nhiều dịch vụ nhỏ, nên làm thủ công việc scale, cân bằng tải, phát hành và phục hồi là không khả thi. Kubernetes tự động hoá tất cả: auto scaling, tự phục hồi, quản lý phát hành không downtime, service discovery và cấu hình tập trung. Nó cũng độc lập cloud/nền tảng, nên bạn tránh được khoá nhà cung cấp và chạy giống nhau ở mọi nơi.",
+    },
+    when: {
+      en: "Use Kubernetes when you have multiple containers or microservices that need automated scaling, healing and releases, or when you want portability across on-prem, multiple clouds and edge. Do not reach for it for a single tiny app or a simple website — the operational complexity is overkill, and a managed service like Cloud Run is simpler there.",
+      vi: "Dùng Kubernetes khi bạn có nhiều container hoặc microservices cần tự động scale, phục hồi và phát hành, hoặc khi cần tính di động trên on-prem, nhiều cloud và edge. Đừng dùng nó cho một app nhỏ xíu hay một website đơn giản — độ phức tạp vận hành là quá mức, và một dịch vụ quản lý như Cloud Run sẽ đơn giản hơn nhiều.",
+    },
+    how: {
+      en: "First you create a cluster, made of a control plane (master nodes that schedule and monitor — run multiple for HA) and worker nodes (where your apps run). Then you declare the desired state in YAML or with commands. Kubernetes runs a continuous control/reconciliation loop that compares actual vs desired state and acts on any mismatch. On managed clouds you use GKE (Google), EKS (AWS) or AKS (Azure).",
+      vi: "Đầu tiên bạn tạo một cluster, gồm control plane (các master node lập lịch và giám sát — chạy nhiều cái để HA) và worker node (nơi app chạy). Sau đó bạn khai báo trạng thái mong muốn bằng YAML hoặc bằng lệnh. Kubernetes chạy một vòng lặp điều hoà liên tục, so sánh thực tế vs mong muốn và xử lý khi có chênh lệch. Trên các cloud quản lý, bạn dùng GKE (Google), EKS (AWS) hay AKS (Azure).",
+    },
+    examples: [
+      { en: "You declare 3 instances of a service; one pod crashes and the control loop automatically recreates it so 3 are always running (self-healing).", vi: "Bạn khai báo 3 instance của một service; một pod crash và control loop tự tạo lại nó để luôn có 3 cái chạy (self-healing)." },
+      { en: "The same container image runs unchanged on-prem (OpenShift), on AWS (EKS) and on Google Cloud (GKE) with no vendor lock-in.", vi: "Cùng một container image chạy không đổi trên on-prem (OpenShift), trên AWS (EKS) và trên Google Cloud (GKE) mà không khoá nhà cung cấp." },
+      { en: "You run multiple master nodes so that if one fails, the control plane stays available and scheduling/monitoring continue.", vi: "Bạn chạy nhiều master node để nếu một cái hỏng, control plane vẫn sẵn sàng và việc lập lịch/giám sát tiếp tục." },
+      { en: "You roll out a new version gradually across many microservices without downtime, and roll back if it misbehaves.", vi: "Bạn tung phiên bản mới dần dần trên nhiều microservices mà không downtime, và rollback nếu nó có vấn đề." },
+    ],
+  },
   objectives: [
     { en: "Explain why microservices need orchestration (auto scaling, load balancing, release mgmt, self-healing).", vi: "Giải thích vì sao microservices cần điều phối (auto scaling, cân bằng tải, quản lý phát hành, tự phục hồi)." },
     { en: "Define Kubernetes and its goal (automate deploy/scale/manage of containers).", vi: "Định nghĩa Kubernetes và mục tiêu (tự động deploy/scale/quản lý container)." },

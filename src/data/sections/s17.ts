@@ -39,6 +39,31 @@ A few good habits: start from a tiny base box (Alpine) so the lunchbox stays sma
 Đây là chỗ thông minh: hộp cơm được đóng theo lớp, giống chồng bánh kếp, mỗi bước trong công thức là một cái bánh. Lần sau đóng lại, cái bánh nào không đổi thì được dùng lại miễn phí, chỉ làm lại từ chỗ thay đổi đầu tiên trở lên. Vậy nên hãy để những thứ ít đổi xuống dưới cùng: cài công cụ TRƯỚC khi copy code vào. Như vậy sửa một dòng code sẽ không bắt bạn cài lại mọi thứ, và việc đóng hộp vẫn nhanh.
 Vài thói quen tốt: chọn hộp nền thật nhỏ (Alpine) để hộp cơm gọn nhẹ, giữ một danh sách "đừng đóng cái này" (.dockerignore) cho rác không cần, dán cho mỗi hộp một số phiên bản rõ ràng, và luôn gọi đúng tên hộp nền bạn muốn thay vì nói "cứ đưa cái mới nhất", vì cái mới nhất có ngày sẽ đổi và làm bạn bất ngờ.`,
   },
+  deepDive: {
+    what: {
+      en: "A Dockerfile is a text file of step-by-step instructions used to build a container image, and a container image is your app packaged together with everything it needs to run. You build it with docker build -t name:tag . where the Dockerfile lives in the build context directory. Each instruction (FROM, WORKDIR, COPY, RUN, EXPOSE, CMD) creates a stacked LAYER on top of the base image.",
+      vi: "Dockerfile la mot file van ban chua cac chi thi tung buoc dung de build container image, va container image la app cua ban duoc dong goi cung moi thu no can de chay. Ban build bang docker build -t name:tag . voi Dockerfile nam trong thu muc build context. Moi chi thi (FROM, WORKDIR, COPY, RUN, EXPOSE, CMD) tao mot LAYER xep chong len base image.",
+    },
+    why: {
+      en: "Understanding layers and caching makes your builds dramatically faster: on rebuild, unchanged layers are reused and only layers from the first changed instruction onward are rebuilt. Ordering instructions well (dependencies before source code) means a one-line code change does not force a slow re-install of all dependencies. Small images (Alpine, .dockerignore) deploy faster and cost less storage, and pinning versions keeps builds reproducible.",
+      vi: "Hieu layer va caching giup build nhanh hon han: khi rebuild, layer khong doi duoc tai dung va chi cac layer tu chi thi thay doi dau tien tro di moi build lai. Sap thu tu chi thi tot (dependency truoc ma nguon) nghia la sua mot dong code khong bat cai lai toan bo dependency cham chap. Image nho (Alpine, .dockerignore) deploy nhanh hon va ton it luu tru hon, va pin version giu build tai lap duoc.",
+    },
+    when: {
+      en: "Write a Dockerfile whenever you need to package an app as a portable container for Cloud Run, GKE, or any container platform. Always copy dependency files and install dependencies BEFORE copying source code so the dependency layer stays cached. Use an Alpine base and a .dockerignore to keep images small, and always pin a specific base version (node:18) rather than node:latest so upstream changes never surprise you.",
+      vi: "Viet Dockerfile bat cu khi nao can dong goi app thanh container di dong cho Cloud Run, GKE, hoac bat ky nen tang container nao. Luon copy file dependency va cai dependency TRUOC khi copy ma nguon de layer dependency duoc cache. Dung base Alpine va .dockerignore de giu image nho, va luon pin mot version base cu the (node:18) thay vi node:latest de thay doi upstream khong lam ban bat ngo.",
+    },
+    how: {
+      en: "Start FROM a small base (python:3.11-alpine), set WORKDIR, COPY the dependency descriptor, RUN the install (pip install -r requirements.txt or npm ci), then COPY the source, declare EXPOSE, and set the CMD. Build with docker build -t my-app:1.0.0 . where -t sets name:tag and the trailing dot is the build context. Tag with semantic versioning (major.minor.patch): bump patch for fixes, minor for backward-compatible features, major for breaking changes.",
+      vi: "Bat dau FROM mot base nho (python:3.11-alpine), dat WORKDIR, COPY file mo ta dependency, RUN buoc cai (pip install -r requirements.txt hoac npm ci), roi COPY ma nguon, khai bao EXPOSE, va dat CMD. Build bang docker build -t my-app:1.0.0 . voi -t dat name:tag va dau cham cuoi la build context. Gan tag bang semantic versioning (major.minor.patch): tang patch khi sua loi, minor khi them tinh nang tuong thich nguoc, major khi co thay doi pha vo.",
+    },
+    examples: [
+      { en: "A Node Dockerfile copies package.json and runs npm ci before COPY . ., so editing one line of code reuses the cached dependency layer.", vi: "Mot Dockerfile Node copy package.json va chay npm ci truoc COPY . ., nen sua mot dong code se tai dung layer dependency da cache." },
+      { en: "Adding a .dockerignore listing node_modules and *.tmp stops those junk files from bloating the final image.", vi: "Them mot .dockerignore liet ke node_modules va *.tmp ngan cac file rac do lam phinh image cuoi cung." },
+      { en: "Releasing backward-compatible features bumps the tag from 1.2.5 to 1.3.0 (a MINOR change), not 2.0.0.", vi: "Phat hanh tinh nang tuong thich nguoc tang tag tu 1.2.5 len 1.3.0 (thay doi MINOR), khong phai 2.0.0." },
+      { en: "Using FROM python:3.11-alpine instead of python:3.11 shrinks the image from hundreds of MB to just a few MB.", vi: "Dung FROM python:3.11-alpine thay vi python:3.11 giam image tu hang tram MB xuong chi vai MB." },
+      { en: "Pinning FROM node:18 instead of node:latest stops a surprise upstream update from breaking the build months later.", vi: "Pin FROM node:18 thay vi node:latest ngan mot ban cap nhat upstream bat ngo lam hong build vai thang sau." },
+    ],
+  },
   objectives: [
     { en: "Write a basic Dockerfile (FROM, WORKDIR, COPY, RUN, EXPOSE, start command) for Python/Node.", vi: "Viết một Dockerfile cơ bản (FROM, WORKDIR, COPY, RUN, EXPOSE, lệnh khởi động) cho Python/Node." },
     { en: "Build an image with docker build -t name:tag . and explain the tag and build context.", vi: "Build image bằng docker build -t tên:tag . và giải thích tag cùng build context." },

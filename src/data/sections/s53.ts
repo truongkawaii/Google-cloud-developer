@@ -38,6 +38,31 @@ Luật chơi: 60 câu trong 2 tiếng, và trả lời sai cũng không bị tr�
 Có câu là "chọn 1 trong 4", có câu là "chọn đúng 2 trong 5", và bạn chỉ được điểm khi chọn đúng cả hai.
 Ba chiến thuật giúp thắng trận. Một: đừng kẹt — câu nào làm khó bạn thì đánh dấu, đi tiếp, rồi quay lại sau. Hai: đọc hết câu hỏi và săn từ khoá quan trọng; "rẻ nhất" và "ổn định nhất" cho ra đáp án khác nhau dù cùng một loạt lựa chọn. Ba: gạch bỏ những đáp án bạn biết chắc là vô lý trước, để đáp án đúng lộ ra dễ hơn.`,
   },
+  deepDive: {
+    what: {
+      en: "This is the final-prep section: the resources to review (certification homepage, Exam Guide page, the official 20-question Sample Questions test), the exam format (60 questions, 120 minutes, no penalty for wrong answers, two question types), how to register (remote online-proctored or a testing center), and three exam-day strategies. It is about test logistics and tactics rather than any GCP service.",
+      vi: "Đây là phần chuẩn bị cuối: các tài nguyên cần xem (trang chủ chứng chỉ, trang Exam Guide, bài Sample Questions 20 câu chính thức), định dạng thi (60 câu, 120 phút, không trừ điểm khi sai, hai loại câu hỏi), cách đăng ký (remote online có giám thị hoặc testing center), và ba chiến lược trong ngày thi. Nó nói về hậu cần và chiến thuật thi chứ không phải dịch vụ GCP nào.",
+    },
+    why: {
+      en: "Knowing the format and tactics is worth real points: because there is no penalty for wrong answers, leaving a blank is strictly worse than guessing; because multiple-select needs both correct options, a partial pick scores nothing; and because the exam often uses the full 2 hours, poor time management can leave questions unanswered. Good prep resources also tell you exactly what to study and where you are weak.",
+      vi: "Biết định dạng và chiến thuật đem lại điểm thật: vì không trừ điểm khi sai, để trống luôn tệ hơn đoán; vì multiple-select cần chọn đủ cả hai đáp án đúng, chọn nửa vời thì 0 điểm; và vì đề thường dùng hết 2 tiếng, quản lý thời gian kém có thể khiến bỏ sót câu. Tài nguyên ôn tốt cũng cho biết chính xác cần học gì và bạn đang yếu chỗ nào.",
+    },
+    when: {
+      en: "Use the resources before booking: take the Sample Questions test to find weak topics, then revisit them. Use the three strategies during the exam: flag and move on when stuck, read the whole question to spot the constraint word, and answer by elimination. Always guess after eliminating rather than leaving a blank — there is no situation where a blank is better.",
+      vi: "Dùng các tài nguyên trước khi đặt lịch: làm bài Sample Questions để tìm chủ đề yếu, rồi ôn lại. Dùng ba chiến lược trong lúc thi: flag và đi tiếp khi bị kẹt, đọc hết câu hỏi để bắt từ ràng buộc, và trả lời bằng loại trừ. Luôn đoán sau khi đã loại trừ thay vì để trống — không có tình huống nào để trống lại tốt hơn.",
+    },
+    how: {
+      en: "Search 'Google Cloud Professional Cloud Developer' to reach the certification homepage, open the Exam Guide for objectives and the HipLocal case, and take the linked Sample Questions test. Create an account and schedule remote or at a center. During the exam: budget roughly two minutes per question, flag hard ones to revisit before submitting, underline constraint words ('most cost-effective' vs 'most available'), and eliminate options that clearly violate the requirement before choosing.",
+      vi: "Search 'Google Cloud Professional Cloud Developer' để tới trang chủ chứng chỉ, mở Exam Guide xem mục tiêu và case HipLocal, và làm bài Sample Questions được link. Tạo tài khoản và đặt lịch remote hoặc tại trung tâm. Trong lúc thi: dành khoảng hai phút mỗi câu, flag câu khó để xem lại trước khi nộp, gạch chân từ ràng buộc ('tiết kiệm chi phí nhất' vs 'sẵn sàng nhất'), và loại các đáp án rõ ràng vi phạm yêu cầu trước khi chọn.",
+    },
+    examples: [
+      { en: "Both a regional and a multi-regional option satisfy the requirements and the question asks for the MOST AVAILABLE → pick multi-regional; if it said most cost-effective → pick regional.", vi: "Cả regional và multi-regional đều thoả yêu cầu và câu hỏi cần SẴN SÀNG NHẤT → chọn multi-regional; nếu nói tiết kiệm chi phí nhất → chọn regional." },
+      { en: "Unsure, eliminated two wrong options, time short → guess from the remaining options; never leave it blank because there is no penalty.", vi: "Không chắc, đã loại hai đáp án sai, hết giờ → đoán trong các đáp án còn lại; đừng để trống vì không bị trừ điểm." },
+      { en: "A multiple-select question with 5 options → exactly 2 are correct and you must select both (and no extras) to score.", vi: "Một câu multiple-select có 5 đáp án → đúng 2 cái và phải chọn đủ cả hai (không thừa) mới được điểm." },
+      { en: "Stuck four minutes on one tricky question with 40 left → flag it, move on, and revisit before final submission.", vi: "Kẹt bốn phút ở một câu hóc búa còn 40 câu → flag nó, đi tiếp, và xem lại trước khi nộp." },
+      { en: "Want to gauge readiness before booking → take the official 20-question Sample Questions test and revisit weak sections.", vi: "Muốn đánh giá mức sẵn sàng trước khi đặt lịch → làm bài Sample Questions 20 câu chính thức và ôn lại phần yếu." },
+    ],
+  },
   objectives: [
     { en: "Know the key prep resources: certification homepage, Exam Guide page, Sample Questions practice test.", vi: "Biết các tài nguyên ôn chính: trang chủ chứng chỉ, trang Exam Guide, bài Sample Questions." },
     { en: "Know the exam format: 60 questions, 120 minutes, no penalty for wrong answers, two question types.", vi: "Biết định dạng thi: 60 câu, 120 phút, không trừ điểm khi sai, hai loại câu hỏi." },

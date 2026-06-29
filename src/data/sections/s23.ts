@@ -42,6 +42,31 @@ Nhưng bạn không muốn khách phải nhớ năm địa chỉ khác nhau. B�
 
 Hai cái làm gần như cùng một việc. Ingress là kiểu cũ, đơn giản hơn. Gateway là kiểu mới, linh hoạt hơn và giờ được khuyên dùng, lại cho đội toà nhà và đội ứng dụng tự quản phần riêng của mình.`,
   },
+  deepDive: {
+    what: {
+      en: "Multi-Cluster Ingress (MCI) and Multi-Cluster Gateway (MCG) are two GKE ways to load balance ACROSS several regional GKE clusters from one entry point. Both expose a single global IP, route each user to the nearest healthy cluster (proximity-based routing), and fail over across regions via health checks. MCI extends the older Ingress API with simple config; MCG is built on the modern Gateway API (GatewayClass + Gateway + HTTPRoute) and is the recommended, vendor-neutral standard.",
+      vi: "Multi-Cluster Ingress (MCI) và Multi-Cluster Gateway (MCG) là hai cách của GKE để cân bằng tải QUA nhiều cluster GKE theo region từ một điểm vào. Cả hai phơi một IP toàn cầu, định tuyến mỗi user tới cluster khoẻ gần nhất (theo khoảng cách), và failover qua region nhờ health check. MCI mở rộng Ingress API cũ với cấu hình đơn giản; MCG dựa trên Gateway API hiện đại (GatewayClass + Gateway + HTTPRoute) và là chuẩn được khuyến nghị, trung lập nhà cung cấp.",
+    },
+    why: {
+      en: "A workload in a single region goes down entirely if that region has an outage. Running multiple regional clusters survives a regional failure, serves global users with lower latency, and supports data residency. But you do not want users to memorize a different address per region — MCI/MCG give one consistent global IP that automatically directs traffic to the closest healthy cluster and fails over when a region is unhealthy.",
+      vi: "Workload ở một region sẽ ngừng hoàn toàn nếu region đó gặp sự cố. Chạy nhiều cluster theo region giúp sống sót khi một region hỏng, phục vụ user toàn cầu với độ trễ thấp hơn, và hỗ trợ lưu trú dữ liệu. Nhưng bạn không muốn user nhớ mỗi region một địa chỉ — MCI/MCG cho một IP toàn cầu nhất quán tự hướng traffic tới cluster khoẻ gần nhất và failover khi một region không khoẻ.",
+    },
+    when: {
+      en: "Use multiple regional clusters whenever an outage of one region is unacceptable or users are spread worldwide. Pick MCI if you have a simple Ingress-style setup and want minimal config. Pick MCG for new deployments, when you need a vendor-neutral future-proof API, advanced protocols, or platform/app team role separation — Gateway API is the recommended path. Do not solve this with a separate per-region IP that clients must choose between.",
+      vi: "Dùng nhiều cluster theo region khi sự cố một region là không chấp nhận được hoặc user trải toàn cầu. Chọn MCI nếu bạn có thiết lập kiểu Ingress đơn giản và muốn cấu hình tối thiểu. Chọn MCG cho triển khai mới, khi cần API trung lập hướng tương lai, giao thức nâng cao, hay tách vai trò đội platform/ứng dụng — Gateway API là hướng được khuyến nghị. Đừng giải quyết bằng IP riêng từng region buộc client phải tự chọn.",
+    },
+    how: {
+      en: "Create regional GKE clusters in two or more regions (e.g. gcloud container clusters create-auto), register them to a fleet, then enable multi-cluster routing with gcloud container fleet ingress enable --config-membership=<cluster>. For MCI you apply a MultiClusterIngress + MultiClusterService; for MCG you apply GatewayClass + Gateway + HTTPRoute manifests. Verify with kubectl get multiclusteringress -A or kubectl get gateway -A and test by hitting the single global IP from different regions.",
+      vi: "Tạo cluster GKE theo region ở hai region trở lên (vd gcloud container clusters create-auto), đăng ký vào một fleet, rồi bật định tuyến đa cluster bằng gcloud container fleet ingress enable --config-membership=<cluster>. Với MCI bạn apply MultiClusterIngress + MultiClusterService; với MCG bạn apply manifest GatewayClass + Gateway + HTTPRoute. Kiểm tra bằng kubectl get multiclusteringress -A hoặc kubectl get gateway -A và test bằng cách gọi IP toàn cầu duy nhất từ các region khác nhau.",
+    },
+    examples: [
+      { en: "An app in us-central1 alone goes dark during a regional outage; adding a europe-west1 cluster keeps it serving.", vi: "Một app chỉ ở us-central1 tắt ngúm khi region hỏng; thêm cluster europe-west1 giúp nó tiếp tục phục vụ." },
+      { en: "A user in Europe is automatically routed to the EU cluster while a US user hits the US cluster, via one global IP.", vi: "User ở châu Âu tự được định tuyến tới cluster EU còn user Mỹ tới cluster US, qua một IP toàn cầu." },
+      { en: "When health checks mark the US region unhealthy, MCI/MCG fail traffic over to the EU cluster automatically.", vi: "Khi health check đánh region US không khoẻ, MCI/MCG tự failover traffic sang cluster EU." },
+      { en: "A simple legacy setup uses Multi-Cluster Ingress with Ingress-style YAML and no role separation.", vi: "Một thiết lập cũ đơn giản dùng Multi-Cluster Ingress với YAML kiểu Ingress và không tách vai trò." },
+      { en: "A new platform chooses Multi-Cluster Gateway so admins own the Gateway and developers own the HTTPRoutes.", vi: "Một nền tảng mới chọn Multi-Cluster Gateway để admin sở hữu Gateway còn developer sở hữu HTTPRoute." },
+    ],
+  },
   objectives: [
     { en: "Explain why you'd run multiple regional GKE clusters (global reach, survive regional outage, data residency, failover, lower latency).", vi: "Giải thích vì sao chạy nhiều cluster GKE theo region (phủ toàn cầu, sống sót khi region hỏng, lưu trú dữ liệu, failover, độ trễ thấp hơn)." },
     { en: "Describe what Multi-Cluster Ingress provides (shared global ALB, single global IP, cross-region failover, proximity routing).", vi: "Mô tả Multi-Cluster Ingress cung cấp gì (ALB toàn cầu dùng chung, một IP toàn cầu, failover qua region, định tuyến theo khoảng cách)." },

@@ -47,6 +47,31 @@ Về tiền: mỗi lớp gắn với một cái ví (billing account), một ví
 
 Thói quen khôn ngoan: chỉ đưa cho người ta đúng chìa khoá họ cần, chia việc nguy hiểm cho hai người để không ai làm được tất cả một mình, và xếp người vào nhóm (group) thay vì phát chìa từng người.`,
   },
+  deepDive: {
+    what: {
+      en: "IAM (Identity and Access Management) controls WHO can do WHAT on WHICH resources in GCP, and the resource hierarchy organizes everything into four fixed levels: Organization at the root, then Folders, then Projects, then individual Resources. A Project groups resources, a Folder groups projects (often per department), and the Organization is the top owner of everything. Billing accounts sit alongside this hierarchy to pay for the resources a project consumes.",
+      vi: "IAM (Identity and Access Management) kiểm soát AI được làm GÌ trên tài nguyên NÀO trong GCP, và resource hierarchy tổ chức mọi thứ thành bốn cấp cố định: Organization ở gốc, rồi Folder, rồi Project, rồi từng Resource. Project nhóm tài nguyên, Folder nhóm các project (thường theo phòng ban), và Organization là chủ cao nhất của tất cả. Billing account đi kèm phân cấp này để trả tiền cho tài nguyên mà project tiêu thụ.",
+    },
+    why: {
+      en: "Without a clear hierarchy and least-privilege IAM, everyone would have access to everything, and a mistake in test could destroy production. Separating projects per environment isolates failures and lets you grant developers full access to Dev while locking down Prod. Setting policies high in the hierarchy (folder/org) and using groups makes access management scalable instead of binding roles to each person one by one.",
+      vi: "Nếu không có phân cấp rõ ràng và IAM least-privilege, ai cũng truy cập được mọi thứ, và một lỗi ở test có thể phá hỏng production. Tách project theo môi trường giúp cô lập sự cố và cho phép cấp dev toàn quyền ở Dev còn khoá chặt Prod. Đặt policy ở cấp cao (folder/org) và dùng group giúp quản lý truy cập mở rộng được, thay vì gắn role cho từng người một.",
+    },
+    when: {
+      en: "Use separate projects (one per app per environment) when you need isolation between Dev/Prod or between departments; use folders to group projects per department and apply broad policies. Use groups whenever you want easy user management, and separation of duties for sensitive tasks. Do NOT try to deny at a lower level a permission granted higher up — that is impossible because effective policy is the union of all ancestors.",
+      vi: "Dùng project riêng (một project mỗi app mỗi môi trường) khi cần cô lập Dev/Prod hoặc giữa các phòng ban; dùng folder để nhóm project theo phòng ban và áp policy rộng. Dùng group khi muốn quản lý user dễ dàng, và separation of duties cho tác vụ nhạy cảm. KHÔNG cố từ chối ở cấp dưới một permission đã cấp ở cấp trên — điều đó bất khả thi vì policy hiệu lực là hợp của mọi cấp trên.",
+    },
+    how: {
+      en: "Set IAM policies at any level with commands like gcloud resource-manager folders add-iam-policy-binding or gcloud projects add-iam-policy-binding, preferring predefined roles and group members. Link each project to exactly one billing account with gcloud billing projects link, then set budgets/alerts (defaults 50/90/100%) and export billing to BigQuery (for analysis) or Cloud Storage (for archive). For corporate login, federate Active Directory / Azure AD via Cloud Identity using SAML to enable SSO.",
+      vi: "Đặt IAM policy ở bất kỳ cấp nào bằng lệnh như gcloud resource-manager folders add-iam-policy-binding hoặc gcloud projects add-iam-policy-binding, ưu tiên predefined role và member là group. Liên kết mỗi project với đúng một billing account bằng gcloud billing projects link, rồi đặt budget/alert (mặc định 50/90/100%) và xuất billing sang BigQuery (để phân tích) hoặc Cloud Storage (để lưu trữ). Để đăng nhập doanh nghiệp, federate Active Directory / Azure AD qua Cloud Identity dùng SAML để bật SSO.",
+    },
+    examples: [
+      { en: "Two apps each needing Dev and Prod with full isolation: create four projects (A1-Dev, A1-Prod, A2-Dev, A2-Prod).", vi: "Hai app mỗi app cần Dev và Prod với cô lập hoàn toàn: tạo bốn project (A1-Dev, A1-Prod, A2-Dev, A2-Prod)." },
+      { en: "Deploying an App Engine version and shifting traffic must need two people: App Engine Deployer (deploy) vs Service Admin (shift traffic) — separation of duties.", vi: "Deploy phiên bản App Engine và chuyển traffic phải cần hai người: App Engine Deployer (deploy) vs Service Admin (chuyển traffic) — separation of duties." },
+      { en: "You need SQL-like analysis of detailed billing data: export billing to BigQuery, not Cloud Storage.", vi: "Cần phân tích kiểu SQL trên dữ liệu billing chi tiết: xuất billing sang BigQuery, không phải Cloud Storage." },
+      { en: "Employees should log in with existing corporate Azure AD credentials: federate via Cloud Identity over SAML for SSO.", vi: "Nhân viên đăng nhập bằng danh tính Azure AD doanh nghiệp sẵn có: federate qua Cloud Identity bằng SAML để SSO." },
+      { en: "A permission was granted at the folder level and you want to revoke it for one project: impossible — effective policy is the union of all ancestors.", vi: "Một permission cấp ở folder và bạn muốn thu hồi cho một project: bất khả thi — policy hiệu lực là hợp của mọi cấp trên." },
+    ],
+  },
   objectives: [
     { en: "Describe the Organization → Folder → Project → Resource hierarchy and the 'one project per app per env' recommendation.", vi: "Mô tả phân cấp Organization → Folder → Project → Resource và khuyến nghị 'một project mỗi app mỗi môi trường'." },
     { en: "Explain IAM policy inheritance (union, transitive, can't deny lower what's granted higher).", vi: "Giải thích kế thừa IAM policy (hợp, bắc cầu, không thể từ chối ở dưới điều đã cấp ở trên)." },

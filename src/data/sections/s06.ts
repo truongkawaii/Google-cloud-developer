@@ -52,6 +52,31 @@ Vài quy tắc thông minh: đừng cho nghỉ quá nhanh chỉ vì quán vắng
 
 Khi muốn nâng cấp đội theo công thức mới, bạn thay người theo từng tốp nhỏ để quán không bao giờ phải đóng cửa. Bạn có thể thêm một người tạm trước (để chất lượng phục vụ không tụt), hoặc đổi từng người một (để khỏi tốn thêm). Còn restart thì khác: bạn chỉ bảo chính những người cũ nghỉ một chút rồi quay lại, nên chẳng có ai mới để thêm vào cả.`,
   },
+  deepDive: {
+    what: {
+      en: "A Managed Instance Group (MIG) is a collection of identical VMs created from a single instance template, managed by Google Cloud as one unit. Its two creation pillars are the instance template (the mandatory blueprint that makes every VM identical) and autoscaling. Day-to-day management is built around three rolling operations: rolling update, rolling restart and rolling replace.",
+      vi: "Managed Instance Group (MIG) là một tập hợp các VM giống hệt nhau được tạo từ một instance template duy nhất, được Google Cloud quản lý như một khối thống nhất. Hai trụ cột khi tạo là instance template (bản thiết kế bắt buộc khiến mọi VM giống nhau) và autoscaling. Việc quản lý hằng ngày xoay quanh ba thao tác rolling: rolling update, rolling restart và rolling replace.",
+    },
+    why: {
+      en: "A single VM is a single point of failure and cannot grow with traffic. A MIG gives you self-healing (a failed VM is recreated automatically) and autoscaling (VMs are added or removed to match load) without any manual intervention. The rolling operations let you ship new versions or restart fleets with zero or controlled downtime, which is essential for production services.",
+      vi: "Một VM đơn lẻ là điểm chết duy nhất và không thể tự lớn lên theo lưu lượng. MIG cho bạn self-healing (VM hỏng được tạo lại tự động) và autoscaling (thêm/bớt VM theo tải) mà không cần can thiệp thủ công. Các thao tác rolling cho phép tung phiên bản mới hoặc khởi động lại cả đội với downtime bằng không hoặc được kiểm soát, điều rất quan trọng với dịch vụ production.",
+    },
+    when: {
+      en: "Use a MIG when you run stateless, horizontally-scalable workloads such as web or API servers behind a load balancer, or any fleet that must self-heal and scale. Use a Stateful MIG when each VM must retain its disk and identity, like a database. Do NOT use a MIG when you need a single special-purpose server that should never be recreated, or for workloads better served by Cloud Run or GKE.",
+      vi: "Dùng MIG khi bạn chạy workload stateless, scale ngang được như web/API server sau một load balancer, hoặc bất kỳ đội nào cần tự phục hồi và co giãn. Dùng Stateful MIG khi mỗi VM phải giữ disk và định danh, vd database. KHÔNG dùng MIG khi bạn cần một server đặc thù duy nhất không bao giờ nên bị tạo lại, hoặc cho workload hợp với Cloud Run hay GKE hơn.",
+    },
+    how: {
+      en: "First create an instance template, then create the MIG from it and turn on autoscaling with set-autoscaling (set min/max replicas, a target metric like CPU, a cool-down period and scale-in controls). To ship a new version run rolling-action start-update with a new template plus maxSurge and maxUnavailable. To restart in place run rolling-action restart (no maxSurge there). Pick automatic (proactive, applies now) or selective (opportunistic, applies only on the next resize).",
+      vi: "Trước hết tạo một instance template, rồi tạo MIG từ nó và bật autoscaling bằng set-autoscaling (đặt min/max replicas, một target metric như CPU, cool-down period và scale-in controls). Để tung phiên bản mới chạy rolling-action start-update với template mới kèm maxSurge và maxUnavailable. Để khởi động lại tại chỗ chạy rolling-action restart (không có maxSurge ở đây). Chọn automatic (proactive, áp dụng ngay) hoặc selective (opportunistic, chỉ áp dụng ở lần resize sau).",
+    },
+    examples: [
+      { en: "A web fleet keeps min 2, max 10 VMs and scales on a 60% CPU target so it grows during the day and shrinks at night.", vi: "Một đội web giữ min 2, max 10 VM và scale theo ngưỡng CPU 60% nên nó lớn lên ban ngày và co lại ban đêm." },
+      { en: "Deploying v2 with maxSurge=1 and maxUnavailable=0 adds one extra VM first so capacity never drops during the rollout.", vi: "Deploy v2 với maxSurge=1 và maxUnavailable=0 thêm một VM trước nên capacity không bao giờ tụt trong lúc rollout." },
+      { en: "An app that needs 120s to boot gets a longer initialization period so health checks don't kill it before it starts.", vi: "Một app cần 120s để khởi động được tăng initialization period nên health check không giết nó trước khi nó chạy." },
+      { en: "A database fleet uses a Stateful MIG so each VM keeps the same name and disk even after recreation.", vi: "Một đội database dùng Stateful MIG nên mỗi VM giữ nguyên tên và disk kể cả sau khi bị tạo lại." },
+      { en: "A selective update on a new template only takes effect when the group is later resized, so new VMs come up on v2 gradually.", vi: "Một selective update trên template mới chỉ có hiệu lực khi group được resize sau, nên VM mới dần lên v2." },
+    ],
+  },
   objectives: [
     { en: "Identify the two pillars of MIG creation: instance template + autoscaling.", vi: "Nhận diện hai trụ cột khi tạo MIG: instance template + autoscaling." },
     { en: "Configure autoscaling: min/max instances, metric, initialization period, scale-in controls.", vi: "Cấu hình autoscaling: min/max instance, metric, thời gian khởi tạo, scale-in controls." },

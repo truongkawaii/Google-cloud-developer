@@ -51,6 +51,31 @@ Vì sao cũng nên mở tiệm ở nhiều thành phố khác nhau? Vài lý do:
 
 Khi chọn mở ở đâu, bạn cân cả bốn thứ: luật pháp, độ gần với khách, thành phố đó có sẵn thiết bị bạn cần không, và giá cả — vì tiền thuê mỗi thành phố một khác.`,
   },
+  deepDive: {
+    what: {
+      en: `A region is a specific geographical location (for example London or Mumbai) where a cloud provider hosts infrastructure. A zone (availability zone) is an isolated location WITHIN a region that has its own independent power, networking and connectivity; each region contains multiple zones connected by ultra-low-latency, high-speed links. In Google Cloud the naming is region + a letter, so region us-west1 contains zones us-west1-a, us-west1-b and us-west1-c.`,
+      vi: `Region là một vị trí địa lý cụ thể (ví dụ London hay Mumbai) nơi nhà cung cấp cloud đặt hạ tầng. Zone (availability zone) là một vị trí cô lập BÊN TRONG một region, có nguồn điện, mạng và kết nối độc lập riêng; mỗi region chứa nhiều zone nối với nhau bằng liên kết tốc độ cao, độ trễ cực thấp. Trong Google Cloud, tên là region + một chữ cái, nên region us-west1 chứa các zone us-west1-a, us-west1-b và us-west1-c.`,
+    },
+    why: {
+      en: `A single data center gives slow access for distant users (high latency) and low availability — it is a single point of failure. Multiple zones in one region give high availability against LOCAL failures like a power outage or fire. Multiple regions give low latency for global users, data residency/compliance, and disaster recovery against a whole-region outage. This lets even a small startup deploy worldwide without owning any data centers.`,
+      vi: `Một data center duy nhất gây truy cập chậm cho người dùng ở xa (độ trễ cao) và độ sẵn sàng thấp — nó là điểm lỗi đơn. Nhiều zone trong một region cho tính sẵn sàng cao trước sự cố CỤC BỘ như mất điện hay hỏa hoạn. Nhiều region cho độ trễ thấp với người dùng toàn cầu, lưu trú dữ liệu/tuân thủ, và khắc phục thảm họa khi mất cả region. Nhờ đó cả một startup nhỏ cũng triển khai toàn cầu mà không cần sở hữu data center nào.`,
+    },
+    when: {
+      en: `Use a multi-ZONE deployment when you need high availability but must stay within a single region. Use a multi-REGION deployment when you must survive a whole-region/city outage, serve global users with low latency, or meet data-residency laws. Choose the specific region by weighing four factors: compliance, latency to your users, service availability (not every service is in every region), and pricing (the same resource costs differently per region).`,
+      vi: `Dùng triển khai multi-ZONE khi bạn cần sẵn sàng cao nhưng phải ở trong một region. Dùng triển khai multi-REGION khi phải sống sót khi mất cả region/thành phố, phục vụ người dùng toàn cầu với độ trễ thấp, hoặc tuân thủ luật lưu trú dữ liệu. Chọn region cụ thể bằng cách cân bốn yếu tố: tuân thủ, độ trễ tới người dùng, tính sẵn có của dịch vụ (không phải dịch vụ nào cũng có ở mọi region), và giá (cùng một tài nguyên có giá khác nhau theo region).`,
+    },
+    how: {
+      en: `Explore regions and zones with the CLI: gcloud compute regions list and gcloud compute zones list show what is available and the naming convention. Set defaults for your work with gcloud config set compute/region and gcloud config set compute/zone. When designing, place resources across multiple zones (for HA) and/or multiple regions (for DR and latency), and always verify the service you need is available in the chosen region before committing.`,
+      vi: `Khám phá region và zone bằng CLI: gcloud compute regions list và gcloud compute zones list cho thấy cái gì có sẵn và quy ước đặt tên. Đặt mặc định cho công việc bằng gcloud config set compute/region và gcloud config set compute/zone. Khi thiết kế, đặt tài nguyên qua nhiều zone (cho HA) và/hoặc nhiều region (cho DR và độ trễ), và luôn kiểm tra dịch vụ bạn cần có sẵn ở region đã chọn trước khi quyết.`,
+    },
+    examples: [
+      { en: `You must design a highly available app but can only deploy in one region — spread it across multiple zones (multi-zone).`, vi: `Bạn phải thiết kế app sẵn sàng cao nhưng chỉ được triển khai trong một region — trải nó qua nhiều zone (multi-zone).` },
+      { en: `A global SaaS app must survive an entire city/region power outage — deploy across multiple regions (disaster recovery).`, vi: `Một app SaaS toàn cầu phải sống sót khi cả thành phố/region mất điện — triển khai qua nhiều region (khắc phục thảm họa).` },
+      { en: `A country requires citizen data to stay within its borders — choose a compliant region inside that country (data residency).`, vi: `Một quốc gia yêu cầu dữ liệu công dân ở trong biên giới — chọn region tuân thủ nằm trong nước đó (lưu trú dữ liệu).` },
+      { en: `Users worldwide complain of slow access — add deployments in regions near each user group to cut latency.`, vi: `Người dùng khắp nơi than truy cập chậm — thêm bản triển khai ở các region gần từng nhóm người dùng để giảm độ trễ.` },
+      { en: `You want to use a brand-new Google Cloud service — verify it is available in your target region first, since new services roll out to some regions before others.`, vi: `Bạn muốn dùng một dịch vụ Google Cloud vừa ra mắt — kiểm tra nó có sẵn ở region đích trước, vì dịch vụ mới ra ở một số region trước rồi mới mở rộng.` },
+    ],
+  },
   objectives: [
     { en: "Define a region (geographical area) and a zone (isolated location within a region).", vi: "Định nghĩa region (vùng địa lý) và zone (vị trí cô lập trong một region)." },
     { en: "Explain why multiple zones give high availability against LOCAL failures.", vi: "Giải thích vì sao nhiều zone cho tính sẵn sàng cao trước sự cố CỤC BỘ." },

@@ -56,6 +56,31 @@ Container giống như một hộp cơm. Bạn xếp đồ ăn, cái nĩa, khăn
 
 Điều phối container giống như bác quản lý căng tin trường phải lo hàng trăm hộp cơm. Một hộp đổ thì bác thay hộp mới; xếp hàng dài thì bác mở thêm quầy. Bác quản lý đó chính là Kubernetes - tự nó giữ cho nhiều container khỏe mạnh, cân bằng và luôn chạy.`,
   },
+  deepDive: {
+    what: {
+      en: "This section covers three foundations. Serverless means you write code and the cloud runs it, handling infrastructure, auto scaling and availability, billing you only for usage. A container is an immutable image that packs OS layer, runtime, code and dependencies so the app runs identically everywhere. Container orchestration (Kubernetes) automatically manages many containers across machines.",
+      vi: "Phần này gồm ba nền tảng. Serverless nghĩa là bạn viết code và cloud chạy nó, lo hạ tầng, auto scaling và sẵn sàng, chỉ tính phí theo mức dùng. Container là một image bất biến đóng gói lớp OS, runtime, code và dependency để app chạy y hệt mọi nơi. Điều phối container (Kubernetes) tự động quản lý nhiều container trên nhiều máy.",
+    },
+    why: {
+      en: "Serverless removes the need to manage servers, so small teams ship faster and pay nothing when idle. Containers solve the classic 'works on my machine' problem by bundling everything an app needs, making deployment fast and consistent. Orchestration is needed because running dozens of microservice containers by hand (scaling, healing, load balancing, discovery) is impossible at scale.",
+      vi: "Serverless loại bỏ nhu cầu quản server, nên đội nhỏ ra sản phẩm nhanh hơn và không tốn phí khi nhàn rỗi. Container giải quyết bài toán kinh điển 'chạy trên máy tôi' bằng cách gói mọi thứ app cần, giúp deploy nhanh và đồng nhất. Điều phối là cần thiết vì chạy hàng chục container microservice bằng tay (scaling, tự phục hồi, cân bằng tải, discovery) là bất khả thi ở quy mô lớn.",
+    },
+    when: {
+      en: "Use serverless when traffic is unpredictable or low and you want zero operations; pick level 2 (per invocation, e.g. Lambda) for event-driven work, level 1 (per instance, e.g. App Engine) for longer-running apps. Use containers whenever you need portability across environments. Use orchestration when you run many microservices needing self-healing and scaling. Avoid orchestration for a single simple app — it adds unnecessary complexity.",
+      vi: "Dùng serverless khi lưu lượng khó đoán hoặc thấp và bạn muốn không vận hành; chọn level 2 (theo invocation, vd Lambda) cho việc hướng sự kiện, level 1 (theo instance, vd App Engine) cho app chạy lâu hơn. Dùng container khi cần tính di động giữa các môi trường. Dùng điều phối khi chạy nhiều microservice cần tự phục hồi và scaling. Tránh điều phối cho một app đơn giản — nó thêm phức tạp không cần thiết.",
+    },
+    how: {
+      en: "For serverless, deploy code and let the platform scale it. For containers, follow build then push then run: docker build -t my-app:1.0.0 ., push to a registry like Artifact Registry, then docker run anywhere via a container engine. For orchestration, you declare desired state (e.g. 3 instances of service A) and Kubernetes continuously reconciles, restarting failed containers via health checks and routing traffic by stable Service names.",
+      vi: "Với serverless, deploy code và để nền tảng tự scale. Với container, làm theo build rồi push rồi run: docker build -t my-app:1.0.0 ., push lên registry như Artifact Registry, rồi docker run mọi nơi qua container engine. Với điều phối, bạn khai báo trạng thái mong muốn (vd 3 instance của service A) và Kubernetes liên tục điều hòa, khởi động lại container hỏng qua health check và định tuyến qua tên Service ổn định.",
+    },
+    examples: [
+      { en: "AWS Lambda billing you only per function invocation (zero requests means zero cost) is true level 2 serverless.", vi: "AWS Lambda chỉ tính phí theo mỗi lần gọi hàm (không request là không tốn phí) là serverless level 2 thực thụ." },
+      { en: "App Engine can scale to zero but bills per instance, making it level 1 serverless.", vi: "App Engine có thể scale về 0 nhưng tính phí theo instance, nên là serverless level 1." },
+      { en: "Building a container image on your laptop and running the same image unchanged in production guarantees identical behavior.", vi: "Build container image trên laptop và chạy đúng image đó không đổi ở production đảm bảo hành vi y hệt." },
+      { en: "When a container crashes at 3am, Kubernetes health checks detect it and start a replacement automatically (self-healing).", vi: "Khi một container sập lúc 3 giờ sáng, health check của Kubernetes phát hiện và tự khởi động bản thay thế (tự phục hồi)." },
+      { en: "Microservices find each other by a stable Kubernetes Service name instead of hardcoded IPs, because instance IPs keep changing.", vi: "Các microservice tìm nhau qua tên Kubernetes Service ổn định thay vì IP hardcode, vì IP của instance liên tục thay đổi." },
+    ],
+  },
   objectives: [
     { en: "Define serverless: focus on code, pay per usage, auto scaling + HA managed by the cloud (servers still exist, you just don't manage them).", vi: "Định nghĩa serverless: chỉ lo code, trả theo mức dùng, auto scaling + HA do cloud lo (server vẫn có, bạn chỉ không quản lý)." },
     { en: "Know serverless is NOT just compute — also databases, messaging, API management.", vi: "Biết serverless KHÔNG chỉ là compute — còn có database, messaging, API management." },

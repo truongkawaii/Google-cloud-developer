@@ -45,6 +45,31 @@ Firewall rule là mấy bác bảo vệ ở cổng. Chúng "stateful", nghĩa l�
 
 Để nối các khu phố lại với nhau bạn có nhiều lựa chọn: Shared VPC cho nhiều đội trong cùng công ty dùng chung một khu phố. VPC Peering xây một cây cầu riêng giữa hai khu phố, kể cả khi chúng thuộc các công ty khác nhau. Còn để nối tòa nhà văn phòng cũ (on-premises) với cloud, bạn dùng một đường hầm mã hóa giá rẻ qua internet công cộng (Cloud VPN) hoặc trả tiền cho một sợi cáp riêng chuyên dụng để chạy lưu lượng cực lớn, cực nhanh (Cloud Interconnect).`,
   },
+  deepDive: {
+    what: {
+      en: "A VPC (Virtual Private Cloud) is your own isolated private network inside Google Cloud where your resources live. A surprising key fact: in GCP a VPC is a GLOBAL resource spanning all regions, while subnets are REGIONAL sub-ranges within it. Firewall rules (stateful, with a priority), Shared VPC, VPC Peering, Cloud VPN and Cloud Interconnect are the building blocks for securing and connecting these networks.",
+      vi: "VPC (Virtual Private Cloud) là mạng riêng cô lập của bạn bên trong Google Cloud, nơi tài nguyên của bạn sống. Một điểm bất ngờ quan trọng: trên GCP, VPC là tài nguyên TOÀN CẦU trải mọi region, còn subnet là dải con THEO REGION bên trong nó. Firewall rule (có trạng thái, có priority), Shared VPC, VPC Peering, Cloud VPN và Cloud Interconnect là các khối để bảo mật và kết nối các mạng này.",
+    },
+    why: {
+      en: "A VPC isolates your traffic from everyone else and lets you separate public resources (load balancers) from private ones (databases, VMs). Subnets place resources across regions for high availability, and firewall rules control exactly what can talk to what. Connecting options matter because real systems span multiple projects, organizations, and on-premises data centers.",
+      vi: "Một VPC cô lập lưu lượng của bạn khỏi người khác và cho phép tách tài nguyên public (load balancer) khỏi tài nguyên private (database, VM). Subnet đặt tài nguyên qua nhiều region để tính sẵn sàng cao, và firewall rule kiểm soát chính xác cái gì được nói chuyện với cái gì. Các lựa chọn kết nối quan trọng vì hệ thống thực trải nhiều project, tổ chức, và data center on-premises.",
+    },
+    when: {
+      en: "Use custom-mode VPCs for production (you pick CIDR ranges) and avoid the auto-mode default network. Use Shared VPC to share one network across projects in the SAME organization; use VPC Peering to connect VPCs across projects or even different organizations. For hybrid cloud, pick Cloud VPN when traffic over the internet is fine and cheap; pick Cloud Interconnect when you need a private, high-bandwidth physical link.",
+      vi: "Dùng VPC custom-mode cho production (bạn chọn dải CIDR) và tránh mạng default auto-mode. Dùng Shared VPC để chia sẻ một mạng qua các project trong CÙNG tổ chức; dùng VPC Peering để kết nối VPC qua project hoặc thậm chí khác tổ chức. Với hybrid cloud, chọn Cloud VPN khi lưu lượng qua internet là ổn và rẻ; chọn Cloud Interconnect khi cần kết nối vật lý riêng, băng thông cao.",
+    },
+    how: {
+      en: "Create a custom VPC with gcloud compute networks create my-vpc --subnet-mode=custom, then add subnets per region with chosen CIDR ranges. Remember the implied rule (priority 65535) denies all ingress, so add an allow rule (priority < 65535) for ports like TCP:22. CIDR sizing: /28 = 16 addresses, /32 = one IP, 0.0.0.0/0 = all IPv4. Peer networks with gcloud compute networks peerings create, and choose HA-VPN (99.99%) vs Classic VPN (99.9%) for VPN.",
+      vi: "Tạo VPC custom bằng gcloud compute networks create my-vpc --subnet-mode=custom, rồi thêm subnet theo từng region với dải CIDR tự chọn. Nhớ rằng rule ngầm định (priority 65535) chặn mọi ingress, nên thêm rule allow (priority < 65535) cho cổng như TCP:22. Kích thước CIDR: /28 = 16 địa chỉ, /32 = một IP, 0.0.0.0/0 = toàn bộ IPv4. Peer mạng bằng gcloud compute networks peerings create, và chọn HA-VPN (99.99%) vs Classic VPN (99.9%) cho VPN.",
+    },
+    examples: [
+      { en: "A production VPC is custom-mode with separate subnets for web servers (public) and databases (private).", vi: "Một VPC production ở chế độ custom-mode với subnet riêng cho web server (public) và database (private)." },
+      { en: "External SSH fails until you add an ingress firewall rule allowing TCP:22 with priority below 65535.", vi: "SSH bên ngoài thất bại cho tới khi bạn thêm firewall rule ingress cho phép TCP:22 với priority dưới 65535." },
+      { en: "A company shares one host-project network across many service projects using Shared VPC.", vi: "Một công ty chia sẻ một mạng host-project qua nhiều service project bằng Shared VPC." },
+      { en: "Two VPCs in different organizations talk over internal IPs via VPC Peering with no egress charge.", vi: "Hai VPC ở các tổ chức khác nhau nói chuyện qua IP nội bộ bằng VPC Peering mà không tốn phí egress." },
+      { en: "An on-prem data center connects to the VPC with a 100 Gbps Dedicated Cloud Interconnect for high-bandwidth, private traffic.", vi: "Một data center on-prem kết nối tới VPC bằng Dedicated Cloud Interconnect 100 Gbps cho lưu lượng riêng tư, băng thông cao." },
+    ],
+  },
   objectives: [
     { en: "Explain what a VPC is and that it is GLOBAL while subnets are regional.", vi: "Giải thích VPC là gì và rằng VPC TOÀN CẦU còn subnet theo region." },
     { en: "Use subnets to separate public vs private resources and span regions for HA.", vi: "Dùng subnet để tách tài nguyên public vs private và trải nhiều region để HA." },

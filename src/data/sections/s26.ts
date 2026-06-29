@@ -49,6 +49,31 @@ Tin vui: trong GKE việc theo dõi sức khoẻ này được BẬT tự độn
 
 OpenTelemetry chỉ là một ngôn ngữ chung mà mọi người đồng ý nói, để mọi ứng dụng và mọi công cụ hiểu được nhau.`,
   },
+  deepDive: {
+    what: {
+      en: "Observability is the ability to understand what is happening inside a system from its external signals: LOGS (text events), METRICS (numbers like CPU, latency, errors) and TRACES (a request's path across microservices). In GKE this monitoring is built-in and enabled by default. OpenTelemetry (OTel) is a single CNCF standard with APIs/SDKs to collect all three signals in a vendor- and language-neutral way.",
+      vi: "Observability là khả năng hiểu điều gì đang xảy ra bên trong hệ thống từ các tín hiệu bên ngoài: LOGS (sự kiện dạng chữ), METRICS (con số như CPU, độ trễ, lỗi) và TRACES (đường đi của request qua các microservice). Trong GKE việc theo dõi này tích hợp sẵn và bật mặc định. OpenTelemetry (OTel) là một chuẩn duy nhất của CNCF với API/SDK để thu cả ba tín hiệu, trung lập nhà cung cấp và ngôn ngữ.",
+    },
+    why: {
+      en: "In Kubernetes and microservices a lot can go wrong (service, deployment, replica set, node, control plane) and a single request crosses many services, so guessing the root cause is hopeless. Observability lets you correlate logs, metrics and traces in one place to detect, diagnose and fix problems fast. OpenTelemetry exists because different tools and formats fragment telemetry; one standard removes that lock-in.",
+      vi: "Trong Kubernetes và microservices có rất nhiều thứ có thể hỏng (service, deployment, replica set, node, control plane) và một request đi qua nhiều service, nên đoán nguyên nhân gốc là vô vọng. Observability cho phép tương quan logs, metrics và traces ở một nơi để phát hiện, chẩn đoán và sửa lỗi nhanh. OpenTelemetry ra đời vì công cụ và định dạng khác nhau làm phân mảnh telemetry; một chuẩn duy nhất loại bỏ sự lệ thuộc đó.",
+    },
+    when: {
+      en: "Use built-in Observability for GKE whenever you run workloads on GKE and want visibility without installing agents. Add metric packages (control-plane, kube-state) or Prometheus exporters when you need deeper or third-party metrics. Use OpenTelemetry when you want vendor-neutral instrumentation across many languages. Export to Pub/Sub for real-time reaction and BigQuery for analytics — not the other way around.",
+      vi: "Dùng Observability for GKE tích hợp sẵn bất cứ khi nào bạn chạy workload trên GKE và muốn quan sát mà không cần cài agent. Thêm gói metric (control-plane, kube-state) hoặc Prometheus exporter khi cần metric sâu hơn hoặc của bên thứ ba. Dùng OpenTelemetry khi muốn trang bị trung lập nhà cung cấp trên nhiều ngôn ngữ. Xuất sang Pub/Sub để phản ứng real-time và BigQuery để phân tích — không làm ngược lại.",
+    },
+    how: {
+      en: "GKE clusters have logging & monitoring on by default; just open the pre-configured dashboards in Cloud Monitoring. Each signal routes automatically: metrics→Cloud Monitoring, logs→Cloud Logging, traces→Cloud Trace. To go further, run gcloud container clusters update --monitoring to add metric packages, instrument apps with the OpenTelemetry SDK emitting OTLP, define SLOs and alerting policies, and create a log sink with gcloud logging sinks create to stream to Pub/Sub or BigQuery.",
+      vi: "Cluster GKE bật sẵn logging & monitoring; chỉ cần mở dashboard dựng sẵn trong Cloud Monitoring. Mỗi tín hiệu tự định tuyến: metrics→Cloud Monitoring, logs→Cloud Logging, traces→Cloud Trace. Để nâng cao, chạy gcloud container clusters update --monitoring để thêm gói metric, trang bị app bằng OpenTelemetry SDK phát OTLP, định nghĩa SLO và alerting policy, và tạo log sink bằng gcloud logging sinks create để stream sang Pub/Sub hoặc BigQuery.",
+    },
+    examples: [
+      { en: "An app is suddenly slow; you open the GKE dashboard and correlate a CPU spike (metric) with error logs (log) to find the failing pod.", vi: "Một app đột nhiên chậm; bạn mở dashboard GKE và tương quan CPU tăng vọt (metric) với log lỗi (log) để tìm pod bị lỗi." },
+      { en: "A trace shows a request spent 2 seconds in the payment service, pinpointing the bottleneck across microservices.", vi: "Một trace cho thấy request mất 2 giây ở service thanh toán, định vị nút thắt giữa các microservice." },
+      { en: "You enable a Prometheus exporter so Redis metrics flow into Managed Service for Prometheus with no custom code.", vi: "Bạn bật một Prometheus exporter để metric Redis đổ vào Managed Service for Prometheus mà không cần code tuỳ chỉnh." },
+      { en: "A log sink streams k8s_container logs to Pub/Sub, triggering an automated function the moment a fatal error appears.", vi: "Một log sink stream log k8s_container sang Pub/Sub, kích hoạt một function tự động ngay khi xuất hiện lỗi nghiêm trọng." },
+      { en: "You create an SLO in Cloud Monitoring targeting 99.9% availability, built on GKE metrics already collected.", vi: "Bạn tạo một SLO trong Cloud Monitoring nhắm 99.9% khả dụng, dựa trên metric GKE đã thu sẵn." },
+    ],
+  },
   objectives: [
     { en: "Define observability and its three signals: logs, metrics, traces.", vi: "Định nghĩa observability và ba tín hiệu: logs, metrics, traces." },
     { en: "Explain why observability is critical in Kubernetes/microservices (many failure points, cross-service requests).", vi: "Giải thích vì sao observability quan trọng trong Kubernetes/microservices (nhiều điểm lỗi, request xuyên service)." },

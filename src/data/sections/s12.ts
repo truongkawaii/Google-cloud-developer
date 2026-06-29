@@ -51,6 +51,31 @@ Rồi có những món dễ dùng, cloud làm phần việc vặt giúp bạn. A
 
 Mẹo khi thi: khớp từ khóa với món đồ. "Tạo VM" là Compute Engine; "chạy một container dễ dàng" là Cloud Run; "chạy code khi có sự kiện" là Cloud Run functions; "quản nhiều container" là GKE.`,
   },
+  deepDive: {
+    what: {
+      en: "This is a map of Google Cloud's managed compute options. Compute Engine is IaaS: you create virtual machines and manage the OS yourself. Everything else is PaaS: App Engine (give code, it runs), Cloud Run (run a single container with no cluster), Cloud Run functions (event-driven serverless code) and GKE (managed Kubernetes for orchestrating many containers).",
+      vi: "Đây là bản đồ các lựa chọn compute có quản lý của Google Cloud. Compute Engine là IaaS: bạn tạo máy ảo và tự quản OS. Mọi thứ còn lại là PaaS: App Engine (đưa code, nó chạy), Cloud Run (chạy một container không cần cluster), Cloud Run functions (code serverless hướng sự kiện) và GKE (Kubernetes có quản lý để điều phối nhiều container).",
+    },
+    why: {
+      en: "GCP offers several compute services because no single tool fits every workload. A legacy app needing OS control needs a VM; a simple web app wants a serverless platform; a fleet of microservices needs orchestration. Knowing each service's strengths lets you pick the simplest option that meets the need, minimizing operational cost and complexity.",
+      vi: "GCP có nhiều dịch vụ compute vì không một công cụ nào hợp mọi workload. App legacy cần kiểm soát OS thì cần VM; web app đơn giản thì muốn nền tảng serverless; một đội microservices thì cần điều phối. Hiểu thế mạnh từng dịch vụ giúp bạn chọn lựa chọn đơn giản nhất đáp ứng nhu cầu, tối thiểu chi phí và độ phức tạp vận hành.",
+    },
+    when: {
+      en: "Use Compute Engine when you need full VM/OS control. Use App Engine or Cloud Run to run apps without managing servers — prefer Cloud Run for new containerized apps. Use Cloud Run functions for short event-driven tasks (e.g. react to an upload). Use GKE only when you genuinely need Kubernetes orchestration. Avoid GKE for a single container — Cloud Run is simpler and cheaper to operate.",
+      vi: "Dùng Compute Engine khi cần kiểm soát VM/OS đầy đủ. Dùng App Engine hoặc Cloud Run để chạy app mà không quản server — ưu tiên Cloud Run cho app container mới. Dùng Cloud Run functions cho tác vụ ngắn hướng sự kiện (vd phản ứng khi upload). Dùng GKE chỉ khi thực sự cần điều phối Kubernetes. Tránh GKE cho một container đơn lẻ — Cloud Run đơn giản và rẻ vận hành hơn.",
+    },
+    how: {
+      en: "Match the scenario keyword to a service. Create a VM with gcloud compute instances create; deploy a container with gcloud run deploy; deploy an event function with gcloud functions deploy and a trigger; create a cluster with gcloud container clusters create-auto. For load across VMs use Cloud Load Balancing, and for a group of identical VMs use Managed Instance Groups.",
+      vi: "Khớp từ khóa tình huống với dịch vụ. Tạo VM bằng gcloud compute instances create; deploy container bằng gcloud run deploy; deploy hàm sự kiện bằng gcloud functions deploy kèm trigger; tạo cluster bằng gcloud container clusters create-auto. Để chia tải giữa các VM dùng Cloud Load Balancing, và cho nhóm VM giống hệt nhau dùng Managed Instance Groups.",
+    },
+    examples: [
+      { en: "Need to create virtual machines? Compute Engine (IaaS).", vi: "Cần tạo máy ảo? Compute Engine (IaaS)." },
+      { en: "Easiest way to run a single container with no cluster? Cloud Run.", vi: "Cách dễ nhất chạy một container không cần cluster? Cloud Run." },
+      { en: "Run code whenever an object is uploaded to storage? Cloud Run functions.", vi: "Chạy code mỗi khi một object được upload lên storage? Cloud Run functions." },
+      { en: "Orchestrate many microservice containers on Kubernetes? GKE.", vi: "Điều phối nhiều container microservice trên Kubernetes? GKE." },
+      { en: "Distribute incoming requests across several VMs? Cloud Load Balancing.", vi: "Phân phối request đến giữa nhiều VM? Cloud Load Balancing." },
+    ],
+  },
   objectives: [
     { en: "List GCP's main managed compute services and classify each as IaaS or PaaS.", vi: "Liệt kê các dịch vụ compute có quản lý chính của GCP và phân loại IaaS hay PaaS." },
     { en: "Know Compute Engine = VMs (IaaS) and Managed Instance Groups = groups of similar VMs.", vi: "Biết Compute Engine = VM (IaaS) và Managed Instance Groups = nhóm VM tương tự." },

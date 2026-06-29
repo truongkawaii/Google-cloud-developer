@@ -48,6 +48,31 @@ High Availability giống như có một căn hộ y hệt ngay bên cạnh (m�
 
 Read replica là bản photocopy hồ sơ của bạn để khách đọc từ đó, khỏi chen vào bàn làm việc thật của bạn — nó giúp gánh việc đọc, chứ không giúp luôn online.`,
   },
+  deepDive: {
+    what: {
+      en: "Cloud SQL is a fully managed relational database service that runs MySQL, PostgreSQL, or SQL Server for you. You just configure your needs and Google handles availability, standby, backups, patching, and archives. Crucially it is a REGIONAL service (never global), with up to 99.95% availability, up to 416 GB RAM and 30 TB of data, on SSD or HDD storage. It is the default choice for simple, regional relational workloads.",
+      vi: "Cloud SQL là dịch vụ cơ sở dữ liệu quan hệ được quản lý hoàn toàn, chạy MySQL, PostgreSQL, hoặc SQL Server giúp bạn. Bạn chỉ cấu hình nhu cầu, Google lo availability, standby, backup, vá lỗi, và lưu trữ. Quan trọng là nó THEO REGION (không bao giờ toàn cầu), availability tới 99.95%, RAM tới 416 GB và dữ liệu tới 30 TB, lưu trên SSD hoặc HDD. Đây là lựa chọn mặc định cho workload quan hệ theo region đơn giản.",
+    },
+    why: {
+      en: "Running your own database server means handling backups, failover, patching, and scaling yourself — error-prone and time-consuming. Cloud SQL removes that maintenance burden while keeping standard MySQL/PostgreSQL/SQL Server compatibility, so lift-and-shift migrations are easy. High Availability protects you from a single zone failure, and read replicas let you offload heavy reporting reads without slowing your primary.",
+      vi: "Tự chạy database server nghĩa là tự lo backup, failover, vá lỗi, và mở rộng — dễ sai và tốn thời gian. Cloud SQL bỏ gánh nặng bảo trì đó mà vẫn giữ tương thích MySQL/PostgreSQL/SQL Server chuẩn, nên di chuyển lift-and-shift dễ dàng. High Availability bảo vệ bạn khỏi lỗi một zone, và read replica giúp gánh tải đọc báo cáo nặng mà không làm chậm primary.",
+    },
+    when: {
+      en: "Use Cloud SQL for simple regional relational use cases, lift-and-shift migrations, and reducing maintenance, at thousands of tx/sec and up to ~30 TB. Switch to the much pricier Cloud Spanner ONLY when you need hundreds of TB, infinite scaling, a global multi-region database, or 99.999% availability. Remember there is no multi-region Cloud SQL, the HA standby is not a read replica, and read replicas add scalability — not availability.",
+      vi: "Dùng Cloud SQL cho use case quan hệ theo region đơn giản, di chuyển lift-and-shift, và giảm bảo trì, ở mức nghìn tx/giây và tới ~30 TB. Chỉ chuyển sang Cloud Spanner (đắt hơn nhiều) khi cần hàng trăm TB, mở rộng vô hạn, database toàn cầu đa region, hoặc availability 99.999%. Nhớ rằng không có Cloud SQL đa region, standby HA không phải read replica, và read replica tăng khả năng mở rộng — không tăng availability.",
+    },
+    how: {
+      en: "Create an instance with gcloud sql instances create, then create databases and users inside it. Enable High Availability by patching the instance to --availability-type=REGIONAL with binary logging and automated backups, which keeps a synchronous standby in a second zone with automatic failover. Add read replicas with --master-instance-name to offload reads. Backups are on-demand or scheduled (incremental); point-in-time recovery needs binary logging; delete protection is on by default so disable it before deleting.",
+      vi: "Tạo instance bằng gcloud sql instances create, rồi tạo database và user bên trong. Bật High Availability bằng cách patch instance sang --availability-type=REGIONAL với binary logging và automated backups, để giữ một standby đồng bộ ở zone thứ hai với tự động failover. Thêm read replica bằng --master-instance-name để gánh tải đọc. Backup theo yêu cầu hoặc theo lịch (incremental); point-in-time recovery cần binary logging; delete protection bật mặc định nên tắt nó trước khi xoá.",
+    },
+    examples: [
+      { en: "Migrate a local MySQL/PostgreSQL/SQL Server DB to the cloud in one region with minimal maintenance: Cloud SQL.", vi: "Di chuyển DB MySQL/PostgreSQL/SQL Server local lên cloud trong một region với bảo trì tối thiểu: Cloud SQL." },
+      { en: "Hundreds of terabytes of relational data or infinite scaling: Cloud Spanner, not Cloud SQL.", vi: "Hàng trăm terabyte dữ liệu quan hệ hoặc mở rộng vô hạn: Cloud Spanner, không phải Cloud SQL." },
+      { en: "A single zone failure must not take the database down within the region: enable High Availability (regional standby + automatic failover).", vi: "Lỗi một zone không được làm sập database trong region: bật High Availability (standby theo region + tự động failover)." },
+      { en: "Reporting queries are slowing the primary: create a read replica and point reports at it (you cannot connect to the HA standby).", vi: "Truy vấn báo cáo làm chậm primary: tạo read replica và trỏ báo cáo vào đó (không kết nối được standby HA)." },
+      { en: "After a failover, the primary zone recovers: the DB does NOT auto-revert; you stay on the standby.", vi: "Sau failover, primary zone hồi phục: DB KHÔNG tự quay lại; vẫn ở standby." },
+    ],
+  },
   objectives: [
     { en: "Describe Cloud SQL: fully managed relational DB for MySQL / PostgreSQL / SQL Server.", vi: "Mô tả Cloud SQL: DB quan hệ được quản lý cho MySQL / PostgreSQL / SQL Server." },
     { en: "Remember its limits: REGIONAL only, up to 99.95% availability, 416 GB RAM, 30 TB data.", vi: "Nhớ giới hạn: chỉ THEO REGION, availability tới 99.95%, 416 GB RAM, 30 TB dữ liệu." },

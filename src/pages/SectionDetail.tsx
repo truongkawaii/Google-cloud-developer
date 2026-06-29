@@ -138,6 +138,41 @@ export default function SectionDetail() {
             </section>
           )}
 
+          {section.deepDive && (
+            <Block title={lang === "vi" ? "What · Why · When · How" : "What · Why · When · How"} icon="🔎">
+              <div className="grid gap-3 sm:grid-cols-2">
+                {[
+                  { k: "what", q: lang === "vi" ? "What — Nó là cái gì?" : "What — what is it?", c: "border-blue-200 bg-blue-50 text-blue-900" },
+                  { k: "why", q: lang === "vi" ? "Why — Tại sao cần dùng?" : "Why — why use it?", c: "border-emerald-200 bg-emerald-50 text-emerald-900" },
+                  { k: "when", q: lang === "vi" ? "When — Khi nào dùng?" : "When — when to use?", c: "border-amber-200 bg-amber-50 text-amber-900" },
+                  { k: "how", q: lang === "vi" ? "How — Dùng thế nào?" : "How — how to use?", c: "border-orange-200 bg-orange-50 text-orange-900" },
+                ].map((it) => (
+                  <div key={it.k} className={`rounded-lg border p-3 ${it.c}`}>
+                    <p className="mb-1 text-sm font-bold">{it.q}</p>
+                    <p className="whitespace-pre-line text-sm leading-relaxed text-slate-700">
+                      {t(section.deepDive![it.k as "what" | "why" | "when" | "how"])}
+                    </p>
+                  </div>
+                ))}
+              </div>
+              {section.deepDive.examples.length > 0 && (
+                <div className="mt-3 rounded-lg border border-slate-100 bg-slate-50/60 p-3">
+                  <p className="mb-2 text-sm font-bold text-slate-800">
+                    {lang === "vi" ? "💡 Ví dụ trường hợp cụ thể" : "💡 Concrete examples"}
+                  </p>
+                  <ul className="space-y-1.5">
+                    {section.deepDive.examples.map((ex, i) => (
+                      <li key={i} className="flex gap-2 text-sm text-slate-700">
+                        <span className="text-brand-blue">▸</span>
+                        <span>{t(ex)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </Block>
+          )}
+
           <Block title={ui("objectives")} icon="✅">
             <ul className="space-y-2">
               {section.objectives.map((o, i) => (

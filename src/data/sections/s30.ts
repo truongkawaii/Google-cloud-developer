@@ -42,6 +42,31 @@ You can set an automatic robot rule (lifecycle) that says "after 30 days move th
 Điểm hay là chọn giá kệ rẻ hay đắt tuỳ theo bạn ghé thường xuyên cỡ nào. Kệ ngay cửa (Standard) cho thùng bạn lấy mỗi ngày. Kệ phía trong (Nearline) cho thùng khoảng 1 lần/tháng và rẻ hơn. Sâu hơn (Coldline) cho thùng 1 lần/quý, còn tầng hầm sâu nhất (Archive) rẻ nhất cho thùng gần như không bao giờ mở. Mọi kệ đều giữ thùng an toàn như nhau — chỉ khác tiền thuê và thời gian gửi tối thiểu.
 Bạn có thể đặt một robot tự động (lifecycle) bảo "sau 30 ngày chuyển thùng này xuống hầm rẻ, sau 4 năm thì vứt đi." Versioning giống như giữ các bản photo cũ để cứu lại thùng lỡ xoá nhầm. Signed URL là một tấm vé giấy cho người lạ lấy đúng một thùng trong mười phút mà không cần thẻ thành viên nhà kho.`,
   },
+  deepDive: {
+    what: {
+      en: "Cloud Storage is Google Cloud's serverless object storage: you keep files as objects (a key plus its value plus metadata) inside containers called buckets. There are no servers to manage and capacity is practically infinite — unlimited objects, up to 5 TB per object. Each object is treated as a whole unit (no partial edits), and you pick a storage class (Standard, Nearline, Coldline, Archive) based on how often you access the data. All classes share the same 11-nines durability and low latency.",
+      vi: "Cloud Storage la object storage serverless cua Google Cloud: ban giu file duoi dang object (mot key cong voi value va metadata) trong cac container goi la bucket. Khong co server phai quan ly va dung luong gan nhu vo han — so object khong gioi han, toi da 5 TB moi object. Moi object duoc coi la mot don vi nguyen khoi (khong sua mot phan), va ban chon storage class (Standard, Nearline, Coldline, Archive) theo tan suat truy cap. Moi class deu co cung do ben 11 so 9 va do tre thap.",
+    },
+    why: {
+      en: "Storing files on your own servers means managing disks, backups, scaling and durability yourself. Cloud Storage removes all of that: it autoscales, replicates for durability, and lets you cut costs by matching the storage class to the access pattern. Lifecycle rules then move or delete data automatically, versioning protects against accidental deletion, and signed URLs let outsiders fetch a file without a Google account — so you get cheap, safe, flexible storage with minimal operations.",
+      vi: "Luu file tren server cua minh nghia la tu lo dia, backup, scaling va do ben. Cloud Storage bo het: no tu mo rong, nhan ban de dam bao do ben, va giup giam chi phi bang cach khop storage class voi mau truy cap. Lifecycle rule sau do tu chuyen hoac xoa du lieu, versioning chong xoa nham, va signed URL cho nguoi ngoai tai file ma khong can tai khoan Google — nen ban co luu tru re, an toan, linh hoat ma it van hanh.",
+    },
+    when: {
+      en: "Use Cloud Storage for unstructured files: images, videos, backups, logs, static website assets, data-lake files. Pick Standard for frequently or briefly accessed data, Nearline for about monthly, Coldline for about quarterly, Archive for less than yearly. Do not use it for data you need to query or update in place — that belongs in a database (SQL, Firestore, Bigtable); objects are read/replaced whole, not edited field by field.",
+      vi: "Dung Cloud Storage cho file phi cau truc: anh, video, backup, log, asset website tinh, file data-lake. Chon Standard cho du lieu truy cap thuong xuyen hoac ngan han, Nearline cho ~hang thang, Coldline cho ~hang quy, Archive cho <hang nam. Dung dung no cho du lieu can query hay cap nhat tai cho — viec do thuoc ve database (SQL, Firestore, Bigtable); object duoc doc/thay ca cuc, khong sua tung truong.",
+    },
+    how: {
+      en: "The CLI is gsutil (not gcloud), using the gs:// prefix: gsutil mb gs://my-bucket to make a bucket, gsutil cp to upload, gsutil ls to list. Set a lifecycle rule with gsutil lifecycle set lifecycle.json to auto-transition or delete by age. Create time-limited access with gsutil signurl -d 10m key.json gs://bucket/object. Bucket names are globally unique, and server-side encryption is always on (Google-managed by default, or CMEK / customer-supplied).",
+      vi: "CLI la gsutil (khong phai gcloud), dung tien to gs://: gsutil mb gs://my-bucket de tao bucket, gsutil cp de upload, gsutil ls de liet ke. Dat lifecycle rule bang gsutil lifecycle set lifecycle.json de tu chuyen hoac xoa theo tuoi. Tao truy cap co han bang gsutil signurl -d 10m key.json gs://bucket/object. Ten bucket duy nhat toan cau, va ma hoa phia server luon bat (mac dinh Google-managed, hoac CMEK / customer-supplied).",
+    },
+    examples: [
+      { en: "Data read about once a month, cheaper than Standard — use Nearline (30-day minimum storage duration).", vi: "Du lieu doc khoang 1 lan/thang, re hon Standard — dung Nearline (luu toi thieu 30 ngay)." },
+      { en: "Frequent for 30 days then keep cheaply for 4 years — start Standard, then a lifecycle rule SetStorageClass=Archive at 30 days and Delete at 4 years.", vi: "Thuong xuyen 30 ngay roi giu re trong 4 nam — bat dau Standard, roi lifecycle SetStorageClass=Archive o 30 ngay va Delete o 4 nam." },
+      { en: "Long-term archive accessed less than once a year — use Archive (365-day minimum, cheapest, no committed SLA).", vi: "Luu tru dai han truy cap it hon 1 lan/nam — dung Archive (toi thieu 365 ngay, re nhat, khong co SLA cam ket)." },
+      { en: "Give an external user 10-minute download access with no Google account — generate a signed URL.", vi: "Cho nguoi dung ngoai tai trong 10 phut ma khong co tai khoan Google — tao mot signed URL." },
+      { en: "Records that must not be modified or deleted for N years for compliance — set and lock a retention policy on the bucket.", vi: "Ho so khong duoc sua hay xoa trong N nam de compliance — dat va lock mot retention policy tren bucket." },
+    ],
+  },
   objectives: [
     { en: "Describe Cloud Storage as serverless object storage: buckets, objects (key/value), whole-object unit, 5 TB max.", vi: "Mô tả Cloud Storage là object storage serverless: bucket, object (key/value), đơn vị cả object, tối đa 5 TB." },
     { en: "Choose the right storage class (Standard/Nearline/Coldline/Archive) for a given access pattern.", vi: "Chọn đúng storage class (Standard/Nearline/Coldline/Archive) theo mẫu truy cập." },

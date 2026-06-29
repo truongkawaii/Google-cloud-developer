@@ -51,6 +51,31 @@ Nếu máy không khởi động được, bạn kiểm tra vài thứ trước:
 Ý quan trọng nhất là cách mọi người đăng nhập vào máy Linux. Đội nhỏ thì mỗi người tự dán chìa khoá của mình. Nhưng công ty lớn thì OS Login là tốt nhất: nó gắn việc đăng nhập với tài khoản công ty, nên ngay khi ai đó nghỉ việc và tài khoản bị khoá, họ mất quyền vào máy ngay lập tức, không còn chìa khoá thừa nào phải đi dọn.
 Máy Windows thì khác, chỉ cần tên đăng nhập và mật khẩu.`,
   },
+  deepDive: {
+    what: {
+      en: "This lesson covers advanced Compute Engine operations: VM metadata (key-value pairs on the metadata server holding startup/shutdown scripts and SSH keys), shutdown scripts, how to troubleshoot a VM that will not boot, and the four ways to give SSH access to Linux VMs (console SSH, gcloud SSH, metadata-managed keys, OS Login). It also touches VM Manager, Instance Insights, Delete Protection and Confidential VM.",
+      vi: "Bài này nói về vận hành Compute Engine nâng cao: metadata VM (cặp key-value trên metadata server chứa startup/shutdown script và SSH key), shutdown script, cách khắc phục VM không khởi động được, và bốn cách cấp quyền SSH cho VM Linux (console SSH, gcloud SSH, metadata-managed keys, OS Login). Cũng đề cập VM Manager, Instance Insights, Delete Protection và Confidential VM.",
+    },
+    why: {
+      en: "Running VMs at scale needs more than just creating them: you must configure them on boot, clean up before shutdown, diagnose failures, and control who can log in securely. Metadata gives a uniform place for scripts and config; OS Login solves the painful problem of managing SSH keys for many people; serial port output is often the only way to see why a VM never finished booting.",
+      vi: "Chạy VM ở quy mô lớn cần hơn là chỉ tạo chúng: bạn phải cấu hình lúc boot, dọn dẹp trước khi tắt, chẩn đoán lỗi, và kiểm soát ai được đăng nhập một cách an toàn. Metadata cho một nơi thống nhất để chứa script và cấu hình; OS Login giải quyết bài toán khó là quản lý SSH key cho nhiều người; serial port output thường là cách duy nhất để thấy vì sao VM không boot xong.",
+    },
+    when: {
+      en: "Use a startup script for per-boot setup and a shutdown script (best-effort, runs as root) for cleanup before stop. When a VM fails to start, check quota, a full boot disk, serial port output, and whether the disk has a valid file system. For SSH: console SSH for quick browser fixes, gcloud SSH for frequent CLI use, metadata keys only for tiny teams, and OS Login for large organizations. Windows VMs do not use SSH keys at all — they use username/password.",
+      vi: "Dùng startup script cho cấu hình mỗi lần boot và shutdown script (best-effort, chạy bằng root) để dọn dẹp trước khi stop. Khi VM không khởi động, kiểm tra quota, boot disk đầy, serial port output, và xem disk có file system hợp lệ không. Với SSH: console SSH để sửa nhanh qua trình duyệt, gcloud SSH cho dùng CLI thường xuyên, metadata key chỉ cho đội rất nhỏ, và OS Login cho tổ chức lớn. VM Windows không dùng SSH key — chúng dùng username/password.",
+    },
+    how: {
+      en: "Set metadata at project or instance level (gcloud compute project-info add-metadata / instances add-metadata). Enable OS Login with enable-oslogin=true and grant roles/compute.osLogin (or osAdminLogin); revoking the IAM role immediately revokes SSH. Turn on serial port logging with serial-port-logging-enable=true and read it with gcloud compute instances get-serial-port-output. For Windows use gcloud compute reset-windows-password.",
+      vi: "Đặt metadata ở cấp project hoặc instance (gcloud compute project-info add-metadata / instances add-metadata). Bật OS Login với enable-oslogin=true và cấp roles/compute.osLogin (hoặc osAdminLogin); thu hồi role IAM là thu hồi SSH ngay. Bật ghi serial port với serial-port-logging-enable=true và đọc bằng gcloud compute instances get-serial-port-output. Với Windows dùng gcloud compute reset-windows-password.",
+    },
+    examples: [
+      { en: "A startup script installs nginx on every boot, while a shutdown script flushes the app's logs to Cloud Storage before the VM stops.", vi: "Một startup script cài nginx mỗi lần boot, còn một shutdown script đẩy log của app lên Cloud Storage trước khi VM stop." },
+      { en: "A VM hangs at boot; the team reads its serial port output and finds the boot disk is 100% full.", vi: "Một VM treo lúc boot; đội đọc serial port output và phát hiện boot disk đầy 100%." },
+      { en: "A 500-person company enables OS Login and grants SSH via an IAM group, so a departing employee loses access the moment their account is disabled.", vi: "Một công ty 500 người bật OS Login và cấp SSH qua một nhóm IAM, nên nhân viên nghỉ mất quyền ngay khi tài khoản bị khoá." },
+      { en: "A two-person side project uses metadata-managed keys because each person can just paste their own public key.", vi: "Một dự án phụ hai người dùng metadata-managed keys vì mỗi người chỉ cần dán public key của mình." },
+      { en: "An admin uses gcloud compute reset-windows-password to get the login for a Windows VM, which does not accept SSH keys.", vi: "Một admin dùng gcloud compute reset-windows-password để lấy thông tin đăng nhập cho một VM Windows, vốn không nhận SSH key." },
+    ],
+  },
   objectives: [
     { en: "Explain VM metadata, project vs instance level, and the metadata server.", vi: "Giải thích metadata VM, cấp project vs instance, và metadata server." },
     { en: "Describe what a shutdown script does and its best-effort, root-run nature.", vi: "Mô tả shutdown script làm gì và tính chất best-effort, chạy bằng root." },

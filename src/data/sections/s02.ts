@@ -52,6 +52,31 @@ Cloud giải quyết bằng cách cho THUÊ máy tính theo giờ thay vì mua �
 
 Google Cloud đặc biệt vì nó chạy trên cùng những cỗ máy và đường cáp riêng nuôi Google Search, Gmail và YouTube, nên nó nhanh, ổn định, và mạnh về dữ liệu và AI.`,
   },
+  deepDive: {
+    what: {
+      en: `Cloud computing means renting IT infrastructure (servers, storage, networking) on demand from a provider instead of buying and running your own data center. A server is just a powerful computer that provides services; real apps need thousands of them. Google Cloud is Google's cloud platform, running on the same infrastructure and private global fiber network that powers Search, Gmail and YouTube, and is a recognized leader in data and AI.`,
+      vi: `Điện toán đám mây nghĩa là thuê hạ tầng CNTT (server, lưu trữ, mạng) theo nhu cầu từ một nhà cung cấp thay vì tự mua và tự vận hành data center. Server chỉ là một máy tính mạnh cung cấp dịch vụ; ứng dụng thật cần hàng nghìn cái. Google Cloud là nền tảng cloud của Google, chạy trên cùng hạ tầng và mạng cáp quang riêng toàn cầu nuôi Search, Gmail và YouTube, và được xem là dẫn đầu về dữ liệu và AI.`,
+    },
+    why: {
+      en: `Owning a data center is painful: huge upfront cost (CAPEX), a dedicated ops team, guessing capacity in advance, and slow geographic expansion. The cloud replaces that with pay-as-you-go (OPEX), elasticity (scale up/down with demand), agility (provision in minutes), economies of scale, and freedom from undifferentiated heavy lifting so you focus on your core business. It also removes the single-point-of-failure risk of running everything yourself.`,
+      vi: `Tự sở hữu data center rất khổ: chi phí trả trước khổng lồ (CAPEX), cần đội vận hành riêng, phải đoán công suất trước, và mở rộng địa lý chậm. Cloud thay thế bằng trả-theo-mức-dùng (OPEX), co giãn (tăng/giảm theo nhu cầu), nhanh nhẹn (cấp phát trong vài phút), lợi thế quy mô, và bỏ được việc nặng không tạo khác biệt để bạn tập trung vào nghiệp vụ cốt lõi. Nó cũng loại bỏ rủi ro điểm lỗi đơn khi tự chạy mọi thứ.`,
+    },
+    when: {
+      en: `Choose the cloud when demand is uneven (sales spikes), when a startup may grow unpredictably, when you need global reach or high availability fast, or when infrastructure management is not your differentiator. Sticking with an own data center can still make sense for very steady, predictable workloads or strict legal constraints that forbid third-party hosting. The key shift to remember: rent instead of buy when usage is variable or uncertain.`,
+      vi: `Chọn cloud khi nhu cầu không đều (đỉnh mùa sale), khi startup có thể tăng trưởng khó đoán, khi cần phủ toàn cầu hoặc sẵn sàng cao nhanh, hoặc khi quản lý hạ tầng không phải thế mạnh tạo khác biệt của bạn. Giữ data center riêng vẫn hợp lý với khối lượng công việc rất ổn định, dễ đoán hoặc ràng buộc pháp lý nghiêm cấm hosting bên thứ ba. Điểm mấu chốt cần nhớ: thuê thay vì mua khi mức dùng biến động hoặc bất định.`,
+    },
+    how: {
+      en: `Sign up for a Google Cloud account (the free trial gives USD $300 credit and needs a card), then explore the service catalog in the Cloud Console (Compute, Storage, Databases, AI). Install and authenticate the gcloud CLI (gcloud init, gcloud auth login) to manage resources from the command line. Set a billing budget and alerts so you never overspend, then provision resources on demand and pay only for what you use.`,
+      vi: `Đăng ký tài khoản Google Cloud (bản dùng thử cho 300 USD tín dụng và cần thẻ), rồi xem danh mục dịch vụ trong Cloud Console (Compute, Storage, Databases, AI). Cài và xác thực gcloud CLI (gcloud init, gcloud auth login) để quản lý tài nguyên từ dòng lệnh. Lập ngân sách và cảnh báo billing để không vượt chi, rồi cấp phát tài nguyên theo nhu cầu và chỉ trả cho phần dùng.`,
+    },
+    examples: [
+      { en: `A product team provisions infrastructure in minutes to ship features faster — this is agility.`, vi: `Một nhóm sản phẩm cấp phát hạ tầng trong vài phút để ra tính năng nhanh hơn — đây là agility (nhanh nhẹn).` },
+      { en: `Netflix adds thousands of servers Friday night and releases them Monday — this is elasticity / pay-as-you-go.`, vi: `Netflix thêm hàng nghìn server tối thứ Sáu rồi trả lại thứ Hai — đây là elasticity / trả theo mức dùng.` },
+      { en: `A startup wants minimal initial cost and to pay more only as users grow — choose OPEX (cloud) over CAPEX (own data center).`, vi: `Một startup muốn chi phí ban đầu tối thiểu, chỉ trả thêm khi người dùng tăng — chọn OPEX (cloud) thay vì CAPEX (data center riêng).` },
+      { en: `An insurance firm offloads infrastructure to the cloud and focuses on fraud detection — avoiding undifferentiated heavy lifting.`, vi: `Một công ty bảo hiểm đẩy hạ tầng lên cloud và tập trung phát hiện gian lận — tránh việc nặng không tạo khác biệt.` },
+      { en: `A media platform serves video from the region nearest each viewer for smooth playback — low latency via geo-distribution.`, vi: `Một nền tảng media phát video từ region gần mỗi người xem nhất để mượt — độ trễ thấp nhờ phân tán địa lý.` },
+    ],
+  },
   objectives: [
     { en: "Explain what a server and a data center are, and the 4 needs of a data center (power, cooling, networking, security).", vi: "Giải thích server và data center là gì, và 4 nhu cầu của data center (điện, làm mát, mạng, bảo mật)." },
     { en: "List the pain points of owning a data center: high upfront cost, dedicated team, guessing capacity, geographic limits.", vi: "Liệt kê khó khăn khi tự sở hữu data center: chi phí trả trước cao, cần đội ngũ riêng, phải đoán công suất, giới hạn địa lý." },

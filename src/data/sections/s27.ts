@@ -50,6 +50,31 @@ Nó hoạt động ra sao? Cạnh mỗi văn phòng bạn đặt một trợ lý
 
 Cloud Service Mesh là bản dựng sẵn của đội này do Google làm, nên bạn không phải tự xây.`,
   },
+  deepDive: {
+    what: {
+      en: "A service mesh is a dedicated infrastructure layer that automatically handles cross-cutting concerns (security, observability, reliability, release management) for microservices. It has a CONTROL PLANE where you configure features and a DATA PLANE of sidecar proxies beside each service that intercept all traffic. Istio is the most popular open-source mesh and uses Envoy as its sidecar; Cloud Service Mesh is Google's fully managed version.",
+      vi: "Service mesh là một lớp hạ tầng riêng tự động xử lý các mối quan tâm chung (bảo mật, observability, độ tin cậy, quản lý phát hành) cho microservices. Nó gồm CONTROL PLANE nơi bạn cấu hình tính năng và DATA PLANE gồm các proxy sidecar đặt cạnh mỗi service, chặn mọi traffic. Istio là mesh mã nguồn mở phổ biến nhất và dùng Envoy làm sidecar; Cloud Service Mesh là bản có quản lý hoàn toàn của Google.",
+    },
+    why: {
+      en: "Every microservice needs the same plumbing: authentication, encryption, logging, retries, traffic routing. Implementing this in each service causes duplication, inconsistency and complexity. A mesh moves it to the sidecar layer so app code focuses purely on business logic, and security/observability stay consistent across ALL services with no per-team reinvention.",
+      vi: "Mỗi microservice đều cần cùng phần hạ tầng: xác thực, mã hoá, ghi log, retry, định tuyến traffic. Cài trong từng service gây trùng lặp, thiếu nhất quán và phức tạp. Mesh chuyển nó xuống lớp sidecar để code ứng dụng chỉ lo nghiệp vụ, còn bảo mật/observability nhất quán trên MỌI service mà không đội nào phải làm lại.",
+    },
+    when: {
+      en: "Use a service mesh when you have many microservices needing consistent mTLS, telemetry, traffic splitting (canary, A/B), or fault injection without changing app code. On GKE the RECOMMENDED option is Managed Cloud Service Mesh; an in-cluster control plane with Istio APIs is recommended only for clusters OFF Google Cloud. A mesh is overkill for a single monolith or just a couple of services.",
+      vi: "Dùng service mesh khi bạn có nhiều microservice cần mTLS nhất quán, telemetry, chia traffic (canary, A/B), hoặc fault injection mà không đổi code. Trên GKE lựa chọn KHUYẾN NGHỊ là Managed Cloud Service Mesh; in-cluster control plane với Istio API chỉ khuyến nghị cho cluster NGOÀI Google Cloud. Mesh là thừa thãi cho một monolith đơn lẻ hay chỉ vài service.",
+    },
+    how: {
+      en: "On GKE you enable the managed mesh with gcloud container fleet mesh enable and set --management=automatic so control + data plane are managed. Enabling injects an Envoy sidecar beside each pod. Turn on mTLS with a PeerAuthentication resource (mode STRICT) for transparent mutual auth + encryption. Split traffic between versions with a VirtualService routing rule (e.g. 90% v1, 10% v2 for canary). The mesh auto-collects telemetry into Cloud Observability.",
+      vi: "Trên GKE bạn bật managed mesh bằng gcloud container fleet mesh enable và đặt --management=automatic để control + data plane được quản lý. Việc bật sẽ tiêm một Envoy sidecar cạnh mỗi pod. Bật mTLS bằng resource PeerAuthentication (mode STRICT) để xác thực hai chiều + mã hoá trong suốt. Chia traffic giữa các phiên bản bằng routing rule VirtualService (vd 90% v1, 10% v2 cho canary). Mesh tự thu telemetry vào Cloud Observability.",
+    },
+    examples: [
+      { en: "You set PeerAuthentication to STRICT and every pod-to-pod call is mutually authenticated and encrypted with zero code changes (mTLS).", vi: "Bạn đặt PeerAuthentication thành STRICT và mọi cuộc gọi pod-tới-pod được xác thực hai chiều và mã hoá mà không đổi dòng code nào (mTLS)." },
+      { en: "A VirtualService routes 10% of traffic to v2 of a service for a canary release, then ramps up if metrics look healthy.", vi: "Một VirtualService định tuyến 10% traffic sang v2 của service cho bản canary, rồi tăng dần nếu metric ổn." },
+      { en: "Fault injection adds a 5-second delay to the cart service to test how the checkout flow handles slowness.", vi: "Fault injection thêm độ trễ 5 giây vào service giỏ hàng để kiểm tra luồng thanh toán xử lý chậm thế nào." },
+      { en: "The mesh's auto-collected telemetry surfaces request rate, error rate and latency per service with no instrumentation code.", vi: "Telemetry tự thu của mesh hiển thị tỷ lệ request, tỷ lệ lỗi và độ trễ cho từng service mà không cần code trang bị." },
+      { en: "A team off Google Cloud (on AWS) runs an in-cluster Istio control plane using the Istio APIs to get the same mesh model.", vi: "Một đội ngoài Google Cloud (trên AWS) chạy in-cluster Istio control plane dùng Istio API để có cùng mô hình mesh." },
+    ],
+  },
   objectives: [
     { en: "Explain the cross-cutting concerns microservices share (security, observability, reliability, release mgmt).", vi: "Giải thích các mối quan tâm chung của microservices (bảo mật, observability, độ tin cậy, quản lý phát hành)." },
     { en: "Define a service mesh and its goal of offloading cross-cutting concerns.", vi: "Định nghĩa service mesh và mục tiêu chuyển các mối quan tâm chung ra một lớp riêng." },

@@ -43,6 +43,15 @@ export interface ComparisonTable {
   rows: { cells: Bilingual[] }[];
 }
 
+/** Trả lời chi tiết 4 câu hỏi What/Why/When/How + ví dụ cụ thể, song ngữ. */
+export interface DeepDive {
+  what: Bilingual; // nó là cái gì
+  why: Bilingual; // tại sao cần dùng
+  when: Bilingual; // khi nào nên dùng
+  how: Bilingual; // dùng như thế nào
+  examples: Bilingual[]; // ví dụ trường hợp cụ thể
+}
+
 /** Ghi chú bổ sung lấy từ slide bài giảng: 1 điểm chính + giải thích, song ngữ. */
 export interface SlideNote {
   topic: Bilingual; // tiêu đề điểm kiến thức (ngắn)
@@ -83,6 +92,7 @@ export interface Section {
   title: Bilingual;
   summary: Bilingual;
   simpleExplain?: Bilingual; // giải thích siêu dễ hiểu (kiểu giảng cho học sinh lớp 10, có ví dụ đời thường)
+  deepDive?: DeepDive; // What/Why/When/How + ví dụ cụ thể
   objectives: Bilingual[]; // yêu cầu cần nắm (exam objectives)
   keyConcepts: KeyConcept[];
   handsOn: HandsOnStep[];

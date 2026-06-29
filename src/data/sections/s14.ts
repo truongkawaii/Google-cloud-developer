@@ -50,6 +50,31 @@ Mọi quy định của tiệm, như bao nhiêu đầu bếp và dùng dụng c�
 Một toà nhà tiệm thuộc về một project và không bao giờ bê đi nơi khác được, nhưng bên trong bạn có thể chạy nhiều gian bếp khác nhau, mỗi gian lại có vài phiên bản công thức cùng lúc.
 Hay nhất là: bạn có thể lặng lẽ đưa công thức mới vào bếp mà chưa phục vụ ai, nếm thử trước, rồi từ từ chuyển khách sang nó để không ai gặp phải món dở.`,
   },
+  deepDive: {
+    what: {
+      en: "App Engine is a fully-managed Platform-as-a-Service for running web apps and APIs without touching servers. This section goes deeper into how it controls scaling (automatic, basic, manual), configuration (app.yaml), request routing, and zero-downtime releases. One project holds exactly one App Engine app, which can contain many services, each with many versions.",
+      vi: "App Engine la nen tang Platform-as-a-Service duoc quan ly hoan toan de chay web app va API ma khong dung toi server. Phan nay di sau vao cach no kiem soat scaling (automatic, basic, manual), cau hinh (app.yaml), dinh tuyen request, va phat hanh khong downtime. Mot project chi co dung mot App Engine app, app do chua nhieu service, moi service co nhieu version.",
+    },
+    why: {
+      en: "Knowing the scaling types lets you trade off cost against latency: scale to zero saves money but causes cold starts, while resident instances cost more but respond instantly. Routing and traffic splitting let you ship new versions safely with canary or A/B testing instead of a risky all-at-once switch. The constraints (one app per project, region-locked forever) decide your project layout from day one.",
+      vi: "Hieu cac kieu scaling giup ban can bang chi phi va do tre: scale ve 0 tiet kiem tien nhung gay cold start, con resident instance ton hon nhung phan hoi tuc thi. Routing va chia traffic giup ban phat hanh version moi an toan bang canary hoac A/B testing thay vi doi het cung luc day rui ro. Cac rang buoc (mot app moi project, khoa region vinh vien) quyet dinh cach bo tri project ngay tu dau.",
+    },
+    when: {
+      en: "Use automatic scaling for continuous workloads like websites, REST APIs and microservices; basic scaling for ad-hoc or batch jobs that should scale to zero (NOT available in the Flexible environment); manual scaling when you want a fixed instance count. Use --no-promote plus set-traffic when you need to test a new version before sending it real traffic. Do not pick App Engine when you need full control of the OS or custom hardware — Compute Engine fits better there.",
+      vi: "Dung automatic scaling cho workload lien tuc nhu website, REST API va microservice; basic scaling cho job ad-hoc hoac batch can scale ve 0 (KHONG co o moi truong Flexible); manual scaling khi muon so instance co dinh. Dung --no-promote cong set-traffic khi can kiem thu version moi truoc khi gui traffic that. Dung chon App Engine khi can toan quyen voi OS hoac hardware tuy chinh — luc do Compute Engine hop hon.",
+    },
+    how: {
+      en: "Configure everything in app.yaml: runtime, instance_class, service name, env, and a scaling block (automatic_scaling with target_cpu_utilization, min_instances, max_instances). Deploy a version without traffic with gcloud app deploy --no-promote, then shift traffic with gcloud app services set-traffic --splits=v2=0.1 for a canary, or --migrate for a gradual shift. Route requests by URL (version-dot-service-dot-project), a dispatch.yaml file, or Cloud Load Balancing.",
+      vi: "Cau hinh moi thu trong app.yaml: runtime, instance_class, ten service, env, va khoi scaling (automatic_scaling voi target_cpu_utilization, min_instances, max_instances). Deploy version khong traffic bang gcloud app deploy --no-promote, roi chuyen traffic bang gcloud app services set-traffic --splits=v2=0.1 de canary, hoac --migrate de chuyen dan. Dinh tuyen request bang URL (version-dot-service-dot-project), file dispatch.yaml, hoac Cloud Load Balancing.",
+    },
+    examples: [
+      { en: "A continuous e-commerce website uses automatic scaling with min_instances=5 to avoid cold starts during peak shopping hours.", vi: "Mot website thuong mai dien tu lien tuc dung automatic scaling voi min_instances=5 de tranh cold start trong gio cao diem mua sam." },
+      { en: "A nightly report-generation batch job uses basic scaling so instances spin up on request and shut down when idle, costing nothing in between.", vi: "Mot job batch tao bao cao hang dem dung basic scaling de instance bat khi co request va tat khi ranh, khong ton phi o giua." },
+      { en: "Deploying v2 with gcloud app deploy --no-promote, then set-traffic --splits=v1=0.9,v2=0.1 sends only 10% of users to v2 for a canary test.", vi: "Deploy v2 bang gcloud app deploy --no-promote, roi set-traffic --splits=v1=0.9,v2=0.1 chi gui 10% user toi v2 de kiem thu canary." },
+      { en: "A dispatch.yaml routes */checkout/* to billing-service and ends with */* to default, so each URL path hits the right microservice.", vi: "Mot dispatch.yaml dinh tuyen */checkout/* toi billing-service va ket bang */* toi default, nen moi duong dan URL toi dung microservice." },
+      { en: "To move an app from us-central to europe-west, you must create a brand new project and a new app there, because the region is locked forever.", vi: "De chuyen app tu us-central sang europe-west, ban phai tao project moi va app moi o do, vi region bi khoa vinh vien." },
+    ],
+  },
   objectives: [
     { en: "Distinguish the three scaling types: automatic, basic, manual — and when to use each.", vi: "Phân biệt ba kiểu scaling: automatic, basic, manual — và khi nào dùng mỗi loại." },
     { en: "Explain resident vs dynamic instances and how min/max instances control cost and cold starts.", vi: "Giải thích resident vs dynamic instances và cách min/max instances kiểm soát chi phí và cold start." },

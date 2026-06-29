@@ -49,6 +49,31 @@ Nhóm Unmanaged chỉ là gom mấy chiếc xe cũ bạn đã có sẵn lại th
 
 Bạn cũng có thể để cả đội trong một nhà xe (zonal) hoặc chia ra nhiều nhà xe trong thành phố (regional). Chia ra an toàn hơn: nếu một nhà xe cháy, số còn lại vẫn giao hàng. Và khi nâng cấp xe, bạn có thể đổi vài chiếc một (rolling update) hoặc thử mẫu mới trên một chiếc trước rồi mới đổi tất cả (canary).`,
   },
+  deepDive: {
+    what: {
+      en: `An instance group is a collection of VM instances managed as a single entity. There are two kinds. A Managed Instance Group (MIG) holds identical VMs created from one instance template and gives you auto scaling, auto healing, load balancing and release strategies. An Unmanaged Instance Group is just a grouping of pre-existing VMs that can have different configurations, with no auto features. Every group is also either zonal (all VMs in one zone) or regional (VMs spread across zones in one region).`,
+      vi: `Instance group là một tập hợp các VM được quản lý như một thực thể duy nhất. Có hai loại. Managed Instance Group (MIG) chứa các VM giống hệt nhau tạo từ một instance template và cho bạn auto scaling, auto healing, cân bằng tải và các chiến lược phát hành. Unmanaged Instance Group chỉ là gom các VM có sẵn lại (có thể khác cấu hình), không có tính năng tự động. Mỗi group cũng là zonal (mọi VM trong một zone) hoặc regional (VM trải qua nhiều zone trong một region).`,
+    },
+    why: {
+      en: `Managing dozens of VMs one by one is slow and error-prone. A MIG lets the platform do the heavy lifting: it keeps a constant instance count, replaces failed VMs automatically (auto healing via health checks), adds/removes VMs with load (auto scaling), and rolls out new versions with zero downtime. This gives you resilience, elasticity and safe releases without manual operations work.`,
+      vi: `Quản lý hàng chục VM từng cái một thì chậm và dễ sai. MIG để nền tảng làm việc nặng: nó giữ số instance cố định, tự thay VM lỗi (auto healing qua health check), thêm/bớt VM theo tải (auto scaling), và tung phiên bản mới không downtime. Điều này cho bạn khả năng chịu lỗi, co giãn và phát hành an toàn mà không cần thao tác vận hành thủ công.`,
+    },
+    when: {
+      en: `Use a MIG for almost everything — scalable, stateless web/app tiers that need identical VMs, auto scaling and auto healing. Use a regional MIG when the app must survive a whole-zone failure (higher availability than zonal). Use a stateful MIG when VMs hold persistent data/identity like a database. Use an Unmanaged group ONLY for simple grouping of already-existing, mixed-config VMs — do not pick it just because the VMs already exist if you actually need auto features.`,
+      vi: `Dùng MIG cho hầu hết mọi thứ — tầng web/app stateless cần scale, cần VM giống hệt nhau, auto scaling và auto healing. Dùng MIG regional khi app phải sống sót khi mất nguyên một zone (sẵn sàng cao hơn zonal). Dùng MIG stateful khi VM giữ dữ liệu/định danh lâu dài như database. Chỉ dùng Unmanaged group cho việc gom đơn giản các VM đã tồn tại, khác cấu hình — đừng chọn nó chỉ vì VM đã có sẵn nếu bạn thật sự cần tính năng tự động.`,
+    },
+    how: {
+      en: `First create an instance template (the blueprint), then create the MIG from it, choosing regional for higher availability. Enable auto scaling by setting min/max replicas and a target metric like CPU utilization, and enable auto healing by attaching a health check. Release new versions with a rolling update (group by group) or a canary deployment (test on a small group first). Commands: gcloud compute instance-templates create, gcloud compute instance-groups managed create, set-autoscaling, and update --health-check.`,
+      vi: `Trước tiên tạo instance template (bản thiết kế), rồi tạo MIG từ nó, chọn regional để sẵn sàng cao hơn. Bật auto scaling bằng cách đặt min/max replicas và một chỉ số mục tiêu như CPU utilization, và bật auto healing bằng cách gắn một health check. Phát hành phiên bản mới bằng rolling update (từng nhóm) hoặc canary deployment (thử trên nhóm nhỏ trước). Lệnh: gcloud compute instance-templates create, gcloud compute instance-groups managed create, set-autoscaling, và update --health-check.`,
+    },
+    examples: [
+      { en: `You need many identical VMs that auto scale and self-heal — create a MIG from an instance template.`, vi: `Bạn cần nhiều VM giống hệt nhau, tự scale và tự phục hồi — tạo MIG từ một instance template.` },
+      { en: `The app must stay available even if an entire zone goes down — deploy on a regional (multi-zone) MIG.`, vi: `App phải sẵn sàng kể cả khi mất nguyên một zone — triển khai trên MIG regional (nhiều zone).` },
+      { en: `You want failed VMs detected and replaced automatically — attach a health check to the MIG (auto healing).`, vi: `Bạn muốn VM lỗi được tự phát hiện và thay — gắn health check vào MIG (auto healing).` },
+      { en: `You want to test a new version on a small subset before all VMs — use a canary deployment.`, vi: `Bạn muốn thử phiên bản mới trên một nhóm nhỏ trước khi tung cho mọi VM — dùng canary deployment.` },
+      { en: `You just need to group a few pre-existing, differently-configured legacy VMs with no autoscaling — use an unmanaged instance group.`, vi: `Bạn chỉ cần gom vài VM cũ có sẵn, khác cấu hình, không cần autoscaling — dùng unmanaged instance group.` },
+    ],
+  },
   objectives: [
     { en: "Define an instance group and explain why you'd use one (manage many VMs as one).", vi: "Định nghĩa instance group và vì sao dùng (quản lý nhiều VM như một)." },
     { en: "Distinguish Managed (MIG, identical via template) from Unmanaged (existing, mixed config) instance groups.", vi: "Phân biệt Managed (MIG, giống nhau từ template) với Unmanaged (VM có sẵn, cấu hình lẫn lộn)." },

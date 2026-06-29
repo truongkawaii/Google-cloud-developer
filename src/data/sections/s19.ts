@@ -46,6 +46,31 @@ GKE có hai kiểu. Standard giống như thuê nguyên một dãy phòng khách
 Autopilot giống như khách sạn thông minh, chỉ đưa đúng chỗ nằm mà khách của bạn cần và chỉ tính tiền phần thực sự dùng. Google lo phòng ốc; bạn chỉ việc dẫn khách (ứng dụng) tới. Đây là lựa chọn mặc định dễ thở.
 Từ vựng nhanh: Pod là một bản sao đang chạy của ứng dụng (như một vị khách). Deployment là luật nói "luôn giữ 3 bản sao chạy." Service là quầy lễ tân đưa ra một số điện thoại cố định và chuyển người gọi tới bản sao nào đang rảnh.`,
   },
+  deepDive: {
+    what: {
+      en: "GKE (Google Kubernetes Engine) is Google Cloud's fully managed Kubernetes service — Google created Kubernetes from its internal Borg/Omega systems. Google runs the infrastructure and control plane (including upgrades, observability and availability) for you. GKE has two modes: Standard (you choose the number and type of worker nodes) and Autopilot (Google manages all nodes and you pay only for what your pods request).",
+      vi: "GKE (Google Kubernetes Engine) là dịch vụ Kubernetes quản lý hoàn toàn của Google Cloud — Google tạo ra Kubernetes từ hệ thống nội bộ Borg/Omega. Google lo hạ tầng và control plane (gồm nâng cấp, observability và độ sẵn sàng) cho bạn. GKE có hai chế độ: Standard (bạn chọn số lượng và loại worker node) và Autopilot (Google quản mọi node và bạn chỉ trả theo những gì pod yêu cầu).",
+    },
+    why: {
+      en: "Running Kubernetes yourself means provisioning infrastructure, installing the control plane, patching and upgrading nodes, securing and observing the cluster — high operational overhead that adds no business value. A managed service offloads this so your team focuses on the application. Autopilot goes further by removing node management entirely and billing per pod request, which cuts idle-node cost.",
+      vi: "Tự chạy Kubernetes nghĩa là phải tự cấp hạ tầng, cài control plane, vá và nâng cấp node, bảo mật và giám sát cluster — chi phí vận hành cao mà không tạo giá trị kinh doanh. Dịch vụ quản lý gỡ bỏ gánh nặng này để đội tập trung vào ứng dụng. Autopilot đi xa hơn khi loại bỏ hoàn toàn việc quản node và tính phí theo yêu cầu của pod, giúp giảm chi phí node nhàn rỗi.",
+    },
+    when: {
+      en: "Use Autopilot for most production workloads — it is the recommended default, with the lowest ops effort and pay-per-pod billing. Use Standard when you need node-level control: specific machine or disk types, GPUs/TPUs for ML, SSH access to nodes, Spot VMs for cheap fault-tolerant work, or hybrid clusters. Avoid self-managing Kubernetes on raw VMs unless you have a strong reason.",
+      vi: "Dùng Autopilot cho hầu hết workload production — đây là mặc định khuyến nghị, công sức vận hành thấp nhất và tính phí theo pod. Dùng Standard khi cần kiểm soát mức node: loại máy hay đĩa cụ thể, GPU/TPU cho ML, SSH vào node, Spot VM cho việc chịu lỗi giá rẻ, hoặc hybrid cluster. Tránh tự quản Kubernetes trên VM thô trừ khi có lý do mạnh.",
+    },
+    how: {
+      en: "Create a cluster with gcloud container clusters create-auto (Autopilot) and connect kubectl with gcloud container clusters get-credentials. Use gcloud for cluster/node lifecycle (create, get-credentials, resize, delete) and kubectl for Kubernetes objects: kubectl create deployment, kubectl expose deployment --type=LoadBalancer, kubectl scale, and kubectl autoscale (HPA). On Standard you also scale nodes with resize or the cluster autoscaler.",
+      vi: "Tạo cluster bằng gcloud container clusters create-auto (Autopilot) và kết nối kubectl bằng gcloud container clusters get-credentials. Dùng gcloud cho vòng đời cluster/node (create, get-credentials, resize, delete) và kubectl cho đối tượng Kubernetes: kubectl create deployment, kubectl expose deployment --type=LoadBalancer, kubectl scale, và kubectl autoscale (HPA). Với Standard bạn còn scale node bằng resize hoặc cluster autoscaler.",
+    },
+    examples: [
+      { en: "You want minimal ops and pay-per-pod billing, so you create an Autopilot cluster and just deploy workloads — Google handles all nodes.", vi: "Bạn muốn vận hành tối thiểu và tính phí theo pod, nên tạo cluster Autopilot và chỉ việc deploy workload — Google lo mọi node." },
+      { en: "You need GPUs for an ML job and SSH access to install a custom agent, so you choose Standard mode to control the nodes.", vi: "Bạn cần GPU cho một job ML và SSH để cài agent tuỳ chỉnh, nên chọn Standard mode để kiểm soát node." },
+      { en: "You deploy hello-world-rest-api, expose it with a LoadBalancer Service to get an external IP, and traffic is balanced across pods.", vi: "Bạn deploy hello-world-rest-api, expose bằng Service LoadBalancer để có IP ngoài, và lưu lượng được cân bằng giữa các pod." },
+      { en: "You set HPA at 70% CPU; under load it scales pods up, and on Standard the cluster autoscaler adds nodes when capacity runs out.", vi: "Bạn đặt HPA ở 70% CPU; khi tải cao nó scale pod lên, và với Standard, cluster autoscaler thêm node khi hết dung lượng." },
+      { en: "You delete a pod with kubectl delete pod and the Deployment recreates it automatically (self-healing).", vi: "Bạn xoá một pod bằng kubectl delete pod và Deployment tự tạo lại nó (self-healing)." },
+    ],
+  },
   objectives: [
     { en: "Explain why cloud-managed Kubernetes (vs self-managed) reduces operational overhead.", vi: "Giải thích vì sao Kubernetes do cloud quản lý (so với tự quản) giảm chi phí vận hành." },
     { en: "Define GKE and map managed K8s per cloud: GKE / EKS / AKS / OpenShift.", vi: "Định nghĩa GKE và nhớ K8s quản lý theo cloud: GKE / EKS / AKS / OpenShift." },

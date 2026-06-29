@@ -45,6 +45,31 @@ A load balancer is a traffic director splitting visitors among many servers. A "
 
 Load balancer là người điều phối, chia khách tới nhiều máy chủ. Người điều phối "Layer 4" thì nhanh nhưng mù: chỉ nhìn địa chỉ bên ngoài. Người điều phối "Layer 7" thông minh hơn: đọc được nội dung yêu cầu (như trang bạn muốn vào) rồi gửi /login và /api tới các máy khác nhau, đổi lại là chậm hơn một chút.`,
   },
+  deepDive: {
+    what: {
+      en: "This section is about how computers talk across three key layers and how that maps onto load balancing. Layer 3 (network) moves raw bits with IP but is unreliable; Layer 4 (transport) makes delivery reliable or fast with TCP/TLS or UDP; Layer 7 (application) is where apps live with HTTP/HTTPS, SMTP and FTP. A load balancer can operate at Layer 4 (route on IP and port) or Layer 7 (route on the request content).",
+      vi: "Section này nói về cách máy tính giao tiếp qua ba tầng quan trọng và cách điều đó ánh xạ sang cân bằng tải. Layer 3 (mạng) chuyển bit thô bằng IP nhưng không tin cậy; Layer 4 (vận chuyển) làm việc giao tới nơi tin cậy hoặc nhanh bằng TCP/TLS hoặc UDP; Layer 7 (ứng dụng) là nơi ứng dụng nằm với HTTP/HTTPS, SMTP và FTP. Một load balancer có thể hoạt động ở Layer 4 (định tuyến theo IP và port) hoặc Layer 7 (định tuyến theo nội dung request).",
+    },
+    why: {
+      en: "If you don't understand the layers you can't pick the right protocol or the right load balancer, and you may sacrifice speed or reliability by accident. The layer choice is a deliberate trade-off: Layer 4 gives minimal overhead and the fastest path, while Layer 7 gives intelligent, content-aware routing at a slightly higher cost. Knowing this lets you match each workload to what it actually needs.",
+      vi: "Nếu không hiểu các tầng bạn không thể chọn đúng protocol hay đúng load balancer, và có thể vô tình hy sinh tốc độ hoặc độ tin cậy. Việc chọn tầng là một đánh đổi có chủ ý: Layer 4 cho ít overhead và đường nhanh nhất, còn Layer 7 cho định tuyến thông minh hiểu nội dung với chi phí cao hơn chút. Hiểu điều này giúp bạn khớp mỗi workload với đúng nhu cầu thật của nó.",
+    },
+    when: {
+      en: "Choose Layer 4 when you need ultra-low latency or non-HTTP traffic (databases, gaming, live streams) and you route only on IP and port. Choose Layer 7 when you must route by URL path, host, header or cookie (web apps, REST APIs). Do NOT use a Layer 4 LB if you need content-based routing, and do NOT pay the Layer 7 overhead when simple IP/port forwarding is enough.",
+      vi: "Chọn Layer 4 khi cần độ trễ cực thấp hoặc lưu lượng không phải HTTP (database, game, live stream) và bạn chỉ định tuyến theo IP và port. Chọn Layer 7 khi phải định tuyến theo URL path, host, header hay cookie (web app, REST API). KHÔNG dùng LB Layer 4 nếu cần định tuyến theo nội dung, và ĐỪNG chịu overhead của Layer 7 khi forward đơn giản theo IP/port là đủ.",
+    },
+    how: {
+      en: "Match the workload to a layer and protocol: reliable transfer uses TCP, encrypted uses TLS, fast-with-tolerable-loss uses UDP, and standard web/email/file use HTTP(S)/SMTP/FTP. Then pick the matching LB: a Layer 4 LB forwards based only on IP and port, while a Layer 7 LB inspects the request and sends, say, /api and /login to different back-ends. The rule of thumb: keyword 'latency/low overhead' means L4, keyword 'route by path/header' means L7.",
+      vi: "Khớp workload với một tầng và protocol: truyền tin cậy dùng TCP, mã hoá dùng TLS, nhanh-chấp-nhận-mất-gói dùng UDP, và web/email/file chuẩn dùng HTTP(S)/SMTP/FTP. Rồi chọn LB tương ứng: LB Layer 4 forward chỉ theo IP và port, còn LB Layer 7 đọc request và gửi, ví dụ, /api và /login tới các back-end khác nhau. Quy tắc nhanh: từ khoá 'độ trễ/ít overhead' là L4, từ khoá 'định tuyến theo path/header' là L7.",
+    },
+    examples: [
+      { en: "A live multiplayer game uses Layer 4 + UDP because low latency matters more than a few lost packets.", vi: "Một game nhiều người chơi trực tiếp dùng Layer 4 + UDP vì độ trễ thấp quan trọng hơn vài gói bị mất." },
+      { en: "Database connections use Layer 4 + TCP because they need both speed and guaranteed, retried delivery.", vi: "Kết nối database dùng Layer 4 + TCP vì cần cả tốc độ lẫn giao tới nơi đảm bảo, có thử lại." },
+      { en: "A website sends /api requests to the API servers and /login requests to the auth servers via a Layer 7 LB.", vi: "Một website gửi request /api tới server API và request /login tới server auth qua một LB Layer 7." },
+      { en: "HTTPS is just HTTP (L7) running over TLS (L4), so the encryption comes from the transport layer underneath.", vi: "HTTPS chỉ là HTTP (L7) chạy trên TLS (L4), nên việc mã hoá đến từ tầng vận chuyển bên dưới." },
+      { en: "A Layer 4 LB cannot route by hostname a.site.com vs b.site.com because it never reads the request content.", vi: "Một LB Layer 4 không thể định tuyến theo hostname a.site.com vs b.site.com vì nó không bao giờ đọc nội dung request." },
+    ],
+  },
   objectives: [
     { en: "Describe the three key layers (network L3, transport L4, application L7) and their job.", vi: "Mô tả ba tầng quan trọng (mạng L3, vận chuyển L4, ứng dụng L7) và vai trò của mỗi tầng." },
     { en: "Map protocols to layers: IP (L3); TCP/TLS/UDP (L4); HTTP/HTTPS/SMTP/FTP (L7).", vi: "Ánh xạ protocol vào tầng: IP (L3); TCP/TLS/UDP (L4); HTTP/HTTPS/SMTP/FTP (L7)." },

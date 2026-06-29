@@ -47,6 +47,32 @@ Firestore/Datastore là cái hộp linh hoạt mà mỗi món có thể có hìn
 
 Memorystore giống tờ giấy nhớ dán trên màn hình — lấy ra cực nhanh, dùng để nhớ tạm vài thứ cho khỏi phải lục tủ liên tục.`,
   },
+  deepDive: {
+    what: {
+      en: "GCP offers many databases, and this topic is about picking the right one for a given workload. The main options are: Cloud SQL (managed regional relational), Cloud Spanner (global relational), BigQuery (serverless petabyte analytics warehouse), Firestore/Datastore (serverless NoSQL document), Cloud Bigtable (NoSQL wide-column for huge streaming/time-series data), and Memorystore (in-memory cache). Each is optimized for a different mix of schema, transactions, latency, throughput, and data size.",
+      vi: "GCP có nhiều database, và chủ đề này là về chọn đúng loại cho một workload. Các lựa chọn chính: Cloud SQL (quan hệ theo region có quản lý), Cloud Spanner (quan hệ toàn cầu), BigQuery (warehouse phân tích serverless quy mô petabyte), Firestore/Datastore (NoSQL document serverless), Cloud Bigtable (NoSQL wide-column cho dữ liệu streaming/time-series khổng lồ), và Memorystore (cache trong bộ nhớ). Mỗi loại được tối ưu cho một tổ hợp khác nhau về schema, giao dịch, độ trễ, thông lượng, và kích thước dữ liệu.",
+    },
+    why: {
+      en: "Choosing the wrong database leads to poor performance, runaway cost, or hitting hard limits you can't escape later. Relational databases give you fixed schema and ACID transactions for business data; NoSQL gives flexibility and massive scale; analytics warehouses answer big questions cheaply over huge datasets; caches give microsecond reads. Picking by the workload's true needs (not habit) is one of the most heavily tested decisions on the exam.",
+      vi: "Chọn sai database dẫn tới hiệu năng kém, chi phí leo thang, hoặc chạm giới hạn cứng không thoát ra được sau này. Database quan hệ cho schema cố định và giao dịch ACID cho dữ liệu nghiệp vụ; NoSQL cho linh hoạt và mở rộng cực lớn; warehouse phân tích trả lời câu hỏi lớn rẻ trên tập dữ liệu khổng lồ; cache cho đọc micro giây. Chọn theo nhu cầu thật của workload (không theo thói quen) là một trong những quyết định được kiểm tra nhiều nhất trong đề thi.",
+    },
+    when: {
+      en: "Use Cloud SQL for regional relational at thousands of tx/sec and a few TB; switch to Cloud Spanner only for global + relational + millions of tx/sec or unlimited scale. Use BigQuery for OLAP analytics over petabytes, Firestore/Datastore for mobile/web transactional NoSQL with an evolving schema, and Bigtable for huge streaming/IoT/time-series data. Do NOT pick Bigtable for multi-row transactional apps (it is not serverless and supports only single-row transactions), and do not pick Cloud SQL for global scale.",
+      vi: "Dùng Cloud SQL cho quan hệ theo region ở mức nghìn tx/giây và vài TB; chỉ chuyển sang Cloud Spanner khi toàn cầu + quan hệ + triệu tx/giây hoặc mở rộng vô hạn. Dùng BigQuery cho phân tích OLAP trên petabyte, Firestore/Datastore cho NoSQL giao dịch mobile/web với schema thay đổi, và Bigtable cho dữ liệu streaming/IoT/time-series khổng lồ. ĐỪNG chọn Bigtable cho app giao dịch nhiều hàng (không serverless và chỉ hỗ trợ giao dịch một hàng), và đừng chọn Cloud SQL cho quy mô toàn cầu.",
+    },
+    how: {
+      en: "Walk a decision checklist: is the data relational (fixed schema) or NoSQL (flexible)? Is the workload transactional (OLTP, row storage) or analytical (OLAP, columnar)? How big is it (TB vs PB) and how fast (tx/sec)? Is it global or regional? Then map to a service: relational+regional = Cloud SQL, relational+global = Spanner, analytics = BigQuery, document NoSQL = Firestore, wide-column huge = Bigtable, cache = Memorystore. Create them with gcloud (sql/firestore/bigtable) or the bq tool for BigQuery.",
+      vi: "Đi theo checklist quyết định: dữ liệu quan hệ (schema cố định) hay NoSQL (linh hoạt)? Workload giao dịch (OLTP, lưu theo hàng) hay phân tích (OLAP, theo cột)? Lớn cỡ nào (TB vs PB) và nhanh cỡ nào (tx/giây)? Toàn cầu hay theo region? Rồi ánh xạ sang dịch vụ: quan hệ+region = Cloud SQL, quan hệ+toàn cầu = Spanner, phân tích = BigQuery, NoSQL document = Firestore, wide-column khổng lồ = Bigtable, cache = Memorystore. Tạo bằng gcloud (sql/firestore/bigtable) hoặc công cụ bq cho BigQuery.",
+    },
+    examples: [
+      { en: "A startup with a quickly evolving schema, non-relational, modest storage: Firestore/Datastore.", vi: "Startup có schema thay đổi nhanh, phi quan hệ, dung lượng vừa phải: Firestore/Datastore." },
+      { en: "A transactional, global database processing millions of tx/sec with a predefined schema: Cloud Spanner.", vi: "Database giao dịch, toàn cầu, xử lý triệu tx/giây với schema định trước: Cloud Spanner." },
+      { en: "A regional relational database doing thousands of tx/sec: Cloud SQL.", vi: "Database quan hệ theo region làm hàng nghìn tx/giây: Cloud SQL." },
+      { en: "Huge streams of time-series/IoT data for later analysis: Cloud Bigtable.", vi: "Luồng lớn dữ liệu time-series/IoT để phân tích sau: Cloud Bigtable." },
+      { en: "Caching DB results to speed up a web app's reads: Memorystore (Redis/Memcached).", vi: "Cache kết quả DB để tăng tốc đọc cho web app: Memorystore (Redis/Memcached)." },
+      { en: "Analytics over petabytes in a data warehouse: BigQuery.", vi: "Phân tích trên petabyte trong data warehouse: BigQuery." },
+    ],
+  },
   objectives: [
     { en: "List the factors for choosing a database (schema, transactions, latency, throughput, data size).", vi: "Liệt kê các yếu tố chọn database (schema, giao dịch, độ trễ, thông lượng, kích thước dữ liệu)." },
     { en: "Distinguish OLTP (row storage, small transactions) from OLAP (columnar storage, complex queries).", vi: "Phân biệt OLTP (lưu theo hàng, giao dịch nhỏ) với OLAP (lưu theo cột, truy vấn phức tạp)." },

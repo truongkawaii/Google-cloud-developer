@@ -35,6 +35,31 @@ Có một mẹo hay: thứ ít khi đổi (mấy món ăn vặt lúc nào cũng 
 Khi dán nhãn hộp, hãy ghi số rõ ràng như 1.0.0 thay vì chỉ viết "mới nhất", để luôn biết chính xác đây là hộp cơm nào.
 Và đừng đưa chìa khoá nhà cho con robot chỉ cần mở tủ lạnh: hãy đưa cho mỗi người giúp việc (service account) đúng một cái chìa nó cần, không hơn.`,
   },
+  deepDive: {
+    what: {
+      en: "This section is a round-up of developer best practices that the exam loves to test: how to write good Dockerfiles, how to keep images small and build fast, how to tag images with semantic versioning, how to give Cloud Functions a least-privilege identity, and which Google tools (Cloud Code, Skaffold, Jib, Cloud Emulators) speed up development. It is less about one single service and more about the habits of a professional cloud developer.",
+      vi: "Phần này là bản tổng hợp các best practice cho developer mà đề thi rất hay hỏi: cách viết Dockerfile tốt, cách giữ image nhỏ và build nhanh, cách gắn tag image theo semantic versioning, cách cấp identity least-privilege cho Cloud Functions, và những công cụ Google nào (Cloud Code, Skaffold, Jib, Cloud Emulators) giúp tăng tốc phát triển. Nó không xoay quanh một dịch vụ duy nhất mà nói về thói quen của một cloud developer chuyên nghiệp.",
+    },
+    why: {
+      en: "These practices directly affect cost, speed and security. Small, well-ordered images build faster and cost less to store and ship; semantic version tags make releases predictable and reproducible; a least-privilege service account limits the blast radius if a function is compromised. The exam rewards you for recognizing the best-practice answer over the technically-working-but-sloppy one.",
+      vi: "Các best practice này ảnh hưởng trực tiếp tới chi phí, tốc độ và bảo mật. Image nhỏ, sắp xếp tốt thì build nhanh hơn và tốn ít chi phí lưu trữ/truyền hơn; tag semantic version giúp release dễ đoán và tái lập; service account least-privilege giới hạn thiệt hại nếu function bị tấn công. Đề thi cho điểm khi bạn chọn được đáp án best-practice thay vì đáp án chạy được nhưng cẩu thả.",
+    },
+    when: {
+      en: "Apply these whenever you containerize and deploy an app: use Alpine and layer ordering for any Docker build, semantic versioning whenever you publish images, a custom service account whenever a Cloud Function touches real resources. Use Cloud Emulators when you want to develop locally with no cloud connection, and Skaffold/Jib when you want fast container iteration. You would NOT over-engineer a throwaway proof-of-concept, but the exam assumes a production mindset.",
+      vi: "Áp dụng bất cứ khi nào bạn đóng gói và deploy app: dùng Alpine và sắp xếp layer cho mọi Docker build, semantic versioning mỗi khi publish image, service account riêng mỗi khi Cloud Function chạm vào tài nguyên thật. Dùng Cloud Emulators khi muốn phát triển cục bộ không cần kết nối cloud, và Skaffold/Jib khi muốn lặp nhanh với container. Bạn sẽ KHÔNG cần làm quá kỹ cho một proof-of-concept dùng một lần, nhưng đề thi luôn giả định tư duy production.",
+    },
+    how: {
+      en: "Write a Dockerfile with FROM (Alpine base), WORKDIR, COPY package.json + RUN install BEFORE copying source, then EXPOSE and CMD, so dependency layers are cached. Build and tag with docker build -t app:1.0.0 (never latest). Create a custom SA with gcloud iam service-accounts create and bind only the needed roles, then deploy the function with --service-account. For local dev, run gcloud emulators start and point your app at it; use Cloud Code in your IDE for GKE/Cloud Run integration.",
+      vi: "Viết Dockerfile với FROM (base Alpine), WORKDIR, COPY package.json + RUN install TRƯỚC khi copy source, rồi EXPOSE và CMD, để layer dependency được cache. Build và gắn tag bằng docker build -t app:1.0.0 (không dùng latest). Tạo SA riêng bằng gcloud iam service-accounts create và chỉ gán role cần thiết, rồi deploy function với --service-account. Để dev cục bộ, chạy gcloud emulators start và trỏ app vào nó; dùng Cloud Code trong IDE để tích hợp GKE/Cloud Run.",
+    },
+    examples: [
+      { en: "A breaking API change on top of 1.2.0 bumps MAJOR to 2.0.0; a backward-compatible feature would be 1.3.0; a bug fix would be 1.2.1.", vi: "Một thay đổi API breaking trên 1.2.0 tăng MAJOR thành 2.0.0; một tính năng tương thích ngược sẽ là 1.3.0; một bản sửa bug sẽ là 1.2.1." },
+      { en: "Slow rebuilds because deps reinstall every time → move COPY package.json + RUN npm install above COPY . . so Docker reuses the dependency layer.", vi: "Build lại chậm vì deps cài lại mỗi lần → đưa COPY package.json + RUN npm install lên trên COPY . . để Docker tái dùng layer dependency." },
+      { en: "A Cloud Function that only needs to write one bucket should use a custom SA with roles/storage.objectAdmin, not the broad App Engine default SA.", vi: "Một Cloud Function chỉ cần ghi một bucket nên dùng SA riêng với roles/storage.objectAdmin, không dùng App Engine default SA quá rộng." },
+      { en: "Need to build a Java container image without writing a Dockerfile → use Jib; need continuous build-push-deploy of containers on code change → use Skaffold.", vi: "Cần build image container Java mà không viết Dockerfile → dùng Jib; cần build-push-deploy container liên tục khi đổi code → dùng Skaffold." },
+      { en: "A developer wants to run and test against Firestore on a laptop with no GCP connection → use the Cloud Emulators (gcloud emulators firestore start).", vi: "Một developer muốn chạy và test với Firestore trên laptop mà không kết nối GCP → dùng Cloud Emulators (gcloud emulators firestore start)." },
+    ],
+  },
   objectives: [
     { en: "Read a basic Dockerfile and name the key instructions (FROM, WORKDIR, RUN, EXPOSE, COPY, CMD).", vi: "Đọc được Dockerfile cơ bản và gọi tên các lệnh chính (FROM, WORKDIR, RUN, EXPOSE, COPY, CMD)." },
     { en: "Apply Docker best practices: small images (Alpine), copy only what's needed, layer ordering for reuse.", vi: "Áp dụng best practice Docker: image nhỏ (Alpine), chỉ copy thứ cần, xếp layer để tái dùng." },

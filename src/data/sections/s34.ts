@@ -39,6 +39,31 @@ SRE là phiên bản nghiêm khắc hơn của cùng ý tưởng đó tại Goog
 
 Còn có vài mẹo an toàn: khi đơn đổ về quá nhiều, bạn lịch sự từ chối bớt thay vì sập tiệm (load shedding). Nếu quầy tráng miệng cứ hỏng, bạn ngừng đẩy đơn tới đó một lúc cho nó hồi phục (circuit breaker). Và bạn còn cố tình diễn tập thảm họa để chắc chắn tiệm sống sót qua được.`,
   },
+  deepDive: {
+    what: {
+      en: "DevOps is a culture and set of practices aimed at improving three things on a team: communication (dev, business and ops as one team), fast feedback, and automation. SRE (Site Reliability Engineering) is Google's stricter, metrics-driven take on the same idea: manage by SLOs, minimize toil, and use error budgets. The supporting practices include CI/CD (Continuous Integration, Deployment, Delivery), Infrastructure as Code, and reliability patterns like load shedding and circuit breakers.",
+      vi: "DevOps là văn hoá và tập hợp thực hành nhằm cải thiện ba thứ trong một đội: giao tiếp (dev, business và ops thành một đội), phản hồi nhanh, và tự động hoá. SRE (Site Reliability Engineering) là cách tiếp cận nghiêm khắc, dựa trên chỉ số của Google cho cùng ý tưởng: quản lý theo SLO, giảm toil, và dùng error budget. Các thực hành hỗ trợ gồm CI/CD (Continuous Integration, Deployment, Delivery), Infrastructure as Code, và các mẫu độ tin cậy như load shedding và circuit breaker.",
+    },
+    why: {
+      en: "Without DevOps, teams ship slowly, blame each other, and break things in production. Automating tests, builds and deployments gives fast feedback and fewer manual errors. SRE adds clear reliability targets so teams know exactly how reliable to be and how fast they may release — the error budget turns 'reliability vs. speed' arguments into a simple number.",
+      vi: "Không có DevOps, đội ship chậm, đổ lỗi cho nhau, và làm hỏng production. Tự động hoá test, build và deploy cho phản hồi nhanh và ít lỗi thủ công. SRE thêm mục tiêu độ tin cậy rõ ràng để đội biết chính xác cần tin cậy đến đâu và được phát hành nhanh đến đâu — error budget biến tranh cãi 'độ tin cậy vs tốc độ' thành một con số đơn giản.",
+    },
+    when: {
+      en: "Adopt CI on every commit; add Continuous Deployment to push to dev/test automatically, and Continuous Delivery to release to production frequently. Use IaC (Terraform for cloud-neutral, Deployment Manager for GCP) whenever infrastructure must be repeatable. Apply load shedding and circuit breakers when services face overload; use chaos and DR testing for critical systems — but skip heavy SRE machinery for tiny throwaway projects.",
+      vi: "Áp dụng CI mỗi lần commit; thêm Continuous Deployment để tự đẩy lên dev/test, và Continuous Delivery để phát hành lên production thường xuyên. Dùng IaC (Terraform cho trung lập cloud, Deployment Manager cho GCP) khi hạ tầng cần lặp lại được. Áp dụng load shedding và circuit breaker khi dịch vụ bị quá tải; dùng chaos và DR testing cho hệ thống quan trọng — nhưng bỏ qua bộ máy SRE nặng nề cho project nhỏ dùng một lần.",
+    },
+    how: {
+      en: "Define SLIs (measurements like availability or latency), set SLOs (SLI + internal target), and SLAs (SLO + contractual consequences, external) — keep SLO stricter than SLA. Compute the error budget from the SLO (99% means 1% budget) and use it to gate releases. On GCP, wire Cloud Source Repositories + Cloud Build (CI) + Spinnaker (CD) and store artifacts in Artifact Registry (preferred over Container Registry).",
+      vi: "Định nghĩa SLI (phép đo như availability hay latency), đặt SLO (SLI + mục tiêu nội bộ), và SLA (SLO + hậu quả hợp đồng, bên ngoài) — giữ SLO chặt hơn SLA. Tính error budget từ SLO (99% nghĩa là 1% budget) và dùng nó để kiểm soát phát hành. Trên GCP, ghép Cloud Source Repositories + Cloud Build (CI) + Spinnaker (CD) và lưu artifact trong Artifact Registry (ưu tiên hơn Container Registry).",
+    },
+    examples: [
+      { en: "Every git push triggers Cloud Build to run unit tests and build a Docker image (Continuous Integration).", vi: "Mỗi lần git push kích hoạt Cloud Build chạy unit test và build Docker image (Continuous Integration)." },
+      { en: "An SLA promises 99.99% availability with refunds if missed; internally the team sets a stricter 99.995% SLO.", vi: "Một SLA cam kết 99.99% sẵn sàng kèm hoàn tiền nếu trễ; nội bộ đội đặt SLO chặt hơn 99.995%." },
+      { en: "When the budget for the month is burned by outages, the team freezes feature releases and focuses on stability.", vi: "Khi budget của tháng cạn vì sự cố, đội đóng băng phát hành tính năng và tập trung vào ổn định." },
+      { en: "Service A wraps calls to overloaded service B in a circuit breaker, returning a fallback so failures do not cascade.", vi: "Service A bọc các lời gọi tới service B đang quá tải trong một circuit breaker, trả fallback để lỗi không lan dây chuyền." },
+      { en: "Docker images and Maven packages are stored in Artifact Registry with repo-level IAM roles instead of Container Registry.", vi: "Docker image và gói Maven được lưu trong Artifact Registry với IAM theo từng repo thay vì Container Registry." },
+    ],
+  },
   objectives: [
     { en: "Describe the SDLC evolution (Waterfall → Spiral → Agile → DevOps → SRE) and why feedback matters.", vi: "Mô tả tiến hoá SDLC (Waterfall → Spiral → Agile → DevOps → SRE) và vì sao phản hồi quan trọng." },
     { en: "Distinguish Continuous Integration vs Continuous Deployment vs Continuous Delivery.", vi: "Phân biệt Continuous Integration vs Continuous Deployment vs Continuous Delivery." },

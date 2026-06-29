@@ -60,6 +60,31 @@ When things break, the error name is a clue. "ImagePullBackOff" means Kubernetes
 Ở hậu trường có một phòng điều khiển (control plane). API server là cửa chính nơi mọi yêu cầu đi vào. Scheduler quyết định mỗi học sinh vào "phòng học" (máy worker) nào. etcd là cuốn sổ ghi lại tất cả những gì bạn yêu cầu.
 Khi hỏng, tên lỗi là manh mối. "ImagePullBackOff" nghĩa là Kubernetes không tìm được cả "công thức" của app (sai tên hoặc không có quyền). "CrashLoopBackOff" nghĩa là app khởi động rồi cứ ngã liên tục — nên bạn đọc "nhật ký" của nó bằng kubectl logs để biết vì sao.`,
   },
+  deepDive: {
+    what: {
+      en: "This section goes deeper into how Kubernetes actually works. A Pod is the smallest deployable unit (one or more containers); a ReplicaSet keeps a fixed number of pods of ONE version running; a Deployment manages ReplicaSets across ALL versions and handles releases. The control plane is made of the API server, scheduler, controller manager and etcd, while worker nodes run kubelet and a container runtime.",
+      vi: "Section này đào sâu vào cách Kubernetes thực sự hoạt động. Pod là đơn vị triển khai nhỏ nhất (một hoặc nhiều container); ReplicaSet giữ một số pod cố định của MỘT phiên bản; Deployment quản các ReplicaSet qua MỌI phiên bản và lo phát hành. Control plane gồm API server, scheduler, controller manager và etcd, còn worker node chạy kubelet và một container runtime.",
+    },
+    why: {
+      en: "GKE is the most heavily tested service across Google Cloud certifications, so you must know the moving parts. Understanding the Deployment/ReplicaSet/Pod split explains how zero-downtime rolling updates happen. Knowing each control-plane component lets you map exam keywords to answers and diagnose failures fast, instead of guessing when a pod is stuck.",
+      vi: "GKE là dịch vụ được hỏi nhiều nhất trong các chứng chỉ Google Cloud, nên bạn phải nắm các thành phần. Hiểu sự phân chia Deployment/ReplicaSet/Pod giải thích cách rolling update không downtime xảy ra. Biết từng thành phần control plane giúp bạn ánh xạ từ khoá đề thi sang đáp án và chẩn đoán lỗi nhanh, thay vì đoán mò khi một pod bị kẹt.",
+    },
+    when: {
+      en: "Use a Deployment for stateless apps that need rolling releases and self-healing. Use node pools to mix hardware in one cluster (GPU pool for ML, Spot pool for cheap batch). Choose a regional cluster when you need control-plane HA. Reach for security features by scenario: Sandbox for untrusted code, Confidential nodes for data-in-use, Binary Authorization for trusted images. Do not use Alpha clusters in production.",
+      vi: "Dùng Deployment cho app stateless cần rolling release và tự phục hồi. Dùng node pool để trộn phần cứng trong một cluster (pool GPU cho ML, pool Spot cho batch rẻ). Chọn regional cluster khi cần HA cho control plane. Chọn tính năng bảo mật theo tình huống: Sandbox cho code không tin cậy, Confidential nodes cho data-in-use, Binary Authorization cho image tin cậy. Không dùng cluster Alpha cho production.",
+    },
+    how: {
+      en: "Update a release with kubectl set image, which spawns a new ReplicaSet and rolls pods over gradually (e.g. v1:16/v2:4 → … → v1:0/v2:16) so capacity never drops. Diagnose problems with kubectl describe pod (state + events), kubectl logs and kubectl exec. The background flow of a deploy is: kubectl → API server → etcd → deployment controller → ReplicaSet → scheduler → kubelet pulls the image.",
+      vi: "Cập nhật phát hành bằng kubectl set image, lệnh này sinh ra một ReplicaSet mới và chuyển pod dần dần (vd v1:16/v2:4 → … → v1:0/v2:16) để capacity không bao giờ tụt. Chẩn đoán sự cố bằng kubectl describe pod (trạng thái + sự kiện), kubectl logs và kubectl exec. Luồng hậu trường của một deploy là: kubectl → API server → etcd → deployment controller → ReplicaSet → scheduler → kubelet kéo image.",
+    },
+    examples: [
+      { en: "You change the image from v1 to v2 on a 16-replica Deployment; it creates a v2 ReplicaSet and shifts traffic 4 at a time for zero downtime (rolling update).", vi: "Bạn đổi image từ v1 sang v2 trên Deployment 16 replica; nó tạo ReplicaSet v2 và chuyển 4 pod mỗi lần để không downtime (rolling update)." },
+      { en: "A pod stuck in ImagePullBackOff means a wrong image name/tag or the node service account lacks registry access.", vi: "Pod kẹt ở ImagePullBackOff nghĩa là sai tên/tag image hoặc service account của node thiếu quyền truy cập registry." },
+      { en: "A pod in CrashLoopBackOff keeps crashing on startup; you read kubectl logs and kubectl exec into it to find the app-level cause.", vi: "Pod CrashLoopBackOff cứ crash khi khởi động; bạn đọc kubectl logs và kubectl exec vào trong để tìm nguyên nhân ở mức app." },
+      { en: "You create two node pools — a Spot VM pool for non-critical batch and a standard pool for critical services — to cut cost in one cluster.", vi: "Bạn tạo hai node pool — pool Spot VM cho batch không quan trọng và pool thường cho dịch vụ quan trọng — để giảm chi phí trong một cluster." },
+      { en: "To run untrusted third-party containers safely you enable GKE Sandbox, so a breach stays inside its own cage and cannot affect other apps.", vi: "Để chạy container bên thứ ba không tin cậy an toàn, bạn bật GKE Sandbox, để vi phạm chỉ nằm trong lồng riêng và không ảnh hưởng app khác." },
+    ],
+  },
   objectives: [
     { en: "Explain the difference between Deployment, ReplicaSet and Pod, and how rolling updates work.", vi: "Giải thích khác biệt giữa Deployment, ReplicaSet và Pod, và cách rolling update hoạt động." },
     { en: "Describe why a pod can have multiple containers (sidecar/helper) and that pods are ephemeral.", vi: "Mô tả vì sao pod có thể có nhiều container (sidecar/helper) và pod là ephemeral." },

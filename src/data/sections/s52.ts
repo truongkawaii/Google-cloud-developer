@@ -52,6 +52,31 @@ HipLocal là một app nhỏ bỗng nổi tiếng và đang quá tải. Các v�
 Việc của bạn là ghép từng vấn đề với một cách sửa. Cần tự động chịu được lượng người dùng gấp 10 lần? Thêm nhiều bản sao giống nhau tự phình ra và co lại theo đám đông (Managed Instance Groups). Ngán cảnh deploy tay đầy rủi ro? Dùng con robot tự build và phát hành giúp (Cloud Build). Database tự chế mong manh? Để Google trông giúp (Cloud SQL). Mù tịt không thấy gì? Lắp camera và chuông báo (Cloud Monitoring và Logging).
 Bí quyết chỉ là học xem công cụ nào là thuốc cho triệu chứng nào, cộng với một kế hoạch bình tĩnh để xử lý mấy câu hỏi dạng chuyện này trong bài thi.`,
   },
+  deepDive: {
+    what: {
+      en: "This section is the official case study for the Professional Cloud Developer exam: HipLocal, a hyper-local community app that started in Dallas and is going global. The case describes a strained hybrid architecture (APIs on Compute Engine VMs, a single-instance custom MySQL, no consistent logging, risky manual deploys) and a list of requirements. The core skill is reading those requirements and mapping each one to the right GCP service.",
+      vi: "Phần này là case study chính thức của kỳ thi Professional Cloud Developer: HipLocal, một app cộng đồng hyper-local khởi đầu ở Dallas và đang ra toàn cầu. Case mô tả một kiến trúc hybrid đang quá tải (API trên Compute Engine VM, một MySQL custom single-instance, không có logging nhất quán, deploy thủ công đầy rủi ro) cùng một danh sách yêu cầu. Kỹ năng cốt lõi là đọc các yêu cầu đó và ánh xạ từng cái sang dịch vụ GCP phù hợp.",
+    },
+    why: {
+      en: "Several exam questions are based directly on HipLocal, so knowing the case in advance saves time and gives context for those questions. More deeply, it trains the architect mindset the exam wants: don't memorize a service, but match a stated problem (fragile DB, no auto-scaling, blind to failures) to the proper managed solution under the given constraints.",
+      vi: "Một số câu hỏi thi dựa trực tiếp vào HipLocal, nên nắm trước case giúp tiết kiệm thời gian và có ngữ cảnh cho những câu đó. Sâu hơn, nó rèn tư duy architect mà đề thi muốn: không học vẹt một dịch vụ, mà ghép một vấn đề nêu ra (DB mong manh, không auto-scale, mù trước sự cố) với giải pháp managed phù hợp theo ràng buộc cho trước.",
+    },
+    when: {
+      en: "Use this when you face any HipLocal-tagged question during the exam: read the case beforehand, then during the test group all case-study questions and answer them together while the context is fresh. Apply the requirement-to-service mapping to any scenario question, not just HipLocal. Do NOT spend the bulk of your time re-reading the whole case for each individual question.",
+      vi: "Dùng phần này khi gặp bất kỳ câu hỏi gắn HipLocal trong lúc thi: đọc case từ trước, rồi trong lúc thi gom tất cả câu hỏi case study làm cùng nhau khi ngữ cảnh còn rõ. Áp dụng cách ánh xạ yêu cầu-sang-dịch vụ cho mọi câu tình huống, không chỉ HipLocal. KHÔNG dành phần lớn thời gian đọc lại toàn bộ case cho từng câu riêng lẻ.",
+    },
+    how: {
+      en: "Make a mental cheat sheet: auto-scale APIs on VMs → Managed Instance Groups; risky manual deploys → Cloud Build CI/CD; fragile self-managed MySQL → Cloud SQL (+ Cloud SQL Proxy); state/session → Memorystore; observability → Ops Agent + Cloud Monitoring/Logging, with user-activity metrics via OpenCensus or the Monitoring API; expose APIs → Cloud Endpoints/Apigee/API Gateway with IAP for auth; analytics → BigQuery; secure on-prem link → Cloud Interconnect; weak processes → adopt SRE/DevOps (SLOs/SLIs).",
+      vi: "Lập một cheat sheet trong đầu: auto-scale API trên VM → Managed Instance Groups; deploy thủ công rủi ro → Cloud Build CI/CD; MySQL tự quản mong manh → Cloud SQL (+ Cloud SQL Proxy); state/session → Memorystore; observability → Ops Agent + Cloud Monitoring/Logging, với metric user-activity qua OpenCensus hoặc Monitoring API; phơi bày API → Cloud Endpoints/Apigee/API Gateway với IAP để xác thực; analytics → BigQuery; link on-prem an toàn → Cloud Interconnect; quy trình yếu → áp dụng SRE/DevOps (SLO/SLI).",
+    },
+    examples: [
+      { en: "HipLocal's APIs on individual VMs must handle 10x users and auto-scale → Managed Instance Groups with autoscaling.", vi: "API của HipLocal trên các VM riêng lẻ phải chịu 10x người dùng và auto-scale → Managed Instance Groups có autoscaling." },
+      { en: "Risky manual weekday-evening deploys → Cloud Build for CI/CD to standardize and release faster/safer.", vi: "Deploy thủ công đầy rủi ro vào tối ngày thường → Cloud Build cho CI/CD để chuẩn hoá và release nhanh/an toàn hơn." },
+      { en: "Fragile single-instance custom MySQL → Cloud SQL (managed MySQL) connected via the Cloud SQL Proxy.", vi: "MySQL custom single-instance mong manh → Cloud SQL (MySQL có quản lý) kết nối qua Cloud SQL Proxy." },
+      { en: "Only basic uptime checks and inconsistent logging → install the Ops Agent and use Cloud Monitoring/Logging for metrics, centralized logs and alerts.", vi: "Chỉ có uptime check cơ bản và logging không nhất quán → cài Ops Agent và dùng Cloud Monitoring/Logging cho metric, log tập trung và cảnh báo." },
+      { en: "Secure, high-speed, low-latency link from the on-prem data center to GCP → Cloud Interconnect, not VPN-over-internet.", vi: "Link an toàn, tốc độ cao, độ trễ thấp từ data center on-prem tới GCP → Cloud Interconnect, không phải VPN-qua-internet." },
+    ],
+  },
   objectives: [
     { en: "Summarize HipLocal's current architecture and its problems (manual deploys, single MySQL, inconsistent logging).", vi: "Tóm tắt kiến trúc hiện tại của HipLocal và các vấn đề (deploy thủ công, MySQL đơn, logging không nhất quán)." },
     { en: "List HipLocal's key requirements: global scale, auto-scaling, CI/CD, SRE/SLOs, observability, security.", vi: "Liệt kê yêu cầu chính của HipLocal: quy mô toàn cầu, auto-scaling, CI/CD, SRE/SLO, observability, bảo mật." },

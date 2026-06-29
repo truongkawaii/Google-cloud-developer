@@ -47,6 +47,31 @@ Nó có hai kiểu. Standard là phòng studio có sẵn nội thất: bạn ch�
 
 Còn một điều cần nhớ về cách sắp xếp, giống như cây gia phả: trên cùng là một Application mỗi project (nó ở một thành phố và không bao giờ dời đi được). Dưới nó là các Service (mỗi mini-app một cái). Dưới mỗi Service là các Version (v1, v2 chạy song song được, nên bạn có thể đẩy nửa số khách sang bản mới và quay về bản cũ ngay nếu hỏng). Dưới cùng là các Instance đang chạy thật.`,
   },
+  deepDive: {
+    what: {
+      en: "App Engine is a fully managed, serverless PaaS for deploying highly scalable apps without touching infrastructure — you bring only code and configuration. It has two environments: Standard runs your app in language-specific sandboxes with pre-configured runtimes, and Flexible runs your app in containers on Compute Engine VMs. Its hierarchy is Application then Service then Version then Instance.",
+      vi: "App Engine là PaaS serverless, quản lý hoàn toàn để deploy ứng dụng mở rộng cao mà không đụng tới hạ tầng — bạn chỉ mang code và cấu hình. Có hai môi trường: Standard chạy app trong sandbox theo ngôn ngữ với runtime dựng sẵn, và Flexible chạy app trong container trên VM Compute Engine. Cây phân cấp là Application rồi Service rồi Version rồi Instance.",
+    },
+    why: {
+      en: "App Engine minimizes operations: it handles deploy, auto scaling, load balancing, versioning, traffic splitting and health monitoring for you, so a team with no ops staff can ship a scalable app. The two environments let you trade speed and cost (Standard) against flexibility and full runtime control (Flexible). Versions enable safe, zero-downtime releases with instant rollback.",
+      vi: "App Engine tối thiểu hóa vận hành: nó lo deploy, auto scaling, cân bằng tải, versioning, chia tải và giám sát sức khỏe giúp bạn, nên đội không có nhân sự ops vẫn ra được app mở rộng. Hai môi trường cho bạn đánh đổi tốc độ và chi phí (Standard) với linh hoạt và kiểm soát runtime đầy đủ (Flexible). Version cho phép phát hành an toàn, không gián đoạn với rollback tức thì.",
+    },
+    when: {
+      en: "Use Standard when your language is supported, you want scale-to-zero, rapid scaling for spiky traffic and low cost — but no SSH or OS customization. Use Flexible when you need any language via a container, SSH, background processes or local disk, and have consistent traffic. Avoid Flexible if you need scale-to-zero (it keeps minimum one instance) or very fast scaling (it boots in minutes, not seconds).",
+      vi: "Dùng Standard khi ngôn ngữ được hỗ trợ, bạn muốn scale về 0, scale nhanh cho lưu lượng đột biến và chi phí thấp — nhưng không có SSH hay tùy biến OS. Dùng Flexible khi cần ngôn ngữ bất kỳ qua container, SSH, tiến trình nền hoặc đĩa cục bộ, và có lưu lượng ổn định. Tránh Flexible nếu cần scale về 0 (nó giữ tối thiểu một instance) hoặc scale rất nhanh (khởi động vài phút, không phải vài giây).",
+    },
+    how: {
+      en: "Set your project with gcloud config set project, then deploy with gcloud app deploy from a directory holding app.yaml and your code. Deploy a new version with gcloud app deploy --version=v2 while the old one keeps serving, then split traffic with gcloud app services set-traffic to do gradual rollouts or roll back. Remember: one Application per project, region fixed forever, one Service per microservice.",
+      vi: "Đặt project bằng gcloud config set project, rồi deploy bằng gcloud app deploy từ thư mục có app.yaml và code. Deploy version mới bằng gcloud app deploy --version=v2 trong khi bản cũ vẫn phục vụ, rồi chia tải bằng gcloud app services set-traffic để rollout dần hoặc rollback. Nhớ: một Application mỗi project, region cố định mãi mãi, một Service mỗi microservice.",
+    },
+    examples: [
+      { en: "A Python app with sudden traffic spikes that should cost nothing when idle fits App Engine Standard (seconds to start, scales to zero).", vi: "App Python có lưu lượng tăng vọt đột ngột và nên không tốn phí khi nhàn rỗi hợp với App Engine Standard (khởi động vài giây, scale về 0)." },
+      { en: "An app needing SSH access and a custom runtime in a container fits App Engine Flexible (min 1 instance, slower scaling).", vi: "App cần truy cập SSH và runtime tùy biến trong container hợp với App Engine Flexible (tối thiểu 1 instance, scale chậm hơn)." },
+      { en: "You can create at most one App Engine application per project, tied to a region you cannot change.", vi: "Bạn chỉ tạo được tối đa một application App Engine mỗi project, gắn với một region không đổi được." },
+      { en: "Deploying v2 alongside v1 and sending 50% of traffic to each is done with versions plus traffic splitting under a service.", vi: "Deploy v2 song song với v1 và đẩy 50% lưu lượng cho mỗi bản được làm bằng versions cộng chia tải dưới một service." },
+      { en: "A microservice with several releases maps to one Service holding multiple Versions, each Version having multiple Instances.", vi: "Một microservice có nhiều bản phát hành ánh xạ thành một Service chứa nhiều Version, mỗi Version có nhiều Instance." },
+    ],
+  },
   objectives: [
     { en: "Describe App Engine as a serverless, fully managed PaaS (focus on code + config).", vi: "Mô tả App Engine là PaaS serverless, quản lý hoàn toàn (chỉ lo code + cấu hình)." },
     { en: "Compare Standard vs Flexible environments (runtimes, scaling, SSH, scale-to-zero, billing).", vi: "So sánh môi trường Standard vs Flexible (runtime, scaling, SSH, scale về 0, tính phí)." },

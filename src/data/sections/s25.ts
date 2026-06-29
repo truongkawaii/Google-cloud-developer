@@ -49,6 +49,31 @@ Có hai cách lấy tủ. TĨNH: người quản lý mua sẵn tủ cho bạn tr
 
 Phiếu yêu cầu (PVC) và cái tủ (PV) chỉ khớp với nhau khi nhãn (storageClassName) giống nhau.`,
   },
+  deepDive: {
+    what: {
+      en: "Kubernetes storage is the set of abstractions that give pods durable, shareable data instead of the ephemeral container filesystem. A Volume lives outside the container and survives restarts. A PersistentVolume (PV) is a real disk at cluster level, a PersistentVolumeClaim (PVC) is a developer's request for storage, and a StorageClass describes how disks are created on demand.",
+      vi: "Storage trong Kubernetes là tập các abstraction cho phép pod có dữ liệu bền và chia sẻ được, thay vì dùng filesystem tạm thời của container. Volume nằm ngoài container và sống sót qua restart. PersistentVolume (PV) là đĩa thật ở cấp cluster, PersistentVolumeClaim (PVC) là yêu cầu lưu trữ của dev, và StorageClass mô tả cách tạo đĩa theo nhu cầu.",
+    },
+    why: {
+      en: "The container filesystem is ephemeral: everything inside a pod vanishes when it restarts, is rescheduled to another node, or terminates. Stateful apps (databases, message brokers), logs and user files would lose their data without persistence. PV/PVC store data on a managed disk outside the pod, so the data survives and can even be shared across containers.",
+      vi: "Filesystem container là tạm thời: mọi thứ trong pod biến mất khi pod restart, bị dời sang node khác, hoặc chấm dứt. Ứng dụng stateful (database, message broker), log và file người dùng sẽ mất dữ liệu nếu không lưu bền. PV/PVC lưu dữ liệu trên đĩa quản lý ngoài pod, nên dữ liệu sống sót và còn chia sẻ được giữa các container.",
+    },
+    when: {
+      en: "Use persistent storage whenever data must outlive a pod: databases, logs, uploaded files, shared read-only config. Use STATIC provisioning when an admin pre-creates a disk and PV in advance. Use DYNAMIC provisioning with a StorageClass when each workload should auto-get its own disk. Do NOT use it for purely temporary scratch data, which can stay in an ephemeral or emptyDir volume.",
+      vi: "Dùng lưu trữ bền khi dữ liệu phải sống lâu hơn pod: database, log, file upload, config chỉ-đọc dùng chung. Dùng cấp phát TĨNH khi admin tạo trước đĩa và PV. Dùng cấp phát ĐỘNG với StorageClass khi mỗi workload cần tự nhận đĩa riêng. KHÔNG dùng cho dữ liệu nháp thuần tạm thời, loại đó để ở volume ephemeral hoặc emptyDir.",
+    },
+    how: {
+      en: "Static: admin runs gcloud compute disks create, defines a PV with spec.csi pointing to it, then the dev creates a PVC with the SAME storageClassName so it binds. Dynamic: admin defines a StorageClass (provisioner, parameters, reclaimPolicy, volumeBindingMode), then the dev's PVC referencing it makes Kubernetes auto-create the disk + PV. The pod mounts the PVC via spec.volumes.persistentVolumeClaim.claimName and a volumeMounts mountPath.",
+      vi: "Tĩnh: admin chạy gcloud compute disks create, định nghĩa PV với spec.csi trỏ tới đĩa, rồi dev tạo PVC với CÙNG storageClassName để bind. Động: admin định nghĩa StorageClass (provisioner, parameters, reclaimPolicy, volumeBindingMode), rồi PVC của dev tham chiếu nó khiến Kubernetes tự tạo đĩa + PV. Pod mount PVC qua spec.volumes.persistentVolumeClaim.claimName và mountPath trong volumeMounts.",
+    },
+    examples: [
+      { en: "A MySQL pod stores its data on a PVC, so when it is rescheduled to another node the database files are still there.", vi: "Một pod MySQL lưu dữ liệu trên PVC, nên khi bị dời sang node khác thì file database vẫn còn nguyên." },
+      { en: "An admin pre-creates a 10GB Compute Engine disk and a matching PV with storageClassName manual; the dev's PVC binds to it (static).", vi: "Admin tạo trước đĩa Compute Engine 10GB và một PV khớp với storageClassName manual; PVC của dev bind vào (tĩnh)." },
+      { en: "A StorageClass named fast-storage uses provisioner pd.csi.storage.gke.io with type pd-ssd; any PVC referencing it gets a brand-new SSD disk automatically (dynamic).", vi: "StorageClass tên fast-storage dùng provisioner pd.csi.storage.gke.io với type pd-ssd; mọi PVC tham chiếu nó tự nhận một đĩa SSD mới (động)." },
+      { en: "A container mounts /var/log from the node read-only via a hostPath volume to read node logs without modifying them.", vi: "Một container mount /var/log từ node ở chế độ read-only qua volume hostPath để đọc log của node mà không sửa được." },
+      { en: "reclaimPolicy Retain keeps the disk's data even after the PVC is deleted, useful for recovering a database after an accidental delete.", vi: "reclaimPolicy Retain giữ dữ liệu của đĩa kể cả sau khi xoá PVC, hữu ích để khôi phục database sau khi lỡ xoá." },
+    ],
+  },
   objectives: [
     { en: "Explain why pod storage is ephemeral and why volumes are needed for persistence.", vi: "Giải thích vì sao lưu trữ Pod là tạm thời và vì sao cần volume để lưu bền vững." },
     { en: "List the main volume use cases: hostPath, NFS, PVC, ConfigMap.", vi: "Liệt kê các use case volume chính: hostPath, NFS, PVC, ConfigMap." },

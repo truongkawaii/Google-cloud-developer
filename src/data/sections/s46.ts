@@ -41,6 +41,31 @@ VPC Service Controls giống như bức tường quanh sân để không ai khu�
 Cloud DLP là người giúp việc tìm các giấy tờ riêng tư như số chứng minh và thẻ tín dụng rồi bôi đen đi để không ai đọc được.
 Security Command Center là cái màn hình lớn trong phòng bảo vệ, nơi bạn xem hết tất cả camera cùng lúc.`,
   },
+  deepDive: {
+    what: {
+      en: "This is a defense-in-depth tour of Google Cloud security services: Cloud Armor (blocks DDoS and OWASP attacks), Secret Manager (stores keys/passwords), Container Scanning + Binary Authorization (trusted image pipeline), VPC Service Controls (stop data exfiltration), Cloud DLP (find and mask sensitive data), and the detection family with Security Command Center on top as one dashboard. Each tool guards a different layer, from the network edge to the data itself.",
+      vi: "Đây là một vòng tham quan theo defense-in-depth các dịch vụ bảo mật Google Cloud: Cloud Armor (chặn DDoS và tấn công OWASP), Secret Manager (lưu key/mật khẩu), Container Scanning + Binary Authorization (pipeline image tin cậy), VPC Service Controls (chặn rò rỉ dữ liệu), Cloud DLP (tìm và che dữ liệu nhạy cảm), cùng nhóm detection và Security Command Center ở trên làm dashboard duy nhất. Mỗi công cụ bảo vệ một lớp khác nhau, từ rìa mạng tới chính dữ liệu.",
+    },
+    why: {
+      en: "No single control stops every attack, so security is layered: if one layer fails, the next still protects you. Hardcoded secrets, unscanned images and misconfigured buckets are among the most common real-world breaches, and each of these services closes one of those gaps. Compliance regimes (PCI DSS, ISO 27001, HIPAA) also require many of these protections explicitly.",
+      vi: "Không một kiểm soát đơn lẻ nào chặn được mọi tấn công, nên bảo mật phải xếp lớp: nếu một lớp thủng, lớp sau vẫn bảo vệ bạn. Secret hardcode, image chưa quét và bucket cấu hình sai là những lỗ hổng phổ biến nhất ngoài thực tế, và mỗi dịch vụ này bịt một lỗ đó. Các bộ tuân thủ (PCI DSS, ISO 27001, HIPAA) cũng yêu cầu nhiều biện pháp này một cách rõ ràng.",
+    },
+    when: {
+      en: "Match the keyword to the tool: live DDoS/OWASP protection = Cloud Armor; store credentials = Secret Manager; scan images before ship = Container Scanning; allow only trusted images = Binary Authorization; block data leaving a boundary = VPC Service Controls; find/mask SSNs and cards = Cloud DLP. Use Web Security Scanner ahead of a release (not continuously); use the threat-detection family for runtime/log threats; use SCC for the overall picture.",
+      vi: "Ghép từ khoá với công cụ: bảo vệ DDoS/OWASP trực tiếp = Cloud Armor; lưu credential = Secret Manager; quét image trước khi ship = Container Scanning; chỉ cho image tin cậy = Binary Authorization; chặn dữ liệu rời ranh giới = VPC Service Controls; tìm/che SSN và thẻ = Cloud DLP. Dùng Web Security Scanner trước phát hành (không liên tục); dùng nhóm threat-detection cho mối đe doạ runtime/log; dùng SCC để xem tổng thể.",
+    },
+    how: {
+      en: "Attach a Cloud Armor security policy to a load-balancer backend; store secrets with gcloud secrets create and read with versions access. Enable Container Scanning on your registry and turn on Binary Authorization with attesters on GKE/Cloud Run. Define a VPC Service Controls perimeter around BigQuery/GCS. Run Cloud DLP inspection jobs over buckets. Review everything in Security Command Center (Standard vs Premium tier).",
+      vi: "Gắn một security policy Cloud Armor vào backend của load balancer; lưu secret bằng gcloud secrets create và đọc bằng versions access. Bật Container Scanning trên registry và bật Binary Authorization với attester trên GKE/Cloud Run. Định nghĩa một perimeter VPC Service Controls quanh BigQuery/GCS. Chạy job kiểm tra Cloud DLP trên các bucket. Xem tất cả trong Security Command Center (tier Standard vs Premium).",
+    },
+    examples: [
+      { en: "An e-commerce site adds a Cloud Armor deny rule for a botnet's IP range and a preconfigured SQLi policy on its load balancer.", vi: "Một site thương mại điện tử thêm rule deny Cloud Armor cho dải IP của botnet và một policy SQLi dựng sẵn trên load balancer." },
+      { en: "A developer moves the database password out of code into Secret Manager and grants the service account read access.", vi: "Một lập trình viên chuyển mật khẩu database từ code vào Secret Manager và cấp quyền đọc cho service account." },
+      { en: "A CI pipeline scans each image; Binary Authorization then refuses to deploy any image that lacks a passing-scan attestation.", vi: "Một pipeline CI quét mỗi image; Binary Authorization sau đó từ chối deploy bất kỳ image nào thiếu attestation đã quét đạt." },
+      { en: "Cloud DLP scans a support-ticket bucket, finds credit card numbers and redacts them before analysts view the data.", vi: "Cloud DLP quét một bucket ticket hỗ trợ, tìm số thẻ tín dụng và redact trước khi nhân viên phân tích xem dữ liệu." },
+      { en: "A VPC Service Controls perimeter stops an employee with BigQuery access from copying a dataset to a personal project.", vi: "Một perimeter VPC Service Controls chặn một nhân viên có quyền BigQuery sao chép dataset sang project cá nhân." },
+    ],
+  },
   objectives: [
     { en: "Match security needs to services: DDoS/OWASP → Cloud Armor, secrets → Secret Manager, etc.", vi: "Ghép nhu cầu bảo mật với dịch vụ: DDoS/OWASP → Cloud Armor, secret → Secret Manager, v.v." },
     { en: "Explain the image pipeline: Container Scanning → Binary Authorization (only trusted images deploy).", vi: "Giải thích pipeline image: Container Scanning → Binary Authorization (chỉ image tin cậy được deploy)." },

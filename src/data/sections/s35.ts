@@ -38,6 +38,31 @@ Bạn viết một tờ hướng dẫn đơn giản (file tên cloudbuild.yaml) 
 
 Mặc định các bước diễn ra lần lượt, nhưng bạn có thể bảo một bước "đừng chờ, làm ngay" hoặc "chờ tới khi bước kia xong" bằng waitFor. Bạn cũng đặt trigger để dây chuyền tự khởi động - ví dụ ngay khi có người tải code mới lên. Và có sẵn vài nhãn điền-vào-chỗ-trống như tên project mà Google tự điền giúp (nhãn tự đặt của bạn thì phải bắt đầu bằng dấu gạch dưới).`,
   },
+  deepDive: {
+    what: {
+      en: "Cloud Build is Google Cloud's serverless CI/CD platform: it pulls your code, builds an image, runs tests, pushes to a registry, and deploys — with no servers for you to manage. A build is described in a cloudbuild.yaml file as a list of steps, and each step runs in its OWN Docker container using a builder image (docker, gcloud, gke-deploy, mvn, npm, etc.). It is the single most important DevOps service for the exam.",
+      vi: "Cloud Build là nền tảng CI/CD serverless của Google Cloud: nó lấy code, build image, chạy test, push lên registry, và deploy — không có server nào bạn phải quản lý. Một build được mô tả trong file cloudbuild.yaml dưới dạng danh sách step, và mỗi step chạy trong container Docker RIÊNG dùng một builder image (docker, gcloud, gke-deploy, mvn, npm, v.v.). Đây là dịch vụ DevOps quan trọng nhất cho kỳ thi.",
+    },
+    why: {
+      en: "It removes the burden of running and scaling CI servers (like a self-managed Jenkins) — you pay only for the build minutes you use. Because each step is an isolated container, you can mix any tools you need and keep builds reproducible. It integrates tightly with Cloud Source Repositories, Artifact Registry, Cloud Run, GKE and App Engine, making end-to-end pipelines easy on GCP.",
+      vi: "Nó loại bỏ gánh nặng chạy và scale server CI (như Jenkins tự quản) — bạn chỉ trả tiền theo số phút build dùng. Vì mỗi step là một container cô lập, bạn có thể trộn bất kỳ công cụ nào cần và giữ build lặp lại được. Nó tích hợp chặt với Cloud Source Repositories, Artifact Registry, Cloud Run, GKE và App Engine, giúp dựng pipeline đầu-cuối dễ dàng trên GCP.",
+    },
+    when: {
+      en: "Use Cloud Build for GCP-centric, serverless CI/CD pipelines. Reach for Spinnaker instead when you need cloud-agnostic CD with advanced blue-green or canary strategies across AWS/Azure/GCP, and Tekton when you want a pure Kubernetes-native pipeline. For very large or slow builds, request a high-CPU machine type and use cache-from to reuse layers.",
+      vi: "Dùng Cloud Build cho pipeline CI/CD serverless thiên về GCP. Chuyển sang Spinnaker khi cần CD trung lập cloud với chiến lược blue-green hay canary nâng cao trên AWS/Azure/GCP, và Tekton khi muốn pipeline thuần bản địa Kubernetes. Với build rất lớn hoặc chậm, yêu cầu machine type high-CPU và dùng cache-from để tái dùng layer.",
+    },
+    how: {
+      en: "Write a cloudbuild.yaml at the repo root listing steps; each step sets name (the builder image) and args. Steps run sequentially by default — control order with waitFor (['-'] starts immediately, ['id'] waits for that step). Trigger builds on push/PR/manual/Pub-Sub/webhook, use substitutions like $PROJECT_ID and $COMMIT_SHA (custom ones start with _), and share files between steps via /workspace. Grant Cloud Build's service account (PROJECT_NUMBER@cloudbuild.gserviceaccount.com) deploy permissions in Settings. Run with: gcloud builds submit --config cloudbuild.yaml .",
+      vi: "Viết cloudbuild.yaml ở gốc repo liệt kê các step; mỗi step đặt name (builder image) và args. Mặc định các step chạy tuần tự — điều khiển thứ tự bằng waitFor (['-'] chạy ngay, ['id'] chờ step đó). Kích hoạt build khi push/PR/thủ công/Pub-Sub/webhook, dùng substitution như $PROJECT_ID và $COMMIT_SHA (biến tự định nghĩa bắt đầu bằng _), và chia sẻ file giữa step qua /workspace. Cấp cho service account của Cloud Build (PROJECT_NUMBER@cloudbuild.gserviceaccount.com) quyền deploy trong Settings. Chạy bằng: gcloud builds submit --config cloudbuild.yaml .",
+    },
+    examples: [
+      { en: "A 3-step cloudbuild.yaml builds a Docker image, pushes it to Artifact Registry, then deploys to Cloud Run.", vi: "Một cloudbuild.yaml 3 step build Docker image, push lên Artifact Registry, rồi deploy lên Cloud Run." },
+      { en: "A trigger fires automatically whenever someone pushes to the master branch.", vi: "Một trigger tự kích hoạt mỗi khi có người push lên branch master." },
+      { en: "A test step uses waitFor: ['-'] to start immediately in parallel with the build step.", vi: "Một step test dùng waitFor: ['-'] để chạy ngay song song với step build." },
+      { en: "Step 1 writes a JAR into /workspace and step 2 reads it from there to build the image.", vi: "Step 1 ghi một JAR vào /workspace và step 2 đọc nó từ đó để build image." },
+      { en: "A custom substitution $_VERSION tags the image, while built-in $COMMIT_SHA records the exact commit.", vi: "Một substitution tự định nghĩa $_VERSION gắn tag cho image, còn $COMMIT_SHA có sẵn ghi đúng commit." },
+    ],
+  },
   objectives: [
     { en: "Describe a Cloud Build workflow: pull → build → test → push → deploy.", vi: "Mô tả luồng Cloud Build: lấy code → build → test → push → deploy." },
     { en: "Configure builds via cloudbuild.yaml, inline YAML or Dockerfile, with multiple steps.", vi: "Cấu hình build qua cloudbuild.yaml, inline YAML hoặc Dockerfile, nhiều step." },

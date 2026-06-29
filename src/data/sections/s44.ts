@@ -68,6 +68,31 @@ Pub/Sub chính là ý tưởng hộp thư này. Bạn dán một tin nhắn lên
 Cloud Tasks thì hơi khác: thay vì bảng tin chung, bạn viết một phiếu giao hàng cụ thể, kiểu "gõ đúng cái cửa này lúc 3 giờ chiều." Bạn nêu rõ đích đến chính xác và thời gian.
 Cloud Scheduler chỉ là một cái đồng hồ báo thức cho đám mây. Nó bảo "làm việc này mỗi sáng lúc 8 giờ" theo lịch lặp lại, hết lần này tới lần khác.`,
   },
+  deepDive: {
+    what: {
+      en: "Asynchronous communication lets services talk without waiting on each other. Cloud Pub/Sub is a fully managed messaging service where publishers send messages to a topic and subscribers receive copies through subscriptions, using pull or push. Cloud Tasks dispatches individual tasks to a specific HTTP endpoint (push-only, explicit), and Cloud Scheduler is a managed cron service that triggers jobs on a recurring schedule.",
+      vi: "Giao tiếp bất đồng bộ cho phép các dịch vụ nói chuyện mà không phải chờ nhau. Cloud Pub/Sub là dịch vụ nhắn tin được quản lý hoàn toàn, nơi publisher gửi message lên topic và subscriber nhận bản sao qua subscription, theo kiểu pull hoặc push. Cloud Tasks điều phối từng task tới một endpoint HTTP cụ thể (chỉ push, tường minh), còn Cloud Scheduler là dịch vụ cron có quản lý kích hoạt job theo lịch định kỳ.",
+    },
+    why: {
+      en: "Synchronous calls tightly couple services: if the callee is down or overloaded, the caller can fail too. Decoupling through a message queue improves availability, scalability and durability, because messages are stored safely until a consumer is ready. This lets you absorb traffic spikes and process work in the background instead of blocking the user request.",
+      vi: "Gọi đồng bộ làm các dịch vụ phụ thuộc chặt: nếu bên được gọi sập hoặc quá tải thì bên gọi cũng có thể sập. Tách rời qua một hàng đợi message giúp cải thiện tính sẵn sàng, khả năng mở rộng và độ bền, vì message được lưu an toàn cho tới khi consumer sẵn sàng. Nhờ vậy bạn hấp thụ được các đợt tải tăng đột biến và xử lý việc ở nền thay vì chặn request của người dùng.",
+    },
+    when: {
+      en: "Use Pub/Sub to decouple services, fan out one message to many consumers, or ingest streaming events. Use Cloud Tasks when you must asynchronously call one specific HTTP endpoint, possibly at a future time. Use Cloud Scheduler for recurring cron jobs. Avoid Cloud Tasks when you need fan-out to many consumers (that is Pub/Sub), and remember Cloud Scheduler requires an App Engine app in the project.",
+      vi: "Dùng Pub/Sub để tách rời dịch vụ, fan-out một message tới nhiều consumer, hoặc thu nạp sự kiện streaming. Dùng Cloud Tasks khi bạn phải gọi bất đồng bộ một endpoint HTTP cụ thể, có thể ở một thời điểm tương lai. Dùng Cloud Scheduler cho job cron định kỳ. Tránh Cloud Tasks khi cần fan-out tới nhiều consumer (đó là việc của Pub/Sub), và nhớ Cloud Scheduler cần một App Engine app trong project.",
+    },
+    how: {
+      en: "For Pub/Sub: create a topic, attach one subscription per independent consumer, publish messages, then pull and acknowledge them (an unacked message past the ack deadline, default 10s, is redelivered). For Cloud Tasks: create a queue and add tasks targeting a URL, method and body. For Cloud Scheduler: create a job with a UNIX cron schedule pointing at an HTTP, Pub/Sub or App Engine target.",
+      vi: "Với Pub/Sub: tạo topic, gắn một subscription cho mỗi consumer độc lập, publish message, rồi pull và ack (message không được ack quá ack deadline, mặc định 10s, sẽ được gửi lại). Với Cloud Tasks: tạo queue và thêm task nhắm tới một URL, method và body. Với Cloud Scheduler: tạo job với lịch cron UNIX trỏ tới đích HTTP, Pub/Sub hoặc App Engine.",
+    },
+    examples: [
+      { en: "A web app publishes log messages to a Pub/Sub topic so it keeps running even when the logging service is overloaded.", vi: "Một web app publish log message lên một Pub/Sub topic để vẫn chạy được ngay cả khi dịch vụ logging quá tải." },
+      { en: "One topic has three subscriptions, so an analytics service, an email service and an archiver each get their own copy of every message.", vi: "Một topic có ba subscription, nên dịch vụ analytics, dịch vụ email và bộ lưu trữ mỗi cái nhận bản sao riêng của mọi message." },
+      { en: "Cloud Tasks schedules a single HTTP call to a specific endpoint to run 30 minutes from now.", vi: "Cloud Tasks lên lịch một lệnh gọi HTTP duy nhất tới một endpoint cụ thể chạy sau 30 phút." },
+      { en: "Cloud Scheduler triggers an HTTP cleanup endpoint every night at midnight using a cron expression.", vi: "Cloud Scheduler kích hoạt một endpoint HTTP dọn dẹp mỗi đêm lúc nửa đêm bằng một biểu thức cron." },
+      { en: "Three workers pull from the same subscription, so the messages are load-balanced and split among them rather than duplicated.", vi: "Ba worker cùng pull từ một subscription, nên message được cân bằng tải và chia cho chúng thay vì nhân bản." },
+    ],
+  },
   objectives: [
     { en: "Explain why asynchronous communication is needed (decoupling, availability, scalability, durability).", vi: "Giải thích vì sao cần giao tiếp bất đồng bộ (decoupling, sẵn sàng, mở rộng, độ bền)." },
     { en: "Describe Pub/Sub: topic, publisher, subscriber, subscription; pull vs push delivery.", vi: "Mô tả Pub/Sub: topic, publisher, subscriber, subscription; phân phối pull vs push." },
